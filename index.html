@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentorin Hub</title>
+<meta name="description" content="Sentorin: scheduling, event staffing, security and field hardware for police agencies.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/sentorin.css">
+</head>
+<body>
+<a class="sr" href="#points">Skip to the four points</a>
+<div class="classbar"><div class="wrap cb-in"><span>Sentorin · Agency systems</span><span class="cb-mid">Demonstrations use synthetic data</span><span><span class="live"></span><span data-zulu>--:--:--Z</span></span></div></div>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+  <nav class="tines" aria-label="Sentorin points">
+    <a href="scheduler.html" data-go="Sentorin Scheduler"><i></i>Scheduler</a>
+    <a href="detail.html" data-go="Sentorin Detail"><i></i>Detail</a>
+    <a href="security.html" data-go="Sentorin Security"><i></i>Security</a>
+    <a href="ink.html" data-go="Sentorin Ink"><i></i>Ink</a>
+  </nav>
+  <a class="btn btn-sm" href="#briefing">Request a briefing</a>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="glyph" viewBox="0 0 24 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 1v17"/><path d="M3 31V23q0-5 5-5h8q5 0 5 5v8"/><path d="M9.5 18v14M14.5 18v14"/></g><g fill="currentColor"><path d="M3 30l-2.4 0 2.4 6 2.4-6zM9.5 31l-2.4 0 2.4 7 2.4-7zM14.5 31l-2.4 0 2.4 7 2.4-7zM21 30l-2.4 0 2.4 6 2.4-6z"/></g></symbol></svg>
+
+<main>
+<section class="hub-hero grid-bg">
+  <div class="wrap hub-grid">
+    <div class="hub-copy">
+      <p class="label">Built for police agencies</p>
+      <h1>One handle. Four points.</h1>
+      <p class="lead">Sentorin is the software and field hardware an agency runs on: who works when, how many officers an event needs, the security of the agency's own machines, and the gear each officer carries.</p>
+      <div class="actions">
+        <a class="btn" href="#points">Choose a point <span class="arr"></span></a>
+        <a class="btn btn-ghost" href="#briefing">Request a briefing</a>
+      </div>
+    </div>
+
+    <div class="trident-wrap">
+      <svg class="trident" viewBox="0 0 800 1050" role="group" aria-labelledby="trT">
+        <title id="trT">The Sentorin trident. The handle is Sentorin; the four points are Scheduler, Detail, Security and Ink.</title>
+        <g class="fade f1" aria-hidden="true">
+          <path class="tr-fine" d="M400 0V1050M30 566H770" stroke-dasharray="2 7"/>
+          <circle class="tr-fine" cx="400" cy="566" r="330" stroke-dasharray="2 9"/>
+          <circle class="tr-fine" cx="400" cy="566" r="190" stroke-dasharray="1 6"/>
+        </g>
+        <g aria-hidden="true">
+          <path class="tr-metal draw" pathLength="1" d="M384 62V36L400 14L416 36V62Z"/>
+          <path class="tr-metal draw" pathLength="1" d="M364 62H436V76H364Z"/>
+          <path class="tr-metal draw" pathLength="1" d="M368 76H432V472H368Z"/>
+          <path class="tr-fine fade f1" d="M368 88H432M368 96H432M368 104H432M368 444H432M368 452H432M368 460H432"/>
+          <text class="tr-word fade f1" transform="translate(400 274) rotate(90)" text-anchor="middle" dominant-baseline="central">Sentorin</text>
+          <path class="tr-metal draw d2" pathLength="1" d="M358 472H442V500H358Z"/>
+          <path class="tr-metal draw d2" pathLength="1" d="M390 500H410V540H390Z"/>
+          <path class="tr-metal draw d2" pathLength="1" d="M130 850V650C130 586 164 560 230 560H570C636 560 670 586 670 650V850H658V650C658 594 628 572 570 572H230C172 572 142 594 142 650V850Z"/>
+          <path class="tr-metal draw d3" pathLength="1" d="M304 572H316V862H304Z"/>
+          <path class="tr-metal draw d3" pathLength="1" d="M484 572H496V862H484Z"/>
+          <path class="tr-metal draw d2" pathLength="1" d="M368 548L400 530L432 548V584L400 602L368 584Z"/>
+          <circle class="tr-fine fade f2" cx="400" cy="566" r="9"/>
+        </g>
+        <g id="tines"></g>
+      </svg>
+    </div>
+
+    <aside class="readout brk" id="readout" aria-live="polite">
+      <div class="label"><span>Target</span><span>Standby</span></div>
+      <h3>Select a point</h3>
+      <p>Each point of the trident is one Sentorin product. Point at one to read its brief, or open it.</p>
+      <ul class="ro-list">
+        <li><a href="scheduler.html" data-go="Sentorin Scheduler">Scheduler <span>Point 1</span></a></li>
+        <li><a href="detail.html" data-go="Sentorin Detail">Detail <span>Point 2</span></a></li>
+        <li><a href="security.html" data-go="Sentorin Security">Security <span>Point 3</span></a></li>
+        <li><a href="ink.html" data-go="Sentorin Ink">Ink <span>Point 4</span></a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<div id="points">
+<section class="chapter">
+  <div class="wrap ch-grid">
+    <div class="ch-copy">
+      <p class="label">Point 1 of 4 · Codename <b>Muster</b></p>
+      <h2><span class="mark">Sentorin</span>Scheduler</h2>
+      <p>Schedules, overtime, leave and notices for the whole department, on iPhone, Android and the web. It keeps working with no signal and syncs when the network comes back.</p>
+      <ul>
+        <li>Overtime list by rank, then seniority</li>
+        <li>Contract rules checked as requests are made</li>
+        <li>Policies kept on the phone and acknowledged</li>
+      </ul>
+      <div class="actions"><a class="btn" href="scheduler.html" data-go="Sentorin Scheduler">Explore Scheduler <span class="arr"></span></a></div>
+    </div>
+    <div class="ch-media">
+      <div class="handset"><video data-auto muted loop playsinline preload="none" poster="assets/media/scheduler/calendar.jpg" aria-label="Sentorin Scheduler calendar on a phone"><source src="assets/media/scheduler/calendar.mp4" type="video/mp4"></video></div>
+      <p class="cap">Recorded in the app · demo department</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="wrap ch-grid">
+    <div class="ch-copy">
+      <p class="label">Point 2 of 4 · Codename <b>4U</b></p>
+      <h2><span class="mark">Sentorin</span>Detail</h2>
+      <p>Draw the parade route or event area on a map. Detail works out the fewest officers needed, places each one where they watch the most, and gives a reason for every post.</p>
+      <ul>
+        <li>Bars, venues and transit weighed by the hour</li>
+        <li>Holidays, alcohol, night and weather tighten coverage</li>
+        <li>Approved plans go to Scheduler as open shifts</li>
+      </ul>
+      <div class="actions"><a class="btn" href="detail.html" data-go="Sentorin Detail">Explore Detail <span class="arr"></span></a></div>
+    </div>
+    <div class="ch-media">
+      <div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/detail/calculate.jpg" aria-label="Sentorin Detail calculating a parade staffing plan"><source src="assets/media/detail/calculate.mp4" type="video/mp4"></video>
+        <div class="cap"><span class="rec">Detail · staffing plan</span><span>Synthetic town</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="wrap ch-grid">
+    <div class="ch-copy">
+      <p class="label">Point 3 of 4 · Codename <b>Sentinel</b></p>
+      <h2><span class="mark">Sentorin</span>Security</h2>
+      <p>Read-only security checks, log watching and vulnerability matching for the agency's own Windows and Linux machines. Every finding keeps its evidence, and nothing leaves the building unless you switch an integration on.</p>
+      <ul>
+        <li>Score from a documented formula, shown with coverage</li>
+        <li>Brute force, log clearing and new admins detected</li>
+        <li>Plain-language explanations, no AI required</li>
+      </ul>
+      <div class="actions"><a class="btn" href="security.html" data-go="Sentorin Security">Explore Security <span class="arr"></span></a></div>
+    </div>
+    <div class="ch-media">
+      <div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/security/scan.jpg" aria-label="Sentorin Security running a full scan"><source src="assets/media/security/scan.mp4" type="video/mp4"></video>
+        <div class="cap"><span class="rec">Security · full scan</span><span>Demo mode</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="wrap ch-grid">
+    <div class="ch-copy">
+      <p class="label">Point 4 of 4 · Pen + bracelet</p>
+      <h2><span class="mark">Sentorin</span>Ink</h2>
+      <p>A pen that tells you where you left it and hands over your business card with a tap. A bracelet that breaks a car window and gives a verified responder the officer's emergency information.</p>
+      <ul>
+        <li>Bluetooth locator and NFC business card</li>
+        <li>Cuff key built into the bolt</li>
+        <li>Three levels of emergency access</li>
+      </ul>
+      <div class="actions"><a class="btn" href="ink.html" data-go="Sentorin Ink">Take it apart <span class="arr"></span></a></div>
+    </div>
+    <div class="ch-media">
+      <video data-auto muted loop playsinline preload="none" poster="assets/media/sentorin-pen-poster.jpg" style="width:100%;max-height:560px;object-fit:cover;-webkit-mask-image:radial-gradient(55% 65% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(55% 65% at 50% 50%,#000 55%,transparent 100%)" aria-label="The Sentorin pen turning"><source src="assets/media/sentorin-pen.mp4" type="video/mp4"></video>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="label">One system</p><h2>The points work together</h2></div>
+      <p class="lead">Detail plans the event. When a commander approves it, the plan goes to Scheduler as a staffing request, open shifts go down the overtime list, and the fills come back to the plan.</p>
+    </div>
+    <div class="flow">
+      <div class="node brk"><p class="label">Detail</p><h3>Plan approved</h3><p>A commander signs off the headcount and every post on the map.</p></div>
+      <div class="wire"><span></span><em>Staffing request</em></div>
+      <div class="node brk"><p class="label">Scheduler</p><h3>Shifts filled</h3><p>One open shift per officer, offered down the overtime list.</p></div>
+      <div class="wire back"><span></span><em>Fills reported</em></div>
+      <div class="node brk"><p class="label">Detail</p><h3>Coverage confirmed</h3><p>The plan shows how many slots are filled and the overtime hours.</p></div>
+    </div>
+    <div class="doctrine">
+      <div><p class="label">Scheduler</p><h3>Works with no signal</h3><p>Schedules and policies live on the phone. Changes wait on the device and sync when the network returns.</p></div>
+      <div><p class="label">Security</p><h3>Stays on your machines</h3><p>Checks are read-only. Every outside request is listed, and every integration starts switched off.</p></div>
+      <div><p class="label">Detail</p><h3>Every post has a reason</h3><p>Each line of the headcount says why it is there, so a commander can defend the number.</p></div>
+      <div><p class="label">Ink</p><h3>Every view is logged</h3><p>Full emergency profiles open only for verified responders, and every view is recorded.</p></div>
+      <div><p class="label">All points</p><h3>Built around your agency</h3><p>Your forms, ranks, contract rules, places and policies, set by the agency, not the vendor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="briefing">
+  <div class="wrap brief-grid">
+    <div>
+      <p class="label">Request a briefing</p>
+      <h2>See it run on your agency's day</h2>
+      <p class="lead">Tell us which points matter to you. A briefing walks through each one with your department's shifts, events and machines in mind, on demo data until reviews are complete.</p>
+      <p class="dim" id="brief-phone"></p>
+    </div>
+    <form class="form brk" id="brief-form" novalidate>
+      <div class="field"><label for="f-agency">Agency</label><input id="f-agency" name="agency" autocomplete="organization" required></div>
+      <div class="field"><label for="f-name">Name and rank</label><input id="f-name" name="name" autocomplete="name"></div>
+      <div class="field full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      <fieldset class="full"><legend>Points of interest</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="points" value="Scheduler"> Scheduler</label>
+          <label><input type="checkbox" name="points" value="Detail"> Detail</label>
+          <label><input type="checkbox" name="points" value="Security"> Security</label>
+          <label><input type="checkbox" name="points" value="Ink"> Ink</label>
+        </div>
+      </fieldset>
+      <div class="field full"><label for="f-msg">Anything we should know</label><textarea id="f-msg" name="msg" placeholder="Department size, upcoming events, current scheduling system"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Request briefing <span class="arr"></span></button></div>
+      <div class="form-out" id="brief-out"><p></p><pre></pre><button type="button" class="btn btn-ghost btn-sm" id="brief-copy">Copy request</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in">
+  <div><a class="brand" href="index.html" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+    <small>Software and field hardware for police agencies. Demonstrations on this site use synthetic data.<br>© <span data-year>2026</span> Sentorin</small></div>
+  <div><p class="label">Points</p><ul><li><a href="scheduler.html" data-go="Sentorin Scheduler">Scheduler</a></li><li><a href="detail.html" data-go="Sentorin Detail">Detail</a></li><li><a href="security.html" data-go="Sentorin Security">Security</a></li><li><a href="ink.html" data-go="Sentorin Ink">Ink</a></li></ul></div>
+  <div><p class="label">Contact</p><ul><li><a href="#briefing">Request a briefing</a></li></ul></div>
+</div></footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/hub.js"></script>
+</body>
+</html>

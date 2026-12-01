@@ -1,0 +1,7 @@
+tools/record/raw/
+tools/record/riverton.json
+tools/record/town1*.png
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentorin Detail</title>
+<meta name="description" content="Sentorin Detail: event staffing planner for police departments. Draw the route, get the fewest officers with a reason for every post.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/sentorin.css">
+</head>
+<body>
+
+<a class="sr" href="#main">Skip to content</a>
+<div class="classbar"><div class="wrap cb-in"><span>Sentorin · Agency systems</span><span class="cb-mid">Demonstrations use synthetic data</span><span><span class="live"></span><span data-zulu>--:--:--Z</span></span></div></div>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+  <nav class="tines" aria-label="Sentorin points">
+    <a href="scheduler.html" data-go="Sentorin Scheduler"><i></i>Scheduler</a>
+    <a href="detail.html" data-go="Sentorin Detail" aria-current="page"><i></i>Detail</a>
+    <a href="security.html" data-go="Sentorin Security"><i></i>Security</a>
+    <a href="ink.html" data-go="Sentorin Ink"><i></i>Ink</a>
+  </nav>
+  <a class="btn btn-sm" href="index.html#briefing" data-go="Briefing">Request a briefing</a>
+</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="glyph" viewBox="0 0 24 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 1v17"/><path d="M3 31V23q0-5 5-5h8q5 0 5 5v8"/><path d="M9.5 18v14M14.5 18v14"/></g><g fill="currentColor"><path d="M3 30l-2.4 0 2.4 6 2.4-6zM9.5 31l-2.4 0 2.4 7 2.4-7zM14.5 31l-2.4 0 2.4 7 2.4-7zM21 30l-2.4 0 2.4 6 2.4-6z"/></g></symbol></svg>
+
+<main id="main">
+<section class="phero grid-bg">
+  <div class="wrap ph-top">
+    <p class="label">Point 2 of 4 · Codename <b>4U</b></p>
+    <h1><span class="mark">Sentorin</span>Detail</h1>
+  </div>
+  <div class="wrap ph-row">
+    <div>
+      <p class="lead">Event staffing for parades, festivals and holiday crowds. Draw the route or the event's streets on a map and Detail works out the fewest officers needed, placing each one where they watch the most, with officers on standby at the station as backup.</p>
+      <ul class="chips"><li class="chip red">Working build</li><li class="chip">Web</li><li class="chip">Map-based</li><li class="chip">Commander approval</li></ul>
+      <div class="actions"><a class="btn" href="#footage">Watch it run <span class="arr"></span></a><a class="btn btn-ghost" href="index.html#briefing" data-go="Briefing">Request a briefing</a></div>
+    </div>
+    <div class="ph-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/detail/route.jpg" aria-label="Drawing a parade route"><source src="assets/media/detail/route.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Drawing a parade route</span><span>Synthetic town</span></div></div></div>
+  </div>
+</section>
+<section class="band"><div class="wrap">
+  <p class="label">Mission</p>
+  <p class="big">A flat crowd ratio sends too many officers to the wrong corners. <span class="dim">Detail places each officer where they watch the most, keeps every barricaded side street within reach of someone, and explains every line of the number so a commander can defend it.</span></p>
+  <div class="specs"><div><p class="label">Demo plan</p><b>13</b><span>Officers on duty for a 6,000-person holiday parade</span></div><div><p class="label">Flat ratio</p><b>21</b><span>What 1 officer per 500 people would have called for</span></div><div><p class="label">Foot posts</p><b>Fewest</b><span>Found by an exact optimiser where it can finish in time</span></div><div><p class="label">Hand-off</p><b>Signed</b><span>Approved plans sent to Scheduler through a signed API</span></div></div>
+  <p class="note">Demo figures from the recording below: a synthetic town, synthetic places and the department's default settings. Defaults are starting points, not standards.</p>
+</div></section>
+<section id="footage"><div class="wrap">
+  <div class="feat">
+    <div><p class="label">Where</p><h3>Draw it on the map</h3><p>Find the town, then click along the parade route from start to finish, or outline the event area. Draw as many areas as the event has sites; each is planned on its own.</p><ul><li>Parade routes, event areas, known posts and hotspots</li><li>Bars, venues, transit, schools and parks looked up around the route</li><li>Add a place the map is missing, rename one, or mark it closed</li></ul></div>
+    <div class="f-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/detail/route.jpg" aria-label="Drawing the route"><source src="assets/media/detail/route.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Drawing the route</span><span>Synthetic town</span></div></div></div>
+  </div>
+  <div class="feat">
+    <div><p class="label">When and what</p><h3>Tell it about the day</h3><p>Date, times, expected crowd, alcohol, threat level, weather and past incidents. Holidays and high-activity days such as July 4th and New Year's Eve are known, and risky conditions shorten each officer's reach.</p><ul><li>National Weather Service forecast for the day</li><li>Places weighted by the hours of the event</li><li>Your department's own dates and numbers in Settings</li></ul></div>
+    <div class="f-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/detail/event.jpg" aria-label="Event details"><source src="assets/media/detail/event.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Event details</span><span>Holiday parade, synthetic</span></div></div></div>
+  </div>
+  <div class="feat">
+    <div><p class="label">Calculate</p><h3>One number, with reasons</h3><p>Every line of the breakdown says why it is there. Posts appear on the map with their report and release times; tick a box to see each post's reach.</p><ul><li>Closures, staging and dispersal, foot posts, busy-place posts, supervisors</li><li>Counts before, during and after the event, and a range for smaller or bigger crowds</li><li>Keep any calculated post as your own</li></ul></div>
+    <div class="f-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/detail/calculate.jpg" aria-label="Calculating staffing"><source src="assets/media/detail/calculate.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Calculating staffing</span><span>13 on duty · flat ratio 21</span></div></div></div>
+  </div>
+  <div class="feat">
+    <div><p class="label">Approve</p><h3>Approve and hand off</h3><p>A commander approves the plan and it is sent as a versioned staffing request, one slot per officer. Scheduler reports back how many slots it filled and the overtime hours.</p><ul><li>Every approval versioned and kept</li><li>Signed delivery, with the exact message shown</li><li>After-action records show whether numbers run high or low</li></ul></div>
+    <div class="f-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/detail/approve.jpg" aria-label="Approving the plan"><source src="assets/media/detail/approve.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Approving the plan</span><span>Hand-off shown with the repository&#x27;s test stand-in for Scheduler</span></div></div></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><p class="label">Capabilities</p><h2>Built for the commander's question</h2></div><p class="lead">How many, where, and why. Detail answers all three, and keeps working when the map service is down.</p></div>
+  <div class="caps"><div><h3>Several sites</h3><p>Draw every area an event uses; each gets its own crowd, density and reach.</p></div><div><h3>Station standby</h3><p>Officers at a nearby station back up the detail instead of a standing reserve.</p></div><div><h3>Your own places</h3><p>Bars and buildings the map lacks, saved once and used by every plan.</p></div><div><h3>Risk factors</h3><p>Alcohol, holidays, night, weekends, incidents, threat level, VIPs and weather.</p></div><div><h3>Shift splits</h3><p>Long details split into shifts with report and release times.</p></div><div><h3>Commander control</h3><p>Lock any calculated post as your own and recalculate around it.</p></div><div><h3>Print the plan</h3><p>A printable plan with posts, times and the reasons behind the number.</p></div><div><h3>Plans library</h3><p>Save, reopen and copy last year's plan into this year's draft.</p></div><div><h3>Offline map data</h3><p>Map data is cached, so a plan reopened tomorrow still works.</p></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><p class="label">Connected</p><h2>Hands off to Scheduler</h2></div><p class="lead">Detail and Scheduler stay separate apps with separate databases. They connect through a small API: approved plans go out, fills and overtime hours come back.</p></div>
+  <div class="links"><a class="brk" href="scheduler.html" data-go="Sentorin Scheduler"><span class="label">Point 1 · Fills the shifts</span><strong>Sentorin Scheduler</strong></a><a class="brk" href="security.html" data-go="Sentorin Security"><span class="label">Point 3 · Next</span><strong>Sentorin Security</strong></a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in">
+  <div><a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+    <small>Software and field hardware for police agencies. Demonstrations on this site use synthetic data.<br>© <span data-year>2026</span> Sentorin</small></div>
+  <div><p class="label">Points</p><ul><li><a href="scheduler.html" data-go="Sentorin Scheduler">Scheduler</a></li><li><a href="detail.html" data-go="Sentorin Detail">Detail</a></li><li><a href="security.html" data-go="Sentorin Security">Security</a></li><li><a href="ink.html" data-go="Sentorin Ink">Ink</a></li></ul></div>
+  <div><p class="label">Contact</p><ul><li><a href="index.html#briefing" data-go="Briefing">Request a briefing</a></li><li><a href="index.html" data-go="Sentorin">All points</a></li></ul></div>
+</div></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+</body>
+</html>

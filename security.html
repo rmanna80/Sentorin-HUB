@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentorin Security</title>
+<meta name="description" content="Sentorin Security: local-first security checks, log detection and vulnerability matching for an agency&#x27;s own Windows and Linux machines.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/sentorin.css">
+</head>
+<body>
+
+<a class="sr" href="#main">Skip to content</a>
+<div class="classbar"><div class="wrap cb-in"><span>Sentorin · Agency systems</span><span class="cb-mid">Demonstrations use synthetic data</span><span><span class="live"></span><span data-zulu>--:--:--Z</span></span></div></div>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+  <nav class="tines" aria-label="Sentorin points">
+    <a href="scheduler.html" data-go="Sentorin Scheduler"><i></i>Scheduler</a>
+    <a href="detail.html" data-go="Sentorin Detail"><i></i>Detail</a>
+    <a href="security.html" data-go="Sentorin Security" aria-current="page"><i></i>Security</a>
+    <a href="ink.html" data-go="Sentorin Ink"><i></i>Ink</a>
+  </nav>
+  <a class="btn btn-sm" href="index.html#briefing" data-go="Briefing">Request a briefing</a>
+</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="glyph" viewBox="0 0 24 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 1v17"/><path d="M3 31V23q0-5 5-5h8q5 0 5 5v8"/><path d="M9.5 18v14M14.5 18v14"/></g><g fill="currentColor"><path d="M3 30l-2.4 0 2.4 6 2.4-6zM9.5 31l-2.4 0 2.4 7 2.4-7zM14.5 31l-2.4 0 2.4 7 2.4-7zM21 30l-2.4 0 2.4 6 2.4-6z"/></g></symbol></svg>
+
+<main id="main">
+<section class="phero grid-bg">
+  <div class="wrap ph-top">
+    <p class="label">Point 3 of 4 · Codename <b>Sentinel</b></p>
+    <h1><span class="mark">Sentorin</span>Security</h1>
+  </div>
+  <div class="wrap ph-row">
+    <div>
+      <p class="lead">A local-first security assistant for the agency's own machines. It runs read-only checks on Windows and Linux, keeps every finding with the evidence behind it, watches event logs for attacks, and explains it all in a dashboard that never leaves the building.</p>
+      <ul class="chips"><li class="chip red">Windows + Linux</li><li class="chip">Read-only</li><li class="chip">Local first</li><li class="chip">Evidence kept</li></ul>
+      <div class="actions"><a class="btn" href="#footage">Watch it run <span class="arr"></span></a><a class="btn btn-ghost" href="index.html#briefing" data-go="Briefing">Request a briefing</a></div>
+    </div>
+    <div class="ph-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/security/scan.jpg" aria-label="Running a full scan"><source src="assets/media/security/scan.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Running a full scan</span><span>Demo mode · replayed workstation</span></div></div></div>
+  </div>
+</section>
+<section class="band"><div class="wrap">
+  <p class="label">Mission</p>
+  <p class="big">Small agencies rarely have a security team, but their records systems are still targets. <span class="dim">Security checks each machine, scores it from a documented formula, and tells you in plain language what to fix first and how.</span></p>
+  <div class="specs"><div><p class="label">Demo workstation</p><b>93</b><span>Security score out of 100, shown with its check coverage</span></div><div><p class="label">Detection rules</p><b>9</b><span>From brute force to log clearing and protection turned off</span></div><div><p class="label">Integrations on</p><b>None</b><span>Every outside service starts off; each request is listed</span></div><div><p class="label">Reports</p><b>3</b><span>PDF, CSV and JSON with evidence and limitations</span></div></div>
+  <p class="note">Demo figures come from Sentorin Security's demo mode, which replays a hand-written Windows 11 workstation and badges it as demo data on every screen.</p>
+</div></section>
+<section id="footage"><div class="wrap">
+  <div class="feat">
+    <div><p class="label">Scan</p><h3>Scan and score</h3><p>Queue a full scan and the agent on the machine runs read-only checks: firewall, Defender, updates, UAC, accounts, encryption, Secure Boot, listening ports and more. The score comes with its coverage, or reads Incomplete when too few checks ran.</p><ul><li>A finding is resolved only when a re-run no longer reports it</li><li>Checks that need administrator rights are listed, not guessed</li><li>Scheduled scans with quiet hours</li></ul></div>
+    <div class="f-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/security/scan.jpg" aria-label="Full scan"><source src="assets/media/security/scan.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Full scan</span><span>Demo mode</span></div></div></div>
+  </div>
+  <div class="feat">
+    <div><p class="label">Findings</p><h3>Findings with evidence</h3><p>Each finding states what was found, why it matters and how to fix it, with the raw evidence the agent collected. Status, owner and target date travel with it, and nothing is ever changed on the machine.</p><ul><li>Severity, confidence, verified or heuristic</li><li>Plain-language explanation built by fixed rules, no AI needed</li><li>Remediation tasks and full history</li></ul></div>
+    <div class="f-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/security/findings.jpg" aria-label="A finding and its evidence"><source src="assets/media/security/findings.mp4" type="video/mp4"></video><div class="cap"><span class="rec">A finding and its evidence</span><span>Demo mode</span></div></div></div>
+  </div>
+  <div class="feat">
+    <div><p class="label">Detection</p><h3>Attacks, caught in the logs</h3><p>Detection rules run over Windows Security, System and Defender logs and Linux SSH and sudo logs. Related alerts are grouped into incidents, with steps to investigate and what to do next.</p><ul><li>Brute force, and brute force followed by success</li><li>Log clearing, admin-group changes, new accounts and services</li><li>Defender detections and protection switched off</li></ul></div>
+    <div class="f-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/security/threats.jpg" aria-label="A Defender detection"><source src="assets/media/security/threats.mp4" type="video/mp4"></video><div class="cap"><span class="rec">A Defender detection</span><span>Demo mode</span></div></div></div>
+  </div>
+  <div class="feat">
+    <div><p class="label">Logs</p><h3>Every event, searchable</h3><p>Security-relevant events from every enrolled machine, normalised across Windows and Linux. Search by user, address, process or action, and see the failed sign-ins before the successful one.</p><ul><li>Failed and successful sign-ins, scheduled tasks, Defender changes</li><li>Messages shown as plain text, never run</li><li>Statistics by device, action and severity</li></ul></div>
+    <div class="f-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/security/logs.jpg" aria-label="Logs and events"><source src="assets/media/security/logs.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Logs and events</span><span>Demo mode</span></div></div></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><p class="label">Capabilities</p><h2>One dashboard, nothing outsourced</h2></div><p class="lead">Everything runs on the agency's own server. Outside services are optional, off by default and logged when used.</p></div>
+  <div class="caps"><div><h3>Vulnerabilities</h3><p>Installed software matched through OSV, Microsoft and NVD, ranked with CISA KEV and EPSS.</p></div><div><h3>Email exposure</h3><p>Breach checks for addresses you own; password checks hashed in the browser.</p></div><div><h3>Network</h3><p>Nmap scans of a scope you control, TLS certificates and HTTP security headers.</p></div><div><h3>Malware</h3><p>ClamAV signature scans of folders you choose. It never deletes or quarantines.</p></div><div><h3>Secret scanning</h3><p>Committed API keys, private keys and risky config in your own project folders.</p></div><div><h3>Field Data</h3><p>Passive Wi-Fi surveys flag evil-twin access points imitating your network.</p></div><div><h3>Assistant</h3><p>A local AI model answers from stored findings with citations, through read-only tools.</p></div><div><h3>Operations</h3><p>Scheduled scans, notifications, a tamper-evident audit log and backups.</p></div><div><h3>Behaviour</h3><p>Sentinel X correlates process and system telemetry into behavioural detections.</p></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><p class="label">Connected</p><h2>Guards the rest</h2></div><p class="lead">Scheduler and Detail run on agency servers and workstations. Security watches those machines, so the systems that schedule and staff the department stay patched and watched.</p></div>
+  <div class="links"><a class="brk" href="detail.html" data-go="Sentorin Detail"><span class="label">Point 2 · Previous</span><strong>Sentorin Detail</strong></a><a class="brk" href="ink.html" data-go="Sentorin Ink"><span class="label">Point 4 · Next</span><strong>Sentorin Ink</strong></a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in">
+  <div><a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+    <small>Software and field hardware for police agencies. Demonstrations on this site use synthetic data.<br>© <span data-year>2026</span> Sentorin</small></div>
+  <div><p class="label">Points</p><ul><li><a href="scheduler.html" data-go="Sentorin Scheduler">Scheduler</a></li><li><a href="detail.html" data-go="Sentorin Detail">Detail</a></li><li><a href="security.html" data-go="Sentorin Security">Security</a></li><li><a href="ink.html" data-go="Sentorin Ink">Ink</a></li></ul></div>
+  <div><p class="label">Contact</p><ul><li><a href="index.html#briefing" data-go="Briefing">Request a briefing</a></li><li><a href="index.html" data-go="Sentorin">All points</a></li></ul></div>
+</div></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+</body>
+</html>
