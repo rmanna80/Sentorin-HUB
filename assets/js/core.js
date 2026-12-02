@@ -130,7 +130,14 @@
       const c = document.createElement("div");
       c.className = "vctl";
       c.innerHTML = '<button type="button" class="pp"></button><button type="button" class="ex" aria-label="Watch larger">' + ICON_EXPAND + "</button>";
-      frame.appendChild(c);
+      let host = frame;
+      if (frame.classList.contains("screen")) {      // keep the buttons on the picture, clear of the caption
+        host = document.createElement("div");
+        host.className = "vbox";
+        v.parentNode.insertBefore(host, v);
+        host.appendChild(v);
+      }
+      host.appendChild(c);
       v._pp = c.querySelector(".pp");
       v._pp.addEventListener("click", () => {
         if (v.paused) { userPaused.delete(v); v.play().catch(() => {}); } else { userPaused.add(v); v.pause(); }
@@ -149,6 +156,48 @@
     }), { threshold: 0.25 });
     vids.forEach((v) => vio.observe(v));
   }
+
+  /* ---------- tours: the caption follows the chapter, and a segmented bar jumps between them ---------- */
+  $$("video[data-chapters]").forEach((v) => {
+    let ch;
+    try { ch = JSON.parse(v.dataset.chapters); } catch (e) { return; }
+    if (!ch || !ch.length) return;
+    const frame = v.closest(".screen, .handset");
+    if (!frame) return;
+    const capEl = frame.classList.contains("handset") ? frame.nextElementSibling : $(".cap", frame);
+    const rec = capEl && $(".rec", capEl);
+    frame.classList.add("has-ch");
+    const bar = document.createElement("div");
+    bar.className = "chaps";
+    const pad = (n) => String(n).padStart(2, "0");
+    const btns = ch.map((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.title = c.label;
+      b.setAttribute("aria-label", "Chapter " + (i + 1) + ": " + c.label);
+      b.appendChild(document.createElement("i"));
+      b.addEventListener("click", () => { v.currentTime = c.t + 0.05; userPaused.delete(v); const p = v.play(); p && p.catch(() => {}); });
+      bar.appendChild(b);
+      return b;
+    });
+    if (capEl) capEl.insertAdjacentElement("afterend", bar); else frame.appendChild(bar);
+    let cur = -1;
+    function upd() {
+      const t = v.currentTime, d = v.duration || ch[ch.length - 1].t + 10;
+      let k = 0;
+      ch.forEach((c, i) => { if (t >= c.t - 0.01) k = i; });
+      btns.forEach((b, i) => {
+        const s = ch[i].t, e = i + 1 < ch.length ? ch[i + 1].t : d;
+        const p = t >= e ? 100 : t <= s ? 0 : 100 * (t - s) / Math.max(e - s, 0.01);
+        b.firstChild.style.width = p.toFixed(1) + "%";
+        b.classList.toggle("on", i === k);
+      });
+      if (k !== cur) { cur = k; if (rec) rec.textContent = pad(k + 1) + " / " + pad(ch.length) + " · " + ch[k].label; }
+    }
+    v.addEventListener("timeupdate", upd);
+    v.addEventListener("seeked", upd);
+    upd();
+  });
 
   let lb = null;
   function openLightbox(v) {

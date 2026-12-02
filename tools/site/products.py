@@ -1,14 +1,26 @@
 """Content for the Scheduler, Detail and Security pages, and the template they share.
 Edit the text here, then run build.py."""
+import json
+import os
 from html import escape as E
 
 M = "assets/media/"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 
-def frame(kind, src, label, cap_left, cap_right, auto=True, preload="none"):
+def chapters(name):
+    """Chapter times of a product tour (written by tools/record/cast.py next to tour.mp4), as an HTML attribute."""
+    path = os.path.join(ROOT, M, name, "tour.json")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as f:
+        return f' data-chapters="{E(json.dumps(json.load(f), separators=(",", ":")))}"'
+
+
+def frame(kind, src, label, cap_left, cap_right, auto=True, preload="none", chap=""):
     poster = src.replace(".mp4", ".jpg")
     v = (f'<video {"data-auto " if auto else ""}muted loop playsinline preload="{preload}" poster="{poster}" '
-         f'aria-label="{E(label)}"><source src="{src}" type="video/mp4"></video>')
+         f'aria-label="{E(label)}"{chap}><source src="{src}" type="video/mp4"></video>')
     if kind == "phone":
         return f'<div class="handset">{v}</div><p class="cap"><span class="rec">{E(cap_left)}</span></p>'
     return f'<div class="screen">{v}<div class="cap"><span class="rec">{E(cap_left)}</span><span class="sub">{E(cap_right)}</span></div></div>'
@@ -20,8 +32,11 @@ def render_product(d):
     brief = f'contact.html?point={d["name"]}'
     stats = "".join(f'<div><p class="label">{E(k)}</p><b>{E(v)}</b><span>{E(t)}</span></div>' for k, v, t in d["stats"])
     n = len(d["demo"])
+    def group(i, t):
+        g = t.get("group")
+        return f'<p class="p-group">{E(g)}</p>' if g and (i == 0 or d["demo"][i - 1].get("group") != g) else ""
     tabs = "".join(
-        f'<div class="p-tab" data-src="{M}{t["src"]}" data-poster="{M}{t["src"].replace(".mp4", ".jpg")}" '
+        group(i, t) + f'<div class="p-tab" data-src="{M}{t["src"]}" data-poster="{M}{t["src"].replace(".mp4", ".jpg")}" '
         f'data-label="{E(t["title"])}" data-sub="{E(t["sub"])}">'
         f'<button type="button" class="t" aria-expanded="false"><small>{i + 1} / {n}</small>{E(t["title"])}</button>'
         f'<div class="d"><div><p>{t["text"]}</p><ul>{"".join(f"<li>{x}</li>" for x in t["points"])}</ul></div></div></div>'
@@ -34,7 +49,9 @@ def render_product(d):
     faq = "".join(f'<details><summary>{E(q)}</summary><div class="ans"><p>{a}</p></div></details>' for q, a in d["faq"])
     nxt = "".join(f'<a class="brk" href="{h}" data-go="Sentorin {nm}"><span><span class="label">{l}</span><strong>Sentorin {nm}</strong></span><span class="arr" aria-hidden="true"></span></a>'
                   for l, nm, h in d["next"])
-    hero_media = frame(d["kind"], M + d["hero"][0], d["hero"][1], d["hero"][1], d["hero"][2], preload="metadata")
+    key = d["hero"][0].split("/")[0]
+    hero_media = frame(d["kind"], M + d["hero"][0], d["hero"][1], d["hero"][1], d["hero"][2], preload="metadata",
+                       chap=chapters(key) if d["hero"][0].endswith("tour.mp4") else "")
     return f"""<main id="main">
 <section class="p-hero grid-bg">
   <div class="wrap">
@@ -45,7 +62,7 @@ def render_product(d):
         <p class="tagline">{d["tagline"]}</p>
         <p class="lead">{d["lead"]}</p>
         <ul class="chips">{chips}</ul>
-        <div class="actions"><a class="btn" href="#demo">Watch the demo <span class="arr"></span></a><a class="btn btn-ghost" href="{brief}" data-go="Request a briefing">Request a briefing</a></div>
+        <div class="actions"><a class="btn" href="#demo">See every feature <span class="arr"></span></a><a class="btn btn-ghost" href="{brief}" data-go="Request a briefing">Request a briefing</a></div>
       </div>
       <div class="ph-media">{hero_media}</div>
     </div>
@@ -129,30 +146,60 @@ PRODUCTS["scheduler"] = dict(
     tagline="The department's schedule, overtime list and policy manual, in every officer's pocket.",
     lead="Schedules, overtime, leave and notices for a police department, built to keep working when the network does not.",
     chips=["Version 0.6 · pilot", "iPhone", "Android", "Web"],
-    hero=("scheduler/home.mp4", "Sentorin Scheduler home screen", "Demo department"),
+    hero=("scheduler/tour.mp4", "Sentorin Scheduler tour, recorded in the app", "Demo department"),
     mission="Shift work runs on paper calendars, group texts and a sergeant's memory. <span class=\"dim\">Scheduler puts the whole department's month, the overtime list, the contract rules and the policy manual in one app that still works in a basement with no signal.</span>",
     stats=[("Platforms", "3", "iPhone, Android and the web, from one codebase"),
            ("Overtime offer", "15 min", "Each person on the list gets 15 minutes before it moves on"),
            ("Automated tests", "413", "Server, sync engine and real-browser tests"),
            ("Agencies", "Walled off", "Each agency's records separated by the database itself")],
     stats_note="Test count from the current build. Pilots run on synthetic data until security, legal, procurement and hosting reviews are complete.",
-    demo_lead="Recorded in the app on a demo department. Pick a step, or let it play through.",
+    demo_lead="Fifteen clips recorded in the app on a demo department, one for each part of it. Pick one, or let them play through.",
     demo=[
-        dict(title="Home", src="scheduler/home.mp4", sub="Signed in as a sergeant",
-             text="The screens officers use every shift sit on one page, in the order the department sketched them. Supervisors get their tools underneath.",
-             points=["Calendar, schedule, activity sheet, vehicles, uniform, policy", "Overtime list, training, rotations, leave, payroll", "Online and sync status always at the top"]),
-        dict(title="Calendar", src="scheduler/calendar.mp4", sub="December, demo department",
+        dict(group="Every officer", title="Shift home", src="scheduler/home.mp4", sub="Signed in as a sergeant",
+             text="Everything an officer opens during a shift sits on one page, in the order the department sketched it. Supervisors get their tools underneath, and the sync status is always at the top.",
+             points=["Calendar, schedule, activity sheet, vehicles, uniform, policy", "Overtime list, training, rotations, leave, payroll, agency rules, devices", "Online or offline, and when it last synced"]),
+        dict(group="Every officer", title="Calendar", src="scheduler/calendar.mp4", sub="December, demo department",
              text="Everyone's shifts for the month, colour-coded by shift. Tap a day to see who is on days, nights, school and dispatch.",
              points=["Filter by squad or just your own shifts", "Your working days marked", "Supervisors change shifts from here"]),
-        dict(title="Overtime", src="scheduler/overtime.mp4", sub="Supervisor view",
-             text="An open shift goes down the overtime list one person at a time, 15 minutes each. Nothing is assigned until a supervisor approves.",
-             points=["One list by rank, then seniority", "People inside their rest hours are skipped", "Minimum staffing for every line"]),
-        dict(title="Offline", src="scheduler/offline.mp4", sub="Network switched off",
-             text="An officer asks for two vacation days with the phone offline. The contract rule is checked on the spot, and the request goes to the sergeant when the phone reconnects.",
+        dict(group="Every officer", title="My schedule", src="scheduler/schedule.mp4", sub="Signed in as an officer",
+             text="An officer's next shift, the shifts after it, and one place to ask for time off, extra hours or a trade.",
+             points=["Next shift with beat and squad", "Day off, extension and trade requests", "Requests go to a supervisor; nothing changes until approved"]),
+        dict(group="Every officer", title="Offline", src="scheduler/offline.mp4", sub="Network switched off",
+             text="An officer asks for two vacation days with the phone offline. The contract rule is shown on the spot, and the request goes to the sergeant when the phone reconnects.",
              points=["Rules such as “3 off per squad; the 3rd uses a personal day”", "Changes wait safely on the phone", "One tap to sync when the network is back"]),
-        dict(title="Policy", src="scheduler/policy.mp4", sub="Demo documents",
+        dict(group="Every officer", title="Policy", src="scheduler/policy.mp4", sub="Demo documents",
              text="The department's documents are kept on every phone, so they open with no signal. Search looks inside documents as well as titles.",
              points=["Posted by an administrator or sergeant, many files at once", "Documents can require acknowledgement", "Never stored in the source code"]),
+        dict(group="Every officer", title="Mailbox", src="scheduler/mailbox.mp4", sub="Alerts and messages",
+             text="Requests waiting on you come first, then alerts: a vehicle problem, a uniform request, a vacation request. Messages go to a squad or one person.",
+             points=["What is waiting for you, at the top", "Messages to squads or people", "Kept as department records: never edited or deleted"]),
+        dict(group="Supervisors", title="Overtime", src="scheduler/overtime.mp4", sub="Supervisor view",
+             text="An open shift goes down the overtime list one person at a time, 15 minutes each. Nothing is assigned until a supervisor approves.",
+             points=["One list by rank, then seniority", "People inside their rest hours are skipped", "Minimum staffing for every line"]),
+        dict(group="Supervisors", title="Activity sheet and tasks", src="scheduler/tasks.mp4", sub="Sergeant's view",
+             text="A sergeant gives a squad a task for the day and sees whether it was done. The daily activity reports from the squad arrive for review.",
+             points=["Start-of-shift checklist", "Tasks by squad and day, marked done by officers", "Calls, stops, citations and reports; reviewed and signed"]),
+        dict(group="Supervisors", title="Vehicles", src="scheduler/vehicles.mp4", sub="Signing out Car 15",
+             text="Who has which car, which are free and which are out of service. Taking a car starts with its inspection; anything not OK goes to the supervisor.",
+             points=["Lights and siren, tires, fuel, first aid kit, rear seat, mileage", "Out of service with the reason", "Radios and body cameras signed out the same way"]),
+        dict(group="Supervisors", title="Uniform", src="scheduler/uniform.mp4", sub="Inspections and requests",
+             text="Inspection due dates for each officer or for everyone, requests for new items, and the inspections waiting for a sergeant's review.",
+             points=["Set a date for everyone or by officer", "Requests marked ordered, issued or declined with a note", "Who is not done yet"]),
+        dict(group="Supervisors", title="Training planner", src="scheduler/training.mp4", sub="CPR and first aid",
+             text="Who still needs a class this year, and who should go to each session: people already on duty first, then whoever costs the least overtime.",
+             points=["Done, booked and still needed for every person", "Seats per session", "Overtime estimate for each person sent"]),
+        dict(group="Supervisors", title="Rotations", src="scheduler/rotations.mp4", sub="Pitman 2-2-3",
+             text="Build a repeating schedule from a ready-made pattern, preview it with any blocking problems, then create drafts. Officers see nothing until it is published.",
+             points=["Ready-made patterns such as Pitman 2-2-3, or your own", "Squads or single officers, with offsets", "Drafts first; publishing is a separate step"]),
+        dict(group="Supervisors", title="Leave balances", src="scheduler/leave.mp4", sub="Every person",
+             text="Vacation, holiday, sick, personal and comp time for every person, with the holiday calendar. Every change is recorded with who made it and why.",
+             points=["Search by person", "Balances checked when time off is asked for", "A full history of changes"]),
+        dict(group="Administration", title="Agency rules", src="scheduler/rules.mp4", sub="Set by the department",
+             text="What officers can see, rest hours, overtime rate, comp time, fatigue alerts and the order of the overtime list, all set by the agency.",
+             points=["Own shifts, own squad or the whole agency", "Fatigue alerts: hours in 7 days, days in a row", "Overtime order: rotating, seniority, or rank then seniority"]),
+        dict(group="Administration", title="Devices and accounts", src="scheduler/devices.mp4", sub="Administrator view",
+             text="Every phone and computer holding department data. Revoking one signs it out and erases its copy the next time it connects.",
+             points=["Last user and last sync for each device", "Changes the server refused, if any", "Push, text and email status"]),
     ],
     roles_title="Built for every rank", roles_lead="The same app, with the tools each person needs.",
     roles=[("Officers", "Your shifts, your way", "See your schedule, request time off, trade shifts and read policies, even with no signal."),
@@ -192,27 +239,51 @@ PRODUCTS["detail"] = dict(
     tagline="Draw the route. Get the fewest officers, each placed where they watch the most.",
     lead="Event staffing for parades, festivals and holiday crowds, with officers on standby at the station as backup.",
     chips=["Working build", "Web", "Map-based", "Commander approval"],
-    hero=("detail/route.mp4", "Drawing a parade route in Sentorin Detail", "Synthetic town"),
+    hero=("detail/tour.mp4", "Sentorin Detail tour, recorded in the app", "Synthetic town"),
     mission="A flat crowd ratio sends too many officers to the wrong corners. <span class=\"dim\">Detail places each officer where they watch the most, keeps every barricaded side street within reach of someone, and explains every line of the number so a commander can defend it.</span>",
-    stats=[("Demo plan", "13", "Officers on duty for a 6,000-person holiday parade"),
-           ("Flat ratio", "21", "What 1 officer per 500 people would have called for"),
+    stats=[("Demo plan", "18", "On duty for a 6,000-person New Year's Eve parade with alcohol served"),
+           ("Flat ratio", "30", "The app's comparison: 1 officer per 500 people, before placement"),
            ("Foot posts", "Fewest", "Found by an exact optimiser where it can finish in time"),
            ("Hand-off", "Signed", "Approved plans sent to Scheduler through a signed API")],
     stats_note="Demo figures from the recording below: a synthetic town, synthetic places and the department's default settings. Defaults are starting points, not standards.",
-    demo_lead="Recorded in the app on a synthetic town. Pick a step, or let it play through.",
+    demo_lead="A whole plan, start to finish, recorded in the app on a synthetic town. Pick a step, or let it play through.",
     demo=[
-        dict(title="Draw the route", src="detail/route.mp4", sub="Synthetic town",
-             text="Find the town, then click along the parade route from start to finish, or outline the event area. Draw as many areas as the event has sites.",
-             points=["Routes, event areas, known posts and hotspots", "Bars, venues, transit, schools and parks looked up nearby", "Add a missing place, rename one, or mark it closed"]),
-        dict(title="Describe the day", src="detail/event.mp4", sub="Holiday parade",
-             text="Date, times, expected crowd, alcohol, threat level, weather and past incidents. Risky conditions shorten each officer's reach, so posts move closer together.",
-             points=["Holidays and high-activity days built in", "National Weather Service forecast", "Places weighted by the hours of the event"]),
-        dict(title="Calculate", src="detail/calculate.mp4", sub="13 on duty · flat ratio 21",
-             text="One number with its reasons. Posts appear on the map with report and release times; tick a box to see each post's reach.",
-             points=["Closures, staging, foot posts, busy places, supervisors", "Counts before, during and after, and a range for crowd size", "Keep any calculated post as your own"]),
-        dict(title="Approve", src="detail/approve.mp4", sub="Shown with the repository's test stand-in for Scheduler",
-             text="A commander approves and the plan is sent as a versioned staffing request, one slot per officer. Scheduler reports back the fills and overtime hours.",
-             points=["Every approval versioned and kept", "Signed delivery, with the exact message shown", "After-action records over time"]),
+        dict(group="Draw the event", title="Find the town", src="detail/find.mp4", sub="Synthetic town",
+             text="Search for a town or address and the map flies there. Roads and places for the area are looked up and cached.",
+             points=["OpenStreetMap search", "Map data cached for each plan", "Works on a synthetic town for demos"]),
+        dict(group="Draw the event", title="Parade route", src="detail/route.mp4", sub="Main Street",
+             text="Click along the route from start to finish. The route's length appears with the crowd depth on each side, which you can change.",
+             points=["Any number of routes and areas", "Length shown for every route", "Edit or remove shapes later"]),
+        dict(group="Draw the event", title="Event area", src="detail/area.mp4", sub="Town Green",
+             text="Outline a site the event uses. Each area is planned on its own, with its share of the crowd or a figure you give it.",
+             points=["Several sites per event", "Crowd per area", "Close roads into an area"]),
+        dict(group="Draw the event", title="Posts and hotspots", src="detail/posts.mp4", sub="Command post, theatre let-out",
+             text="Add the posts you already know you need, with their type and officers, and mark spots you know get busy.",
+             points=["Fixed, traffic, entry and command posts", "Hotspots weighted from 1 to 5", "Named on the map and in the list"]),
+        dict(group="Describe it", title="When and what", src="detail/details.mp4", sub="New Year's Eve, 6,000 people",
+             text="Date, times, crowd, density, past incidents, threat level, weather, alcohol and VIPs. The date is recognised as New Year's Eve, a high-activity day.",
+             points=["Holidays and high-activity days built in", "National Weather Service forecast", "Notes for the commander"]),
+        dict(group="Describe it", title="Places nearby", src="detail/places.mp4", sub="Bars, venues, transit",
+             text="Places near the drawing, grouped by kind. Untick one to leave it out of this plan, mark one closed for good, or add a bar the map is missing.",
+             points=["Bars, venues, attractions, transit, schools, parks", "Corrections saved for every plan", "Places weighted by the hours of the event"]),
+        dict(group="Plan", title="Calculate", src="detail/calculate.mp4", sub="18 on duty · flat ratio 30",
+             text="One number for the busiest time, with a range for crowd size. Posts appear on the map; tick a box to see each post's reach.",
+             points=["Closures, staging, foot posts, busy places, supervisors", "Station standby instead of a standing reserve", "Exact optimiser for the fewest foot posts"]),
+        dict(group="Plan", title="The reasons", src="detail/reasons.mp4", sub="Every line explained",
+             text="The crowd, the risk factors and how they combine, the counts before, during and after, the checks, and every post with its report and release times.",
+             points=["Risk factors multiply, up to a cap", "Before, during and dispersal counts", "Warnings when a commander should take a look"]),
+        dict(group="Plan", title="Keep a post", src="detail/keep.mp4", sub="Commander control",
+             text="Click a post to find it on the map, then keep it as your own. It stays put, and the next calculation plans around it.",
+             points=["Drag kept posts with Edit shapes", "Change their officers", "Recalculate in seconds"]),
+        dict(group="Approve", title="Save and reopen", src="detail/save.mp4", sub="Plans library",
+             text="Name the plan and save it. The library lists every plan with its date and status; open one, or copy last year's into a new draft.",
+             points=["Draft, approved, changed or cancelled", "Copy a plan as a new draft", "Drafts also kept in the browser"]),
+        dict(group="Approve", title="Approve and send", src="detail/approve.mp4", sub="Shown with the repository's test stand-in for Scheduler",
+             text="A commander approves by name and rank, and the plan goes out as a versioned staffing request, one slot per officer. The exact message is one click away.",
+             points=["Every approval versioned and kept", "Signed delivery to Scheduler", "Cancel a plan and the shifts are released"]),
+        dict(group="Department", title="Settings", src="detail/settings.mp4", sub="Your numbers",
+             text="Every default the planner uses is the department's to change: reach, coverage, closures, ratios, shift lengths, rank titles and the weight of each kind of place.",
+             points=["Restore the default numbers any time", "Calibration from after-action records", "Rank titles sent with every request"]),
     ],
     roles_title="Built for the commander's question", roles_lead="How many, where, and why.",
     roles=[("Command staff", "A number you can defend", "Every line of the headcount has a reason, and every approved version is kept."),
@@ -252,27 +323,60 @@ PRODUCTS["security"] = dict(
     tagline="Read-only checks, detection and plain-language fixes for the agency's own machines.",
     lead="A local-first security assistant. Every finding keeps its evidence, and the dashboard never leaves the building.",
     chips=["Windows + Linux", "Read-only", "Local first", "Evidence kept"],
-    hero=("security/scan.mp4", "Sentorin Security running a full scan", "Demo mode"),
+    hero=("security/tour.mp4", "Sentorin Security tour, recorded in the app", "Demo mode"),
     mission="Small agencies rarely have a security team, but their records systems are still targets. <span class=\"dim\">Security checks each machine, scores it from a documented formula, watches the logs for attacks, and tells you in plain language what to fix first and how.</span>",
     stats=[("Demo workstation", "93", "Security score out of 100, shown with its check coverage"),
-           ("Detection rules", "9", "From brute force to log clearing and protection turned off"),
+           ("Detection rules", "12", "From brute force to log clearing and protection turned off"),
            ("Integrations on", "None", "Every outside service starts off; each request is listed"),
            ("Reports", "3", "PDF, CSV and JSON with evidence and limitations")],
     stats_note="Demo figures come from Sentorin Security's demo mode, which replays a hand-written Windows 11 workstation and badges it as demo data on every screen.",
-    demo_lead="Recorded in the app's demo mode. Pick a step, or let it play through.",
+    demo_lead="Fifteen clips recorded in the app's demo mode, from the first scan to the audit log. Pick one, or let them play through.",
     demo=[
-        dict(title="Scan and score", src="security/scan.mp4", sub="Demo mode",
-             text="Queue a full scan and the agent runs read-only checks. The score comes with its coverage, or reads Incomplete when too few checks ran.",
-             points=["Firewall, Defender, updates, UAC, accounts, encryption, Secure Boot", "Checks needing administrator rights are listed, not guessed", "Scheduled scans with quiet hours"]),
-        dict(title="Findings", src="security/findings.mp4", sub="Demo mode",
-             text="Each finding says what was found, why it matters and how to fix it, with the raw evidence the agent collected. Nothing is changed on the machine.",
-             points=["Severity, confidence, verified or heuristic", "Plain-language explanation, no AI needed", "Owners, target dates and full history"]),
-        dict(title="Detections", src="security/threats.mp4", sub="Demo mode",
-             text="Rules run over Windows and Linux logs. Related alerts are grouped into incidents, with steps to investigate and what to do next.",
-             points=["Brute force, and brute force followed by success", "Log clearing, admin-group changes, new accounts", "Defender detections and protection switched off"]),
-        dict(title="Logs", src="security/logs.mp4", sub="Demo mode",
-             text="Security-relevant events from every enrolled machine, normalised across Windows and Linux and searchable by user, address or action.",
-             points=["Failed sign-ins before the successful one", "Messages shown as plain text, never run", "Statistics by device, action and severity"]),
+        dict(group="Posture", title="Sign in", src="security/signin.mp4", sub="Local account",
+             text="A local account on the agency's own server. Nothing is sent to the internet to sign in, and a forgotten password is reset from the server itself.",
+             points=["Runs on your own computer or server", "Every sign-in is written to the audit log", "Demo mode badged on every page"]),
+        dict(group="Posture", title="Run a scan", src="security/scan.mp4", sub="Full scan · 34 checks",
+             text="Queue a full scan and the agent picks it up, check by check. Checks that need administrator rights are listed as skipped, never guessed.",
+             points=["Firewall, Defender, updates, UAC, accounts, encryption, Secure Boot", "Progress updates every two seconds", "Export the scan as JSON"]),
+        dict(group="Posture", title="Score and posture", src="security/overview.mp4", sub="93 / 100",
+             text="A score from a documented formula, shown with its check coverage. It reads Incomplete when too few checks ran. Below it: findings by severity and what to fix first.",
+             points=["Threat level and open alerts", "Recommended actions, most urgent first", "Device health at a glance"]),
+        dict(group="Posture", title="Findings", src="security/findings.mp4", sub="perfboost.exe in Temp",
+             text="What was found, why it matters and how to fix it, with the evidence the agent collected. A plain-language explanation is built by fixed rules, with no AI.",
+             points=["Severity, confidence, verified or heuristic", "Status changes with a note and full history", "Owners and target dates"]),
+        dict(group="Posture", title="Software inventory", src="security/software.mp4", sub="Installed programs",
+             text="Every installed program with its version, ready to be matched against public vulnerability data when those sources are switched on.",
+             points=["Search by name or publisher", "Known-exploited and fix-available counts", "OSV, Microsoft and NVD, each optional"]),
+        dict(group="Posture", title="Device", src="security/device.mp4", sub="RECORDS-01",
+             text="One machine's score, threat level, CPU, memory and disk, system details, open findings and recent scans.",
+             points=["Scan now, rename or revoke", "Health charts over time", "All findings for the device"]),
+        dict(group="Detection", title="Threat detection", src="security/threats.mp4", sub="12 detection rules",
+             text="An alert explains what happened, how to investigate and what to do, with the matching log events. The rules themselves are listed with their triggers and an on/off switch.",
+             points=["Brute force, log clearing, new admins and accounts", "Defender detections and protection turned off", "Triage status and notes"]),
+        dict(group="Detection", title="Behavior", src="security/behavior.mp4", sub="Office → PowerShell chain",
+             text="Process and system telemetry correlated into one detection: an Office document launched PowerShell, which reached the internet and turned off protection. The evidence explains why it fired.",
+             points=["MITRE ATT&CK techniques", "Process tree and triggering events", "Nothing is remediated automatically"]),
+        dict(group="Detection", title="Logs and events", src="security/logs.mp4", sub="Windows Defender and System",
+             text="Security events from every enrolled machine, normalised across Windows and Linux. Search by message, user, address or process and open any event for its fields.",
+             points=["Filter by severity, category, action and date", "Alerts that include the event", "Messages shown as plain text, never run"]),
+        dict(group="Detection", title="Network", src="security/network.mp4", sub="Exposure and scan scope",
+             text="Listening ports, network interfaces, DNS and Wi-Fi security from the last scan. Network scans can only reach the ranges you add to the scope.",
+             points=["What each device exposes", "Scope by network range or host", "Nothing scanned outside the scope"]),
+        dict(group="Operations", title="Scheduled scans", src="security/schedule.mp4", sub="Daily full scan",
+             text="A daily full scan keeps the score, the inventory and the logs current. A scan the agent misses is reported as missed.",
+             points=["Daily, at the time you choose", "In the agency's time zone", "Switch a schedule on or off"]),
+        dict(group="Operations", title="Analytics and reports", src="security/reports.mp4", sub="CSV export",
+             text="Trends from stored data: score history, findings by week, alerts per day, device health and scan outcomes. Reports come as PDF, CSV or JSON with a SHA-256.",
+             points=["A metric with no data says so", "7 days to a year", "Reports saved in Sentinel's reports folder"]),
+        dict(group="Operations", title="Offline explanations", src="security/assistant.mp4", sub="No AI needed",
+             text="Summarise a scan in plain words and read a CVSS vector metric by metric, built by fixed rules. An optional local AI model can chat about stored data, with citations.",
+             points=["What ran, what was skipped and why", "Every CVSS metric explained", "Local model off by default"]),
+        dict(group="Operations", title="Audit log", src="security/audit.mp4", sub="Tamper check",
+             text="Every action is logged with a hash of the entry before it. Verifying recomputes the whole chain, so an edited or deleted entry shows up as a break.",
+             points=["Who did what, and when", "Details for each entry", "Notifications and data retention settings"]),
+        dict(group="Operations", title="Integrations", src="security/integrations.mp4", sub="All off by default",
+             text="Every outside service Sentinel could contact, what it is used for and exactly what would leave the computer. Each is off until you switch it on.",
+             points=["OSV, NVD, CISA KEV, EPSS, Microsoft, HIBP", "API keys stored on the server", "Outbound data log of every request"]),
     ],
     roles_title="Security without a security team", roles_lead="Clear enough for a small department, deep enough for IT.",
     roles=[("IT and records", "Know every machine", "Read-only checks, findings with evidence, detections and fix steps for every workstation and server."),

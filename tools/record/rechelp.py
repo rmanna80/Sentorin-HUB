@@ -1,4 +1,3 @@
-import os
 """Helpers for recording app walkthroughs with Playwright: visible taps, smooth scrolls,
 clip markers, and ffmpeg cutting into web-ready MP4s."""
 import subprocess, time, os

@@ -11,7 +11,9 @@ import json
 import os
 from html import escape as E
 
-from products import PRODUCTS, render_product
+import re
+
+from products import PRODUCTS, chapters, render_product
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PARTS = os.path.join(os.path.dirname(__file__), "partials")
@@ -163,6 +165,7 @@ def build():
             body = render_product(d)
         else:
             body = open(os.path.join(PARTS, p["body"]), encoding="utf-8").read()
+            body = re.sub(r"\{\{CH:(\w+)\}\}", lambda m: chapters(m.group(1)), body)  # tour chapter times
         html = head(p) + header(p.get("active")).replace("{attrs}", p.get("attrs", "")) + body + "\n" + footer(p.get("scripts", []))
         with open(os.path.join(ROOT, p["file"]), "w", encoding="utf-8") as f:
             f.write(html)
