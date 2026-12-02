@@ -72,20 +72,92 @@
     t.addEventListener("blur", () => { hover = -1; light(); });
   });
 
-  /* the trident starts on the right beside the headline, then slides left and
-     stays while the four chapters scroll past on the right */
+  /* The trident waits on the right beside the headline. The headline fades as you scroll, and only
+     then does the trident glide left, in a stretch of scroll of its own, so it never crosses text.
+     The first point's chapter arrives after the glide; at the end of the four points the trident stays
+     put and fades while the next section slides over it. */
   const holder = document.getElementById("trHolder");
+  const svgEl = document.getElementById("trStage");
+  const story = document.querySelector(".story-home");
+  const heroCopy = document.querySelector(".hero-copy");
+  const hudBar = document.querySelector(".stage-hud");
   const chaps = [...document.querySelectorAll(".chap")];
+  const firstCard = chaps[0] && chaps[0].querySelector(".chap-card");
   const wide = window.matchMedia("(min-width: 1001px)");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const lerp = (a, b, t) => a + (b - a) * t;
-  let queued = false;
-  function frame() {
+  const easeIO = (t) => (1 - Math.cos(Math.PI * t)) / 2;   // gentle at both ends, no sudden rush in the middle
+  const GAP = 32, SC_END = 0.88;
+  let L = null;          // layout, measured on load and resize
+  let spacer = 0;        // extra room given to the glide, in px, above the first chapter
+  let d = 0;             // displayed glide progress (0 right, 1 left), eased toward the scroll
+  let lastT = 0, queued = false;
+
+  // where the trident's box sits on screen for a glide progress e (0..1) and a scale
+  function box(e) {
+    const g = L.g, tx = lerp(L.tx0, 0, e), sc = lerp(1, SC_END, e);
+    const map = (x, c) => c + (x - c) * sc;
+    return { left: map(g.x, g.cx) + tx, right: map(g.x + g.w, g.cx) + tx, top: map(g.y, g.cy), bottom: map(g.y + g.h, g.cy) };
+  }
+  function measure() {
+    if (!holder || !svgEl || !wide.matches) { L = null; return; }
+    const vh = window.innerHeight, vw = window.innerWidth;
+    holder.style.transform = "none";
+    if (heroCopy) { heroCopy.style.opacity = ""; heroCopy.style.transform = ""; }
+    // the trident's untransformed box inside the stage (the stage is pinned at the top)
+    const hb = holder.getBoundingClientRect(), stTop = holder.parentElement.getBoundingClientRect().top;
+    const hTop = hb.top - stTop;
+    let h = hb.height, w = h * 800 / 1050;
+    if (w > hb.width * 0.92) { w = hb.width * 0.92; h = w * 1050 / 800; }
+    const g = { x: hb.left + (hb.width - w) / 2, y: hTop + (hb.height - h) / 2, w, h, cx: hb.left + hb.width / 2, cy: hTop + hb.height / 2 };
+    const sY = window.scrollY;
+    const cr = heroCopy ? heroCopy.getBoundingClientRect() : { right: 0 };
+    // start far enough right to clear the headline
+    const tx0 = Math.max(vw * 0.5, cr.right + GAP - g.x);
+    L = { vh, vw, g, tx0 };
+    // the headline is gone (faded) by f1; the glide may start once the lag margin has passed too
+    const f0 = vh * 0.03, f1 = vh * 0.28, lag = vh * 0.08;
+    const A = f1 + lag;
+    // the glide must be finished before the first chapter's card reaches the trident's bottom edge
+    const end = box(1);
+    const cardTop0 = firstCard ? firstCard.getBoundingClientRect().top + sY - spacer : vh * 1.2;
+    const need = Math.min(Math.max(vh * 0.62, 400), 820);
+    const sB0 = cardTop0 - end.bottom - GAP - lag;
+    spacer = Math.max(0, Math.round(A + need - sB0));
+    if (chaps[0]) chaps[0].style.marginTop = spacer ? spacer + "px" : "";
+    const B = Math.min(sB0 + spacer, A + need * 1.25);
+    Object.assign(L, { f0, f1, lag, A, B });
+  }
+  const tAt = (s) => clamp01((s - L.A) / (L.B - L.A));
+  function apply(now) {
     queued = false;
-    const vh = window.innerHeight;
-    if (holder && wide.matches) {
-      const t = Math.max(0, Math.min(1, window.scrollY / (vh * 0.75)));
-      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      holder.style.transform = `translateX(${lerp(50, 0, e).toFixed(2)}vw) scale(${lerp(1, 0.88, e).toFixed(3)})`;
+    const s = window.scrollY, vh = window.innerHeight;
+    if (L) {
+      // headline: fades and lifts away before the trident moves
+      if (heroCopy) {
+        const k = clamp01((s - L.f0) / (L.f1 - L.f0));
+        heroCopy.style.opacity = (1 - k).toFixed(3);
+        heroCopy.style.transform = k ? `translate3d(0,${(-k * 40).toFixed(1)}px,0)` : "";
+        heroCopy.style.pointerEvents = k > 0.9 ? "none" : "";
+      }
+      // glide: eased toward the scroll position, never more than a short lag behind or ahead of it
+      const target = tAt(s);
+      const dt = lastT ? Math.min(64, now - lastT) : 16;
+      lastT = now;
+      d = reduceMotion ? target : d + (target - d) * (1 - Math.exp(-dt / 90));
+      d = Math.max(tAt(s - L.lag), Math.min(tAt(s + L.lag), d));
+      if (Math.abs(target - d) < 0.0005) d = target;
+      const e = easeIO(d);
+      // end of the four points: hold still, fade, and let the next section cover it
+      const out = story ? Math.max(0, vh - story.getBoundingClientRect().bottom) : 0;
+      holder.style.transform = `translate3d(${lerp(L.tx0, 0, e).toFixed(1)}px,${out.toFixed(1)}px,0) scale(${lerp(1, SC_END, e).toFixed(4)})`;
+      holder.style.opacity = out ? (1 - clamp01(out / (vh * 0.35))).toFixed(3) : "";
+      if (hudBar) {   // its caption stays with it
+        hudBar.style.transform = out ? `translate3d(0,${out.toFixed(1)}px,0)` : "";
+        hudBar.style.opacity = holder.style.opacity;
+      }
+      if (d !== target) request(); else lastT = 0;
     }
     let r = -1;
     chaps.forEach((c, i) => {
@@ -94,10 +166,24 @@
     });
     if (r !== reading) { reading = r; light(); }
   }
-  const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  function request() { if (!queued) { queued = true; requestAnimationFrame(apply); } }
+  function relayout() {
+    measure();
+    if (!L) {
+      if (holder) { holder.style.transform = ""; holder.style.opacity = ""; }
+      if (hudBar) { hudBar.style.transform = ""; hudBar.style.opacity = ""; }
+      if (heroCopy) { heroCopy.style.opacity = ""; heroCopy.style.transform = ""; heroCopy.style.pointerEvents = ""; }
+      if (chaps[0]) chaps[0].style.marginTop = "";
+      spacer = 0;
+    } else d = tAt(window.scrollY);
+    request();
+  }
   window.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", request);
-  frame();
+  let rt = null;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(relayout, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  window.addEventListener("load", relayout);
+  relayout();
 
   /* ---------- Find your point ---------- */
   const ROLES = [
@@ -106,7 +192,7 @@
     { label: "Patrol officer", picks: [["scheduler", "Your shifts, trades and time off on your phone, even with no signal."], ["ink", "A pen you can't lose, a cuff key on you, and a bracelet that speaks for you."]] },
     { label: "Scheduling or admin", picks: [["scheduler", "Rotations, contract rules, leave balances and payroll hours in one place."], ["detail", "Approved event plans arrive as open shifts with report and release times."]] },
     { label: "IT or records", picks: [["security", "Read-only checks, detections and plain-language fix steps for every machine."], ["scheduler", "Each agency's records walled off by the database itself."]] },
-    { label: "EMS or first responder", picks: [["ink", "Scan an officer's bracelet. Verified responders see the full emergency profile, and every view is logged."]] },
+    { label: "EMS or first responder", picks: [["ink", "Tap an officer's bracelet with any NFC phone. Verified responders see the full emergency profile, and every view is logged."]] },
   ];
   const rolesEl = document.getElementById("roles"), picksEl = document.getElementById("picks");
   if (rolesEl && picksEl) {

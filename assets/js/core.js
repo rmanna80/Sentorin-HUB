@@ -8,6 +8,31 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* ---------- smooth scrolling: wheel and trackpad glide (Lenis); touch scrolling stays native ---------- */
+  const lenis = !reduce && window.Lenis ? new window.Lenis({ lerp: 0.085, smoothWheel: true, autoRaf: true }) : null;
+  if (lenis) root.classList.add("lenis-on");
+  const anchorOffset = () => (parseFloat(getComputedStyle(root).getPropertyValue("--hdr")) || 72) + 60;
+  // scroll to a y position or an element (landing below the header, like the CSS scroll-padding)
+  window.SCROLL = (to, opt) => {
+    const y = typeof to === "number" ? to : to.getBoundingClientRect().top + window.scrollY - anchorOffset();
+    if (lenis) lenis.scrollTo(y, Object.assign({ duration: 1.1 }, opt || {}));
+    else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  };
+  window.SCROLL_LOCK = (on) => { if (lenis) on ? lenis.stop() : lenis.start(); };
+  if (lenis) {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const url = new URL(a.href, location.href);
+      if (url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+      const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      history.pushState(null, "", url.hash);
+      window.SCROLL(el);
+    });
+  }
+
   /* ---------- header: solid once scrolled, Products menu, phone menu ---------- */
   const hdr = $(".hdr");
   const solidAlways = document.body.hasAttribute("data-solid");
@@ -46,6 +71,7 @@
     drawer.setAttribute("aria-hidden", String(!open));
     hdr.classList.toggle("menu-open", open);
     document.body.classList.toggle("locked", open);
+    window.SCROLL_LOCK(open);
     if (open) { const f = drawer.querySelector("a"); f && f.focus(); }
   }
   if (mBtn && drawer) {
@@ -94,7 +120,7 @@
   top.className = "totop"; top.type = "button"; top.setAttribute("aria-label", "Back to top");
   top.innerHTML = "<i></i>";
   document.body.appendChild(top);
-  top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+  top.addEventListener("click", () => window.SCROLL(0));
   const bar = document.body.hasAttribute("data-progress") ? document.createElement("div") : null;
   if (bar) { bar.className = "progress"; document.body.appendChild(bar); }
   function onScroll() {
@@ -208,7 +234,7 @@
       document.body.appendChild(lb);
       lb.querySelector("button").addEventListener("click", () => lb.close());
       lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
-      lb.addEventListener("close", () => { const lv = lb.querySelector("video"); lv.pause(); lv.removeAttribute("src"); lv.load(); });
+      lb.addEventListener("close", () => { const lv = lb.querySelector("video"); lv.pause(); lv.removeAttribute("src"); lv.load(); window.SCROLL_LOCK(false); });
     }
     const lv = lb.querySelector("video");
     const src = v.currentSrc || (v.querySelector("source") || {}).src;
@@ -216,6 +242,7 @@
     lb.querySelector("span").textContent = v.getAttribute("aria-label") || "Recorded in the app";
     lv.src = src; lv.currentTime = 0;
     if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+    window.SCROLL_LOCK(true);
     lv.play().catch(() => {});
   }
 

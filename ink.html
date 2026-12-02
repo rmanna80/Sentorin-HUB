@@ -47,7 +47,7 @@
     </div>
   </div>
 </header>
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" data-lenis-prevent>
   <p class="label">Products</p>
   <a class="mega-item" href="scheduler.html" data-go="Sentorin Scheduler"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Scheduler</b><span>Schedules, overtime and leave. Works with no signal.</span></a><a class="mega-item" href="detail.html" data-go="Sentorin Detail"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Detail</b><span>Event staffing, with a reason for every post.</span></a><a class="mega-item" href="security.html" data-go="Sentorin Security"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Security</b><span>Checks and detection for your own machines.</span></a><a class="mega-item" href="ink.html" data-go="Sentorin Ink" aria-current="page"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Ink</b><span>The pen and the emergency bracelet.</span></a>
   <p class="label">Sentorin</p>
@@ -73,20 +73,20 @@
 
 
 <!-- ================= PEN ================= -->
-<section class="band" id="pen" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="story" id="penStory">
-      <div class="fig">
-        <div class="fig-hud">
-          <span><span class="live"></span>Pen · <span id="penHudName">Assembled</span></span>
-          <span class="parts" id="penParts" role="group" aria-label="Jump to a part"></span>
+<section class="scene-band" id="pen">
+  <div class="scene" id="penScene">
+    <div class="scene-pin">
+      <div class="wrap scene-in">
+        <div class="scene-hud">
+          <span><span class="live"></span>Pen · <b class="sc-name">Assembled</b></span>
+          <span class="sc-hint">Scroll to take it apart</span>
           <span class="toggle" role="group" aria-label="View">
             <button type="button" id="viewOut" aria-pressed="true">Outside</button>
             <button type="button" id="viewCut" aria-pressed="false">Cutaway</button>
           </span>
         </div>
-        <div class="fig-box">
-          <svg id="penSvg" class="pen-svg" viewBox="0 0 1320 420" role="img" aria-labelledby="penT">
+        <div class="scene-fig">
+          <svg id="penSvg" class="fig-svg pen-svg" viewBox="0 0 1320 420" role="img" aria-labelledby="penT">
             <title id="penT">Side view of the Sentorin pen. Scroll to take it apart into its cuff key, NFC chip, Bluetooth board, ink cartridge and body.</title>
             <defs>
               <linearGradient id="gun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f43"/><stop offset=".16" stop-color="#858d92"/><stop offset=".3" stop-color="#2b2f32"/><stop offset=".62" stop-color="#0f1112"/><stop offset=".86" stop-color="#24282b"/><stop offset="1" stop-color="#121416"/></linearGradient>
@@ -179,57 +179,19 @@
               <text class="pn-lbl" x="900" y="160" text-anchor="middle">Clip</text>
             </g>
           </svg>
+          <svg class="sc-lead" aria-hidden="true"><path/><circle r="4"/></svg>
+          <div class="sc-cards" aria-live="polite">
+            <article class="sc-card" data-name="Assembled" data-short="Pen" data-e="0" data-f="-1" data-len="0.7"><p class="label">The pen</p><h3>It looks like a pen</h3><p>A blacked-out metal barrel, a bolt-action knock and a flat clip. It writes like any good pen. Scroll, and it comes apart into the five parts that make it a Sentorin.</p><button class="btn btn-ghost btn-sm" type="button" id="boltBtn">Work the bolt</button></article>
+            <article class="sc-card" data-name="Coming apart" data-short="Apart" data-e="in" data-f="-1" data-len="1.1" data-jump="0.98"><p class="label">Take it apart</p><h3>Five parts, one pen</h3><p>The cuff key, the NFC chip in the cap, the Bluetooth board and its cells, the ink cartridge, and the body that holds them.</p></article>
+            <article class="sc-card" data-name="Cuff key" data-short="Cuff key" data-e="1" data-f="0" data-len="0.8"><p class="label">Part 1 of 5</p><h3>Cuff key</h3><p>A handcuff key forms the end of the bolt. It rides in your pocket every shift, so it is there when the one on your belt is not.</p><dl class="sc-spec"><div><dt>Where</dt><dd>End of the bolt</dd></div><div><dt>Carried</dt><dd>On the pocket clip</dd></div></dl></article>
+            <article class="sc-card" data-name="NFC chip" data-short="NFC" data-e="1" data-f="1" data-fx="nfc" data-len="0.8"><p class="label">Part 2 of 5</p><h3>NFC business card</h3><p>A passive NFC tag sealed in the plastic cap. Tap the pen to any phone and your business card opens with a Save contact button. No app, no battery.</p><dl class="sc-spec"><div><dt>Tag</dt><dd>NTAG213, passive</dd></div><div><dt>Where</dt><dd>Plastic end cap</dd></div><div><dt>Reads on</dt><dd>Any NFC phone</dd></div></dl></article>
+            <article class="sc-card" data-name="Bluetooth board" data-short="Bluetooth" data-e="1" data-f="2" data-cut="1" data-fx="ble" data-len="0.8"><p class="label">Part 3 of 5</p><h3>Bluetooth locator</h3><p>A board smaller than a fingernail sends a short signal every 2 seconds through a plastic window in the barrel. The app shows how close the pen is and when it was last seen.</p><dl class="sc-spec"><div><dt>Module</dt><dd>BC832 · nRF52832</dd></div><div><dt>Board</dt><dd>11.35 × 8.9 mm</dd></div><div><dt>Power</dt><dd>2 × SR626SW cells</dd></div><div><dt>Low battery</dt><dd>Signals 5× less often</dd></div></dl></article>
+            <article class="sc-card" data-name="Ink cartridge" data-short="Ink" data-e="1" data-f="3" data-cut="1" data-len="0.8"><p class="label">Part 4 of 5</p><h3>Ink cartridge</h3><p>A replaceable refill runs the length of the barrel on its own spring. Swap it without touching the electronics.</p><dl class="sc-spec"><div><dt>Type</dt><dd>Replaceable refill</dd></div><div><dt>Knock</dt><dd>Bolt action</dd></div></dl></article>
+            <article class="sc-card" data-name="Body" data-short="Body" data-e="1" data-f="4" data-len="0.8"><p class="label">Part 5 of 5</p><h3>Body</h3><p>A black metal barrel and grip, a flat clip, and a short plastic section in front of the electronics so the Bluetooth signal gets out.</p><dl class="sc-spec"><div><dt>Finish</dt><dd>Black</dd></div><div><dt>Radio window</dt><dd>Front 10 mm, plastic</dd></div><div><dt>Bore</dt><dd>9.5 mm</dd></div></dl></article>
+            <article class="sc-card" data-name="Back together" data-short="Whole" data-e="out" data-f="-1" data-len="1" data-jump="0.98"><p class="label">Back together</p><h3>Everything in one pen</h3><p>A card that never runs out, a locator that runs on two coin cells, and a key that is always on you. Switch to the cutaway to see it all inside.</p><p class="note">Prototype: board revision 0.3, not yet released for manufacture. Battery life and range are still being measured.</p></article>
+          </div>
         </div>
-      </div>
-
-      <div class="steps-col" id="penSteps">
-        <div class="pstep" data-e="0" data-f="-1" data-name="Assembled">
-          <p class="label">The pen</p>
-          <h3>It looks like a pen</h3>
-          <p>A blacked-out metal barrel, a bolt-action knock and a flat clip. It writes like any good pen. Four things inside make it a Sentorin.</p>
-          <button class="btn btn-ghost" type="button" id="boltBtn">Work the bolt</button>
-        </div>
-        <div class="pstep" data-e="in" data-f="-1" data-name="Coming apart">
-          <p class="label">Take it apart</p>
-          <h3>Five parts, one pen</h3>
-          <p>Keep scrolling and it comes apart: the cuff key, the NFC chip in the cap, the Bluetooth board and its cells, the ink cartridge, and the body that holds them.</p>
-        </div>
-        <div class="pstep" data-e="1" data-f="0" data-name="Cuff key">
-          <p class="label">Part 1 of 5</p>
-          <h3>Cuff key</h3>
-          <p>A handcuff key forms the end of the bolt. It rides in your pocket every shift, so it is there when the one on your belt is not.</p>
-          <table><tr><th>Where</th><td>End of the bolt</td></tr><tr><th>Carried</th><td>On the pocket clip</td></tr></table>
-        </div>
-        <div class="pstep" data-e="1" data-f="1" data-fx="nfc" data-name="NFC chip">
-          <p class="label">Part 2 of 5</p>
-          <h3>NFC business card</h3>
-          <p>A passive NFC tag sealed in the plastic cap. Tap the pen to any phone and your digital business card opens with a Save contact button. No app and no battery needed.</p>
-          <table><tr><th>Tag</th><td>NTAG213, passive</td></tr><tr><th>Where</th><td>Plastic end cap</td></tr><tr><th>Reads on</th><td>Any NFC phone</td></tr></table>
-        </div>
-        <div class="pstep" data-e="1" data-f="2" data-cut="1" data-fx="ble" data-name="Bluetooth board">
-          <p class="label">Part 3 of 5</p>
-          <h3>Bluetooth locator</h3>
-          <p>A Fanstel BC832 module on a board smaller than a fingernail sends a short Bluetooth signal every 2 seconds, through a plastic window in the barrel. The Sentorin app shows how close the pen is, when it was last seen, and lets you mark it lost.</p>
-          <table><tr><th>Module</th><td>BC832 · Nordic nRF52832</td></tr><tr><th>Board</th><td>11.35 × 8.9 mm</td></tr><tr><th>Power</th><td>2 × SR626SW cells</td></tr><tr><th>Low battery</th><td>Signals 5× less often</td></tr></table>
-        </div>
-        <div class="pstep" data-e="1" data-f="3" data-cut="1" data-name="Ink cartridge">
-          <p class="label">Part 4 of 5</p>
-          <h3>Ink cartridge</h3>
-          <p>A replaceable refill runs the length of the barrel on its own spring. Swap it without touching the electronics.</p>
-          <table><tr><th>Type</th><td>Replaceable refill</td></tr><tr><th>Knock</th><td>Bolt action</td></tr></table>
-        </div>
-        <div class="pstep" data-e="1" data-f="4" data-name="Body">
-          <p class="label">Part 5 of 5</p>
-          <h3>Body</h3>
-          <p>A black metal barrel and grip, a flat clip, and a short plastic section at the front of the electronics so the Bluetooth signal gets out.</p>
-          <table><tr><th>Finish</th><td>Black</td></tr><tr><th>Radio window</th><td>Front 10 mm, plastic</td></tr><tr><th>Bore</th><td>9.5 mm</td></tr></table>
-        </div>
-        <div class="pstep" data-e="out" data-f="-1" data-name="Assembled">
-          <p class="label">Back together</p>
-          <h3>Everything in one pen</h3>
-          <p>A card that never runs out, a locator that runs on two coin cells, and a key that is always on you. Switch to the cutaway to see it all inside.</p>
-          <p class="note">Prototype: board revision 0.3, not yet released for manufacture. Battery life and range are still being measured.</p>
-        </div>
+        <nav class="scene-rail" aria-label="Parts of the pen"></nav>
       </div>
     </div>
   </div>
@@ -268,58 +230,33 @@
 </section>
 
 <!-- ================= BRACELET ================= -->
-<section class="band" id="bracelet" style="padding-bottom:0">
-  <div class="wrap">
+<section class="scene-band" id="bracelet">
+  <div class="wrap scene-head">
     <div class="sec-head"><div><p class="label">The bracelet</p><h2>Breaks glass. Carries the facts.</h2></div>
-      <p class="lead">Worn on duty. A steel plate on the underside pulls out to break a car window. On top, an NFC chip, a QR code and engraving give responders the officer's emergency information at three levels of access.</p></div>
-    <div class="story" id="brStory" style="margin-top:24px">
-      <div class="fig">
-        <div class="fig-hud"><span>Bracelet · <span id="brHudName">Top face</span></span><span class="parts" id="brParts" role="group" aria-label="Jump to a step"></span></div>
-        <div class="fig-box">
-          <svg id="brSvg" viewBox="0 0 1000 560" role="img" aria-labelledby="brT">
-            <title id="brT">The Sentorin bracelet. Top face with engraving, QR code and NFC chip; underside with a pull-out glass-breaking plate.</title>
+      <p class="lead">An elastic cord with a window-breaker bead and a sealed NFC capsule. The bead breaks a car's side window; the capsule gives responders the officer's emergency information at three levels of access.</p></div>
+  </div>
+  <div class="scene" id="brScene">
+    <div class="scene-pin">
+      <div class="wrap scene-in">
+        <div class="scene-hud">
+          <span><span class="live"></span>Bracelet · <b class="sc-name">On the wrist</b></span>
+          <span class="sc-hint">Scroll to see it work</span>
+          <span></span>
+        </div>
+        <div class="scene-fig">
+          <svg id="brSvg" class="fig-svg br-svg" viewBox="0 0 1000 560" role="img" aria-labelledby="brT">
+            <title id="brT">The Sentorin bracelet: a black elastic cord with sliding knots, a knurled window-breaker bead and a sealed NFC capsule.</title>
             <defs>
-              <linearGradient id="gun2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5055"/><stop offset=".35" stop-color="#1c1f22"/><stop offset=".7" stop-color="#2c3135"/><stop offset="1" stop-color="#111315"/></linearGradient>
-              <linearGradient id="plate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a9297"/><stop offset=".3" stop-color="#d9dee1"/><stop offset=".55" stop-color="#9aa2a7"/><stop offset=".8" stop-color="#e6eaec"/><stop offset="1" stop-color="#7a8287"/></linearGradient>
-              <clipPath id="paneClip"><rect x="300" y="430" width="400" height="126"/></clipPath>
-              <pattern id="weave" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#141618"/><path d="M0 10L10 0M-2 2L2-2M8 12L12 8" stroke="#1f2326" stroke-width="2"/></pattern>
+              <linearGradient id="beadG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d4347"/><stop offset=".35" stop-color="#8d959a"/><stop offset=".6" stop-color="#5a6166"/><stop offset="1" stop-color="#2a2e31"/></linearGradient>
+              <linearGradient id="tubeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f43"/><stop offset=".3" stop-color="#16191b"/><stop offset=".75" stop-color="#0b0c0d"/><stop offset="1" stop-color="#24282b"/></linearGradient>
+              <clipPath id="paneClip"><rect x="640" y="70" width="360" height="440" rx="18"/></clipPath>
             </defs>
-            <g id="brTop" class="br-face">
-              <rect class="br-band" x="60" y="205" width="880" height="110" rx="55"/>
-              <path d="M110 214H890M110 306H890" stroke="#383d41" stroke-dasharray="7 6"/>
-              <rect x="86" y="228" width="34" height="64" rx="8" fill="url(#gun2)" stroke="#5d6469"/>
-              <rect class="br-metal" x="330" y="170" width="340" height="180" rx="26"/>
-              <rect x="342" y="182" width="316" height="156" rx="18" fill="none" stroke="rgba(255,255,255,.1)"/>
-              <rect class="br-glow" id="glowEng" x="350" y="196" width="182" height="120" rx="8"/>
-              <text class="br-eng" x="362" y="226">A. RIVERA</text>
-              <text class="br-eng" x="362" y="254">BLOOD O NEG</text>
-              <text class="br-eng" x="362" y="282">ALLERGY PCN</text>
-              <text class="br-eng" x="362" y="310">ICE 555 0142</text>
-              <g id="qr" transform="translate(548 196)"></g>
-              <rect class="br-glow" id="glowQr" x="540" y="188" width="116" height="116" rx="8"/>
-              <g transform="translate(578 316)" fill="none" stroke="#9ea5aa" stroke-width="1.6"><path d="M4 4q5 6 0 12M10 1q8 9 0 18M16-2q11 12 0 24"/></g>
-              <text class="br-eng" x="604" y="330" style="font-size:12px">NFC</text>
-              <circle class="br-glow" id="glowNfc" cx="500" cy="260" r="70" stroke-dasharray="6 6"/>
-              <g class="rings" id="brRings"><circle cx="500" cy="260" r="90"/><circle cx="500" cy="260" r="90"/><circle cx="500" cy="260" r="90"/></g>
+            <g id="glass" opacity="0">
+              <rect x="640" y="70" width="360" height="440" rx="18" fill="rgba(150,196,214,.06)" stroke="rgba(210,232,240,.3)"/>
+              <path d="M660 90L980 90" stroke="rgba(255,255,255,.08)" stroke-width="6" stroke-linecap="round"/>
+              <g id="cracks" clip-path="url(#paneClip)"></g>
             </g>
-            <g id="brBot" class="br-face" style="opacity:0">
-              <rect class="br-band" x="60" y="205" width="880" height="110" rx="55"/>
-              <path d="M110 214H890M110 306H890" stroke="#383d41" stroke-dasharray="7 6"/>
-              <rect class="br-metal" x="330" y="170" width="340" height="180" rx="26"/>
-              <rect x="384" y="336" width="232" height="10" rx="3" fill="#050505"/>
-              <g id="glass" opacity="0">
-                <rect x="300" y="430" width="400" height="126" fill="rgba(170,211,223,.05)" stroke="rgba(220,235,240,.25)"/>
-                <g id="cracks" clip-path="url(#paneClip)"></g>
-              </g>
-              <g id="plateG">
-                <rect x="390" y="190" width="220" height="146" rx="10" fill="url(#plate)" stroke="#5d6469"/>
-                <path d="M406 206H594" stroke="rgba(0,0,0,.18)"/>
-                <text x="500" y="262" text-anchor="middle" style="font:600 15px var(--f-mono);letter-spacing:3px;fill:#3b4146">PULL</text>
-                <path d="M492 276l8 10 8-10" fill="none" stroke="#3b4146" stroke-width="2"/>
-                <path d="M490 336L500 352L510 336Z" fill="#2a2e31" stroke="#16181a"/>
-                <rect x="470" y="300" width="60" height="22" rx="11" fill="none" stroke="#3b4146" stroke-width="3"/>
-              </g>
-            </g>
+            <g id="brBody" transform="rotate(-10 500 285)"><g id="brJab"><g id="brCord"><path class="br-cord " d="M830.0 285.0 L829.7 294.5 L828.7 304.0 L827.0 313.5 L824.7 322.9 L821.7 332.2 L818.1 341.4 L813.8 350.5 L809.0 359.5 L803.4 368.3 L797.3 377.0 L790.6 385.5 L783.3 393.7 L775.4 401.8 L767.0 409.6 L758.0 417.2 L748.5 424.5 L738.5 431.5 L728.1 438.2 L717.1 444.7 L705.8 450.7 L694.0 456.5 L681.8 461.9 L669.3 467.0 L656.4 471.7 L643.2 476.0 L629.7 479.9 L616.0 483.5 L602.0 486.6 L587.8 489.4 L573.4 491.7 L558.9 493.6 L544.3 495.1 L529.6 496.1 L514.8 496.8 L500.0 497.0 L485.2 496.8 L470.4 496.1 L455.7 495.1 L441.1 493.6 L426.6 491.7 L412.2 489.4 L398.0 486.6 L384.0 483.5 L370.3 479.9 L356.8 476.0 L343.6 471.7 L330.7 467.0 L318.2 461.9 L306.0 456.5 L294.2 450.7 L282.9 444.7 L271.9 438.2 L261.5 431.5 L251.5 424.5 L242.0 417.2 L233.0 409.6 L224.6 401.8 L216.7 393.7 L209.4 385.5 L202.7 377.0 L196.6 368.3 L191.0 359.5 L186.2 350.5 L181.9 341.4 L178.3 332.2 L175.3 322.9 L173.0 313.5 L171.3 304.0 L170.3 294.5 L170.0 285.0 L170.3 275.5 L171.3 266.0 L173.0 256.5 L175.3 247.1 L178.3 237.8 L181.9 228.6 L186.2 219.5 L191.0 210.5 L196.6 201.7 L202.7 193.0 L209.4 184.5 L216.7 176.3 L224.6 168.2 L233.0 160.4 L242.0 152.8 L251.5 145.5 L261.5 138.5 L271.9 131.8 L282.9 125.3 L294.2 119.3 L306.0 113.5 L318.2 108.1 L330.7 103.0 L343.6 98.3 L356.8 94.0 L370.3 90.1 L384.0 86.5 L398.0 83.4 L412.2 80.6 L426.6 78.3 L441.1 76.4 L455.7 74.9 L470.4 73.9 L485.2 73.2 L500.0 73.0 L514.8 73.2 L529.6 73.9 L544.3 74.9 L558.9 76.4 L573.4 78.3 L587.8 80.6 L602.0 83.4 L616.0 86.5 L629.7 90.1 L643.2 94.0 L656.4 98.3 L669.3 103.0 L681.8 108.1 L694.0 113.5 L705.8 119.3 L717.1 125.3 L728.1 131.8 L738.5 138.5 L748.5 145.5 L758.0 152.8 L767.0 160.4 L775.4 168.2 L783.3 176.3 L790.6 184.5 L797.3 193.0 L803.4 201.7 L809.0 210.5 L813.8 219.5 L818.1 228.6 L821.7 237.8 L824.7 247.1 L827.0 256.5 L828.7 266.0 L829.7 275.5 L830.0 285.0"/><path class="br-cord-hi" d="M830.0 285.0 L829.7 294.5 L828.7 304.0 L827.0 313.5 L824.7 322.9 L821.7 332.2 L818.1 341.4 L813.8 350.5 L809.0 359.5 L803.4 368.3 L797.3 377.0 L790.6 385.5 L783.3 393.7 L775.4 401.8 L767.0 409.6 L758.0 417.2 L748.5 424.5 L738.5 431.5 L728.1 438.2 L717.1 444.7 L705.8 450.7 L694.0 456.5 L681.8 461.9 L669.3 467.0 L656.4 471.7 L643.2 476.0 L629.7 479.9 L616.0 483.5 L602.0 486.6 L587.8 489.4 L573.4 491.7 L558.9 493.6 L544.3 495.1 L529.6 496.1 L514.8 496.8 L500.0 497.0 L485.2 496.8 L470.4 496.1 L455.7 495.1 L441.1 493.6 L426.6 491.7 L412.2 489.4 L398.0 486.6 L384.0 483.5 L370.3 479.9 L356.8 476.0 L343.6 471.7 L330.7 467.0 L318.2 461.9 L306.0 456.5 L294.2 450.7 L282.9 444.7 L271.9 438.2 L261.5 431.5 L251.5 424.5 L242.0 417.2 L233.0 409.6 L224.6 401.8 L216.7 393.7 L209.4 385.5 L202.7 377.0 L196.6 368.3 L191.0 359.5 L186.2 350.5 L181.9 341.4 L178.3 332.2 L175.3 322.9 L173.0 313.5 L171.3 304.0 L170.3 294.5 L170.0 285.0 L170.3 275.5 L171.3 266.0 L173.0 256.5 L175.3 247.1 L178.3 237.8 L181.9 228.6 L186.2 219.5 L191.0 210.5 L196.6 201.7 L202.7 193.0 L209.4 184.5 L216.7 176.3 L224.6 168.2 L233.0 160.4 L242.0 152.8 L251.5 145.5 L261.5 138.5 L271.9 131.8 L282.9 125.3 L294.2 119.3 L306.0 113.5 L318.2 108.1 L330.7 103.0 L343.6 98.3 L356.8 94.0 L370.3 90.1 L384.0 86.5 L398.0 83.4 L412.2 80.6 L426.6 78.3 L441.1 76.4 L455.7 74.9 L470.4 73.9 L485.2 73.2 L500.0 73.0 L514.8 73.2 L529.6 73.9 L544.3 74.9 L558.9 76.4 L573.4 78.3 L587.8 80.6 L602.0 83.4 L616.0 86.5 L629.7 90.1 L643.2 94.0 L656.4 98.3 L669.3 103.0 L681.8 108.1 L694.0 113.5 L705.8 119.3 L717.1 125.3 L728.1 131.8 L738.5 138.5 L748.5 145.5 L758.0 152.8 L767.0 160.4 L775.4 168.2 L783.3 176.3 L790.6 184.5 L797.3 193.0 L803.4 201.7 L809.0 210.5 L813.8 219.5 L818.1 228.6 L821.7 237.8 L824.7 247.1 L827.0 256.5 L828.7 266.0 L829.7 275.5 L830.0 285.0"/><path class="br-cord outer" d="M571.3 65.9 L562.3 64.7 L553.2 63.7 L544.1 62.9 L534.9 62.2 L525.7 61.6 L516.5 61.3 L507.3 61.1 L498.1 61.0 L488.9 61.1 L479.7 61.4 L470.5 61.8 L461.3 62.4 L452.1 63.2 L443.0 64.1 L434.0 65.2 L424.9 66.4 L416.0 67.8 L407.1 69.4 L398.2 71.1 L389.5 73.0 L380.8 75.0 L372.2 77.1 L363.7 79.5 L355.3 81.9 L347.0 84.5 L338.8 87.3 L330.7 90.2 L322.7 93.2 L314.9 96.4 L307.2 99.7 L299.7 103.2 L292.2 106.8 L285.0 110.5 L277.9 114.3 L270.9 118.3 L264.2 122.4 L257.5 126.6 L251.1 130.9 L244.9 135.3 L238.8 139.8 L232.9 144.5 L227.2 149.2 L221.7 154.0 L216.4 159.0 L211.4 164.0 L206.5 169.1 L201.8 174.3 L197.4 179.6 L193.1 184.9 L189.1 190.3 L185.4 195.8 L181.8 201.4 L178.5 207.0 L175.4 212.7 L172.5 218.4 L169.9 224.2 L167.5 230.0 L165.4 235.8 L163.5 241.7 L161.8 247.6 L160.4 253.6 L159.2 259.6 L158.3 265.6 L157.6 271.6 L157.2 277.6 L157.0 283.6 L157.1 289.6 L157.4 295.6 L157.9 301.6 L158.8 307.6 L159.8 313.6 L161.1 319.6 L162.7 325.5 L164.4 331.4 L166.5 337.3 L168.7 343.1 L171.3 348.9 L174.0 354.7 L177.0 360.4 L180.2 366.0 L183.7 371.6 L187.3 377.1 L191.2 382.6 L195.4 387.9 L199.7 393.3 L204.3 398.5 L209.1 403.6 L214.0 408.7 L219.2 413.7 L224.6 418.6 L230.2 423.3 L236.0 428.0 L242.0 432.6 L248.2 437.1 L254.5 441.4 L261.0 445.7 L267.7 449.8 L274.6 453.8 L281.6 457.7 L288.8 461.5"/><path class="br-cord-hi" d="M571.3 65.9 L562.3 64.7 L553.2 63.7 L544.1 62.9 L534.9 62.2 L525.7 61.6 L516.5 61.3 L507.3 61.1 L498.1 61.0 L488.9 61.1 L479.7 61.4 L470.5 61.8 L461.3 62.4 L452.1 63.2 L443.0 64.1 L434.0 65.2 L424.9 66.4 L416.0 67.8 L407.1 69.4 L398.2 71.1 L389.5 73.0 L380.8 75.0 L372.2 77.1 L363.7 79.5 L355.3 81.9 L347.0 84.5 L338.8 87.3 L330.7 90.2 L322.7 93.2 L314.9 96.4 L307.2 99.7 L299.7 103.2 L292.2 106.8 L285.0 110.5 L277.9 114.3 L270.9 118.3 L264.2 122.4 L257.5 126.6 L251.1 130.9 L244.9 135.3 L238.8 139.8 L232.9 144.5 L227.2 149.2 L221.7 154.0 L216.4 159.0 L211.4 164.0 L206.5 169.1 L201.8 174.3 L197.4 179.6 L193.1 184.9 L189.1 190.3 L185.4 195.8 L181.8 201.4 L178.5 207.0 L175.4 212.7 L172.5 218.4 L169.9 224.2 L167.5 230.0 L165.4 235.8 L163.5 241.7 L161.8 247.6 L160.4 253.6 L159.2 259.6 L158.3 265.6 L157.6 271.6 L157.2 277.6 L157.0 283.6 L157.1 289.6 L157.4 295.6 L157.9 301.6 L158.8 307.6 L159.8 313.6 L161.1 319.6 L162.7 325.5 L164.4 331.4 L166.5 337.3 L168.7 343.1 L171.3 348.9 L174.0 354.7 L177.0 360.4 L180.2 366.0 L183.7 371.6 L187.3 377.1 L191.2 382.6 L195.4 387.9 L199.7 393.3 L204.3 398.5 L209.1 403.6 L214.0 408.7 L219.2 413.7 L224.6 418.6 L230.2 423.3 L236.0 428.0 L242.0 432.6 L248.2 437.1 L254.5 441.4 L261.0 445.7 L267.7 449.8 L274.6 453.8 L281.6 457.7 L288.8 461.5"/><path class="br-cord " d="M569.9 71.8 Q 639.9 45.8 719.9 77.8"/><path class="br-cord-hi" d="M569.9 71.8 Q 639.9 45.8 719.9 77.8"/><rect class="br-capend" x="715.9" y="68.8" width="26" height="15" rx="3" transform="rotate(14 719.9 77.8)"/><path class="br-cord " d="M293.1 456.8 Q 267.1 506.8 241.1 560.8"/><path class="br-cord-hi" d="M293.1 456.8 Q 267.1 506.8 241.1 560.8"/><rect class="br-capend" x="233.1" y="552.8" width="15" height="26" rx="3" transform="rotate(26 241.1 560.8)"/><g class="br-knot" transform="translate(569.9 71.8) rotate(7.8)"><rect x="-17" y="-15" width="34" height="30" rx="9"/><path d="M-9 -14V14M-3 -15V15M3 -15V15M9 -14V14"/></g><g class="br-knot" transform="translate(293.1 456.8) rotate(-153.3)"><rect x="-17" y="-15" width="34" height="30" rx="9"/><path d="M-9 -14V14M-3 -15V15M3 -15V15M9 -14V14"/></g></g><g id="brBead" class="br-feat" transform="translate(817.2 343.4) rotate(114.1)"><rect class="br-glowbox" x="-36" y="-42" width="72" height="84" rx="14"/><rect class="br-bead" x="-19" y="-25" width="38" height="50" rx="6"/><path class="br-knurl" d="M-15 -23V23M-10 -23V23M-5 -23V23M0 -23V23M5 -23V23M10 -23V23M15 -23V23"/><rect x="-19" y="-25" width="38" height="50" rx="6" fill="none" stroke="#2a2f33"/><path d="M-19 -18H19M-19 18H19" stroke="rgba(255,255,255,.18)"/></g><g id="brCap" class="br-feat" transform="translate(215.6 159.7) rotate(-43.6)"><rect class="br-glowbox" x="-92" y="-32" width="184" height="64" rx="18"/><rect class="br-tube" x="-78" y="-15" width="156" height="30" rx="14"/><rect x="-78" y="-15" width="156" height="30" rx="14" fill="none" stroke="#3b4146"/><path d="M-52 -15V15M58 -15V15" stroke="#2b2f33" stroke-width="3"/><path d="M-70 -8H70" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-linecap="round"/><text class="br-engr" x="2" y="6" text-anchor="middle">A. RIVERA · O NEG</text><g class="rings" id="brRings"><circle r="70"/><circle r="70"/><circle r="70"/></g></g></g></g>
           </svg>
           <div class="br-phone" id="brPhone" aria-hidden="true"><div class="phone"><div class="scr"><div class="notch"></div><div class="sbar"><span>9:41</span><span>•••</span></div>
             <div class="lv" id="lv2"><h5>Emergency information</h5>
@@ -332,49 +269,18 @@
               <div class="f"><span>Allergies</span><span>Penicillin</span></div><div class="f"><span>Medications</span><span>None</span></div><div class="f"><span>Conditions</span><span>Asthma</span></div><div class="f"><span>Contact 1</span><span>Spouse · 555-0142</span></div><div class="f"><span>Contact 2</span><span>Sgt. Lee · 555-0188</span></div>
               <div class="logl">● View logged · Medic 12 · <span data-zulu>--:--Z</span></div></div>
           </div></div></div>
+          <svg class="sc-lead" aria-hidden="true"><path/><circle r="4"/></svg>
+          <div class="sc-cards" aria-live="polite">
+            <article class="sc-card" data-name="On the wrist" data-short="Bracelet" data-b="top" data-len="0.8"><p class="label">The bracelet</p><h3>A cord you wear every shift</h3><p>A black elastic cord with two sliding knots, so it fits any wrist and stays put. Two things ride on it: a window breaker and a sealed NFC capsule.</p></article>
+            <article class="sc-card" data-name="Window breaker" data-short="Breaker" data-b="breaker" data-len="0.8"><p class="label">Part 1 of 2</p><h3>Window breaker</h3><p>A knurled bead with a hardened tip. The knurling keeps a grip when hands are wet or gloved, and it is on the wrist whenever the officer is.</p><dl class="sc-spec"><div><dt>Breaks</dt><dd>Car side windows</dd></div><div><dt>Carried</dt><dd>On the wrist</dd></div></dl></article>
+            <article class="sc-card" data-name="Strike" data-short="Strike" data-b="strike" data-len="1" data-jump="0.95"><p class="label">Use it</p><h3>Strike near a corner</h3><p>Hit a side window near a corner with the bead. The hardened tip puts the whole blow on one small point, so tempered glass shatters. For a trapped officer, or a rescuer getting someone out.</p><p class="note">Side windows only: windshields are laminated and will not shatter.</p></article>
+            <article class="sc-card" data-name="NFC capsule" data-short="NFC" data-b="nfc" data-len="0.8"><p class="label">Part 2 of 2</p><h3>NFC capsule</h3><p>Where other cord bracelets carry a handcuff key, this one carries a sealed capsule with a passive NFC chip. Nothing to charge: the phone that reads it powers it.</p><dl class="sc-spec"><div><dt>Chip</dt><dd>Passive NFC</dd></div><div><dt>Battery</dt><dd>None</dd></div><div><dt>Reads on</dt><dd>Any NFC phone</dd></div></dl></article>
+            <article class="sc-card" data-name="Level 1 · Engraved" data-short="Level 1" data-b="l1" data-len="0.8"><p class="label">Level 1 · Anyone</p><h3>Engraved on the capsule</h3><p>The few facts a responder needs in the first minute, chosen by the officer and engraved on the capsule. No phone, no signal, no battery.</p><div class="eng-cap" aria-label="Sample engraving"><span>A. RIVERA</span><span>O NEG · PCN</span><span>ICE 555 0142</span></div></article>
+            <article class="sc-card" data-name="Level 2 · Tap" data-short="Level 2" data-b="l2" data-len="0.8"><p class="label">Level 2 · Any phone</p><h3>Tap: what they chose to share</h3><p>Any NFC phone that taps the capsule opens the emergency page, showing only the fields the officer marked public, such as name, blood type and a contact.</p></article>
+            <article class="sc-card" data-name="Level 3 · Verified" data-short="Level 3" data-b="l3" data-len="1.1"><p class="label">Level 3 · Verified responder</p><h3>The full profile, for a verified medic</h3><p>A responder signs in with email, password and an authenticator code. Only then does the full profile open. Every view is logged, and the officer can see who looked.</p></article>
+          </div>
         </div>
-      </div>
-      <div class="steps-col" id="brSteps">
-        <div class="pstep" data-b="top" data-name="Top face">
-          <p class="label">On the wrist</p>
-          <h3>Worn every shift</h3>
-          <p>A woven band with a steel module. The top carries the officer's emergency information three ways: engraved, as a QR code, and in an NFC chip.</p>
-        </div>
-        <div class="pstep" data-b="eng" data-name="Engraving">
-          <p class="label">Level 1</p>
-          <h3>Engraved: readable by anyone</h3>
-          <p>The few facts a first responder needs in the first minute, chosen by the officer and cut into the metal. No phone, no signal, no battery.</p>
-        </div>
-        <div class="pstep" data-b="flip" data-name="Underside">
-          <p class="label">Turn it over</p>
-          <h3>A steel plate underneath</h3>
-          <p>The underside of the module holds a steel plate with a hardened point, sized to break a car's side window.</p>
-        </div>
-        <div class="pstep" data-b="pull" data-name="Pull">
-          <p class="label">Pull</p>
-          <h3>Pull the plate</h3>
-          <p>Grip the ring and pull the plate out of the module, point first.</p>
-        </div>
-        <div class="pstep" data-b="strike" data-name="Strike">
-          <p class="label">Strike</p>
-          <h3>Break the window</h3>
-          <p>A sharp strike near the corner of a side window concentrates the force on the hardened point. A trapped officer or a rescuer can get through without a tool kit.</p>
-        </div>
-        <div class="pstep" data-b="back" data-name="Top face">
-          <p class="label">Back on top</p>
-          <h3>Now the information</h3>
-          <p>If an officer goes down, the bracelet speaks for them. The QR code and the NFC chip open the same emergency page.</p>
-        </div>
-        <div class="pstep" data-b="l2" data-name="Scan or tap">
-          <p class="label">Level 2</p>
-          <h3>Scan or tap: what they chose to share</h3>
-          <p>Any phone that scans the QR code or taps the chip sees only the fields the officer marked public, such as name, blood type and a contact.</p>
-        </div>
-        <div class="pstep" data-b="l3" data-name="Verified">
-          <p class="label">Level 3</p>
-          <h3>Verified responder: the full profile</h3>
-          <p>An ambulance responder signs in with email, password and an authenticator code. Only then does the full emergency profile open: blood type, allergies, medications, conditions and emergency contacts. Every view is logged, and the officer can see who looked.</p>
-        </div>
+        <nav class="scene-rail" aria-label="Parts of the bracelet"></nav>
       </div>
     </div>
   </div>
@@ -385,14 +291,14 @@
     <div class="sec-head"><div><p class="label">Three levels of access</p><h2>The right facts for the right person</h2></div>
       <p class="lead">The officer decides what goes at each level in the Sentorin app. Sample details below are invented.</p></div>
     <div class="levels">
-      <div class="level brk"><p class="label">Level 1 · Anyone</p><h3>Engraved</h3><p>Cut into the metal. Readable with no phone, no signal and no battery.</p><div class="ex"><b>A. RIVERA</b><br>BLOOD O NEG<br>ALLERGY PCN<br>ICE 555 0142</div></div>
-      <div class="level brk"><p class="label">Level 2 · Any phone</p><h3>QR code or NFC tap</h3><p>Opens the bracelet's emergency page, showing only the fields the officer marked public.</p><div class="ex">Name <b>A. Rivera</b><br>Blood type <b>O neg</b><br>Allergies <b>Penicillin</b><br>Contact <b>555-0142</b></div></div>
+      <div class="level brk"><p class="label">Level 1 · Anyone</p><h3>Engraved</h3><p>On the NFC capsule. Readable with no phone, no signal and no battery.</p><div class="ex"><b>A. RIVERA</b><br>BLOOD O NEG<br>ALLERGY PCN<br>ICE 555 0142</div></div>
+      <div class="level brk"><p class="label">Level 2 · Any phone</p><h3>NFC tap</h3><p>Any NFC phone opens the bracelet's emergency page, showing only the fields the officer marked public.</p><div class="ex">Name <b>A. Rivera</b><br>Blood type <b>O neg</b><br>Allergies <b>Penicillin</b><br>Contact <b>555-0142</b></div></div>
       <div class="level brk"><p class="label">Level 3 · Verified responder</p><h3>Full emergency profile</h3><p>Email, password and an authenticator code first. Every view is logged and visible to the officer.</p><div class="ex">Blood type, allergies, medications, conditions, emergency contacts<br><b>View logged · Medic 12</b></div></div>
     </div>
     <div class="apptabs">
       <div><p class="label">App</p><h3>My devices</h3><p>Add a pen or bracelet with the code from the box. Find the pen, edit the business card, set the emergency profile and what each level shows.</p></div>
       <div><p class="label">App</p><h3>Received</h3><p>Cards received from Sentorin pens, kept on the phone. No account needed.</p></div>
-      <div><p class="label">App</p><h3>Responder</h3><p>Scan a bracelet or enter its ID to open the emergency profile after sign-in and an authenticator code.</p></div>
+      <div><p class="label">App</p><h3>Responder</h3><p>Tap a bracelet or enter its ID to open the emergency profile after sign-in and an authenticator code.</p></div>
       <div><p class="label">App</p><h3>Settings</h3><p>Light or dark appearance, and the account. iPhone and Android.</p></div>
     </div>
   </div>
@@ -408,8 +314,8 @@
         <tr><th>Pen · card</th><td>Passive NTAG213 NFC tag in the plastic end cap; opens on any NFC phone</td></tr>
         <tr><th>Pen · power</th><td>Two SR626SW coin cells; signals five times less often when the battery runs low</td></tr>
         <tr><th>Pen · body</th><td>Black metal barrel, 9.5 mm bore, bolt-action knock, flat clip, cuff key at the end of the bolt</td></tr>
-        <tr><th>Bracelet</th><td>Woven band and steel module; pull-out glass-breaking plate underneath; NFC chip, QR code and engraving on top</td></tr>
-        <tr><th>Access</th><td>Level 1 engraved · Level 2 public fields by QR or NFC · Level 3 verified responders with an authenticator code; every view logged</td></tr>
+        <tr><th>Bracelet</th><td>Black elastic cord with two sliding knots; knurled window-breaker bead with a hardened tip; sealed NFC capsule, engraved</td></tr>
+        <tr><th>Access</th><td>Level 1 engraved on the capsule · Level 2 public fields by NFC tap · Level 3 verified responders with an authenticator code; every view logged</td></tr>
         <tr><th>App</th><td>iPhone and Android: devices, received cards, responder access, light or dark appearance</td></tr>
       </table>
     </div>
@@ -458,6 +364,7 @@
   </div>
 </footer>
 <script src="assets/js/config.js"></script>
+<script src="assets/js/vendor/lenis.min.js"></script>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/ink.js"></script>
 </body>

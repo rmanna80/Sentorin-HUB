@@ -118,7 +118,7 @@ def header(active):
     </div>
   </div>
 </header>
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" data-lenis-prevent>
   <p class="label">Products</p>
   {items}
   <p class="label">Sentorin</p>
@@ -151,6 +151,7 @@ def footer(scripts):
   </div>
 </footer>
 <script src="assets/js/config.js"></script>
+<script src="assets/js/vendor/lenis.min.js"></script>
 <script src="assets/js/core.js"></script>{js}
 </body>
 </html>
