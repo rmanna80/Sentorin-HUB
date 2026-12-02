@@ -10,31 +10,64 @@ each point is one product an agency can buy.
 | 3 | `security.html` | **Sentorin Security**: local-first security checks and detection | [Sentinel](https://github.com/rmanna80/Sentinel) |
 | 4 | `ink.html` | **Sentorin Ink**: the pen and the emergency bracelet | [Sentorin](https://github.com/rmanna80/Sentorin) |
 
-`index.html` is the hub: the trident (hover or tab through the points), one chapter per
-product with its footage, how the points connect, and a briefing request form.
+Other pages: `index.html` (home), `about.html` (principles and where each point stands),
+`contact.html` (briefing request), `404.html`.
 
-## Look
+## What's on it
 
-Black-ops / defence styling after anduril.com and spaceforce.com: pure black, extended uppercase
-Archivo headlines, JetBrains Mono readouts, chamfered buttons, a live Zulu clock, a blackout
-transition between pages, and red used only for live signals and the selected point. The
-`Sentorin` wordmark is DM Serif Display, matching the end card of the pen film. Fonts are
-self-hosted in `assets/fonts` (SIL Open Font License), so the site makes no third-party requests.
+- **Home:** the trident starts beside the headline, then slides left and stays on screen while
+  the four products scroll past; the point you're reading lights up. Then *Find your point*
+  (pick a role, see which points matter), *How it works* (briefing to go-live), how the points
+  connect, principles, FAQ and a call to action.
+- **Product pages:** full-screen opening with the app's footage, a sticky section bar,
+  overview with key figures, a tabbed demo player (each tab plays a real recording; the next one
+  plays when it ends), who it's for, capabilities, specs, FAQ and next steps.
+- **Ink:** the pen teardown pinned at the top while the story scrolls (part chips jump to each
+  part, Outside/Cutaway switch, "Work the bolt"), tap and find demos, the bracelet sequence,
+  three access levels, specs and FAQ.
+- **Everywhere:** Products menu, full-screen phone menu, pause and enlarge buttons on every
+  video, back-to-top, blackout page transition, reduced-motion support, skip link, share image
+  (`assets/img/og.png`), icons, `site.webmanifest`, `sitemap.xml`, `robots.txt`.
+
+Look: black-ops / defence styling after anduril.com and spaceforce.com, with a scrollytelling
+teardown after mechanical-pencil.com. Fonts are self-hosted (SIL Open Font License).
+
+## Editing
+
+Pages are **built** from sources in `tools/site/`, so the header, menus and footer stay the
+same on every page. Edit the sources, then rebuild:
+
+```powershell
+python tools/site/build.py
+```
+
+- Home, Ink, About, Contact, 404: `tools/site/partials/*.html` (plain HTML)
+- Scheduler, Detail, Security: `tools/site/products.py` (text for each section)
+- Header, menus, footer, page titles and share tags: `tools/site/build.py`
+- Styles: `assets/css/sentorin.css`; behaviour: `assets/js/*.js`
+
+`SITE_URL` in `build.py` is used for share previews and the sitemap. It points at the GitHub
+Pages address; change it when you move to your own domain and rebuild.
+
+## Settings
+
+`assets/js/config.js`:
+
+- `contactEmail`: where briefing requests go. While it is empty, the form shows the finished
+  request with a Copy button instead of opening an email.
+- `contactPhone`: optional, shown on the contact page.
 
 ## Footage
 
-- **Scheduler, Detail, Security**: recorded from the real apps with Playwright, on synthetic
-  demo data (`assets/media/scheduler|detail|security`). See `tools/record/README.md` to record
-  them again when an app changes.
-- **Ink**: the pen film (`assets/media/sentorin-pen.mp4`). The teardown and the bracelet are
-  drawn in SVG and driven by scroll in `assets/js/ink.js`.
+- **Scheduler, Detail, Security:** recorded from the real apps with Playwright on synthetic
+  demo data (`assets/media/scheduler|detail|security`). `tools/record/README.md` explains how
+  to record them again when an app changes.
+- **Ink:** the pen film (`assets/media/sentorin-pen.mp4`); the teardown and bracelet are SVG
+  driven by scroll in `assets/js/ink.js`.
 
 ## Run it locally
 
-Any static server works:
-
 ```powershell
-cd Sentorin-HUB
 python -m http.server 8300
 # open http://localhost:8300
 ```
@@ -42,28 +75,6 @@ python -m http.server 8300
 ## Publish on GitHub Pages
 
 Repository **Settings → Pages → Build and deployment → Deploy from a branch → `main` / root**.
-`.nojekyll` is already here, so the files are served as they are.
-
-## Settings
-
-`assets/js/config.js`:
-
-- `contactEmail`: where "Request a briefing" sends. While it is empty, the form shows the
-  finished request with a Copy button instead of opening an email.
-- `contactPhone`: optional, shown under the briefing text.
-
-## Files
-
-```
-index.html                 hub (trident)
-scheduler.html detail.html security.html   product pages (same structure)
-ink.html                   pen teardown + bracelet
-assets/css/sentorin.css    all styles
-assets/js/core.js          clock, page transition, video autoplay on screen, briefing form
-assets/js/hub.js           trident points and target readout
-assets/js/ink.js           pen and bracelet scroll sequences, tap and find demos
-assets/media/              app recordings (+ poster frames) and the pen film
-tools/record/              scripts that recorded the app footage
-```
+`.nojekyll` is already here.
 
 All demo data shown on this site is synthetic. Nothing here claims CJIS compliance.

@@ -13,8 +13,21 @@
     const r = steps[idx].getBoundingClientRect();
     return { idx, p: clamp((line - r.top) / (r.height * 0.8)) };
   }
-  function ticks(el, n) { el.innerHTML = Array.from({ length: n }, () => "<i></i>").join(""); return [...el.children]; }
-  function mark(list, idx) { list.forEach((t, i) => { t.classList.toggle("on", i < idx); t.classList.toggle("cur", i === idx); }); }
+  // part / step chips in the figure's header: show where you are, click to jump there
+  function chips(el, steps, names) {
+    if (!el) return [];
+    el.innerHTML = names.map((n, i) => `<button type="button" data-k="${i}">${n}</button>`).join("");
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      const r = steps[+b.dataset.k].getBoundingClientRect();
+      const fig = el.closest(".fig");
+      const below = fig ? fig.getBoundingClientRect().bottom + 8 : window.innerHeight * 0.4;
+      const y = window.scrollY + r.top - below;
+      window.scrollTo({ top: y, behavior: window.SREDUCE ? "auto" : "smooth" });
+    });
+    return [...el.children];
+  }
+  function mark(list, idx) { list.forEach((t, i) => { t.classList.toggle("on", i === idx); t.setAttribute("aria-current", i === idx ? "step" : "false"); }); }
 
   /* ---------------- pen ---------------- */
   const pen = document.getElementById("penSvg");
@@ -25,7 +38,7 @@
   const edge = document.getElementById("nfcEdge");
   const labels = [...pen.querySelectorAll(".pn-lbl")];
   const penSteps = [...document.querySelectorAll("#penSteps .pstep")];
-  const penTicks = ticks(document.getElementById("penProg"), penSteps.length);
+  const penTicks = chips(document.getElementById("penParts"), penSteps, ["Pen", "Apart", "Cuff key", "NFC", "Bluetooth", "Ink", "Body", "Whole"]);
   const penHud = document.getElementById("penHudName");
   const bleR = document.getElementById("bleRings"), nfcR = document.getElementById("nfcRings");
   const vOut = document.getElementById("viewOut"), vCut = document.getElementById("viewCut");
@@ -157,7 +170,7 @@
   const phone = document.getElementById("brPhone");
   const lv2 = document.getElementById("lv2"), lv3a = document.getElementById("lv3a"), lv3b = document.getElementById("lv3b");
   const brSteps = [...document.querySelectorAll("#brSteps .pstep")];
-  const brTicks = ticks(document.getElementById("brProg"), brSteps.length);
+  const brTicks = chips(document.getElementById("brParts"), brSteps, ["Top", "Level 1", "Flip", "Pull", "Strike", "Back", "Level 2", "Level 3"]);
   const brHud = document.getElementById("brHudName");
   let brLast = -1;
 

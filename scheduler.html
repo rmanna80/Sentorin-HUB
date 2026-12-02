@@ -3,87 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sentorin Scheduler</title>
-<meta name="description" content="Sentorin Scheduler: police scheduling, overtime, leave and notices on iPhone, Android and the web, built to work offline.">
+<title>Sentorin Scheduler · Police scheduling that works offline</title>
+<meta name="description" content="Sentorin Scheduler: schedules, overtime, leave and notices for police departments on iPhone, Android and the web, built to keep working with no signal.">
+<link rel="canonical" href="https://rmanna80.github.io/Sentorin-HUB/scheduler.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sentorin">
+<meta property="og:title" content="Sentorin Scheduler · Police scheduling that works offline">
+<meta property="og:description" content="Sentorin Scheduler: schedules, overtime, leave and notices for police departments on iPhone, Android and the web, built to keep working with no signal.">
+<meta property="og:url" content="https://rmanna80.github.io/Sentorin-HUB/scheduler.html">
+<meta property="og:image" content="https://rmanna80.github.io/Sentorin-HUB/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/sentorin.css">
 </head>
 <body>
-
-<a class="sr" href="#main">Skip to content</a>
-<div class="classbar"><div class="wrap cb-in"><span>Sentorin · Agency systems</span><span class="cb-mid">Demonstrations use synthetic data</span><span><span class="live"></span><span data-zulu>--:--:--Z</span></span></div></div>
-<header class="nav"><div class="wrap nav-in">
-  <a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
-  <nav class="tines" aria-label="Sentorin points">
-    <a href="scheduler.html" data-go="Sentorin Scheduler" aria-current="page"><i></i>Scheduler</a>
-    <a href="detail.html" data-go="Sentorin Detail"><i></i>Detail</a>
-    <a href="security.html" data-go="Sentorin Security"><i></i>Security</a>
-    <a href="ink.html" data-go="Sentorin Ink"><i></i>Ink</a>
-  </nav>
-  <a class="btn btn-sm" href="index.html#briefing" data-go="Briefing">Request a briefing</a>
-</div></header>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="glyph" viewBox="0 0 24 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 1v17"/><path d="M3 31V23q0-5 5-5h8q5 0 5 5v8"/><path d="M9.5 18v14M14.5 18v14"/></g><g fill="currentColor"><path d="M3 30l-2.4 0 2.4 6 2.4-6zM9.5 31l-2.4 0 2.4 7 2.4-7zM14.5 31l-2.4 0 2.4 7 2.4-7zM21 30l-2.4 0 2.4 6 2.4-6z"/></g></symbol></svg>
-
-<main id="main">
-<section class="phero grid-bg">
-  <div class="wrap ph-top">
-    <p class="label">Point 1 of 4 · Codename <b>Muster</b></p>
-    <h1><span class="mark">Sentorin</span>Scheduler</h1>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph" viewBox="0 0 24 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 1v17"/><path d="M3 31V23q0-5 5-5h8q5 0 5 5v8"/><path d="M9.5 18v14M14.5 18v14"/></g><g fill="currentColor"><path d="M3 30l-2.4 0 2.4 6 2.4-6zM9.5 31l-2.4 0 2.4 7 2.4-7zM14.5 31l-2.4 0 2.4 7 2.4-7zM21 30l-2.4 0 2.4 6 2.4-6z"/></g></symbol>
+  <symbol id="tine" viewBox="0 0 12 34"><path d="M6 0v21" stroke="currentColor" stroke-width="2"/><path d="M6 33L.5 18.5 3.5 20 6 21.5 8.5 20 11.5 18.5Z" fill="currentColor"/></symbol>
+</svg>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+    <nav class="mainnav" aria-label="Main">
+      <button type="button" id="prodBtn" aria-expanded="false" aria-controls="mega" class="cur">Products</button>
+      <a href="index.html#how" data-go="How it works">How it works</a>
+      <a href="about.html" data-go="About Sentorin">About</a>
+      <a href="index.html#faq" data-go="FAQ">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="contact.html" data-go="Request a briefing">Request a briefing</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><span>Menu</span><i aria-hidden="true"></i></button>
   </div>
-  <div class="wrap ph-row">
-    <div>
-      <p class="lead">Schedules, overtime, leave and notices for a police department, built to keep working when the network does not. Officers carry the schedule and the policy manual in their pocket; supervisors run the overtime list from the same app.</p>
-      <ul class="chips"><li class="chip red">Version 0.6</li><li class="chip">iPhone</li><li class="chip">Android</li><li class="chip">Web</li></ul>
-      <div class="actions"><a class="btn" href="#footage">Watch it run <span class="arr"></span></a><a class="btn btn-ghost" href="index.html#briefing" data-go="Briefing">Request a briefing</a></div>
+  <div class="mega" id="mega">
+    <div class="wrap">
+      <div class="mega-grid"><a class="mega-item" href="scheduler.html" data-go="Sentorin Scheduler" aria-current="page"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Scheduler</b><span>Schedules, overtime and leave. Works with no signal.</span></a><a class="mega-item" href="detail.html" data-go="Sentorin Detail"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Detail</b><span>Event staffing, with a reason for every post.</span></a><a class="mega-item" href="security.html" data-go="Sentorin Security"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Security</b><span>Checks and detection for your own machines.</span></a><a class="mega-item" href="ink.html" data-go="Sentorin Ink"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Ink</b><span>The pen and the emergency bracelet.</span></a></div>
+      <div class="mega-foot"><a href="index.html#p-scheduler" data-go="Sentorin">See all four points</a><a href="index.html#finder" data-go="Find your point">Find your point</a><a href="about.html#status" data-go="About Sentorin">Where each point stands</a></div>
     </div>
-    <div class="ph-media"><div class="handset"><video data-auto muted loop playsinline preload="none" poster="assets/media/scheduler/home.jpg" aria-label="Sentorin Scheduler home screen"><source src="assets/media/scheduler/home.mp4" type="video/mp4"></video></div><p class="cap">Recorded in the app · demo department</p></div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <p class="label">Products</p>
+  <a class="mega-item" href="scheduler.html" data-go="Sentorin Scheduler" aria-current="page"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Scheduler</b><span>Schedules, overtime and leave. Works with no signal.</span></a><a class="mega-item" href="detail.html" data-go="Sentorin Detail"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Detail</b><span>Event staffing, with a reason for every post.</span></a><a class="mega-item" href="security.html" data-go="Sentorin Security"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Security</b><span>Checks and detection for your own machines.</span></a><a class="mega-item" href="ink.html" data-go="Sentorin Ink"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Ink</b><span>The pen and the emergency bracelet.</span></a>
+  <p class="label">Sentorin</p>
+  <a class="big-link" href="index.html" data-go="Sentorin">Home</a>
+  <a class="big-link" href="index.html#finder" data-go="Find your point">Find your point</a>
+  <a class="big-link" href="index.html#how" data-go="How it works">How it works</a>
+  <a class="big-link" href="about.html" data-go="About Sentorin">About</a>
+  <a class="big-link" href="index.html#faq" data-go="FAQ">FAQ</a>
+  <a class="btn" href="contact.html" data-go="Request a briefing">Request a briefing</a>
+</div>
+<main id="main">
+<section class="p-hero grid-bg">
+  <div class="wrap">
+    <div class="ph-grid is-phone">
+      <div class="ph-copy">
+        <p class="label">Point 1 of 4 · Codename <b>Muster</b></p>
+        <h1><span class="mark">Sentorin</span>Scheduler</h1>
+        <p class="tagline">The department's schedule, overtime list and policy manual, in every officer's pocket.</p>
+        <p class="lead">Schedules, overtime, leave and notices for a police department, built to keep working when the network does not.</p>
+        <ul class="chips"><li class="chip red">Version 0.6 · pilot</li><li class="chip">iPhone</li><li class="chip">Android</li><li class="chip">Web</li></ul>
+        <div class="actions"><a class="btn" href="#demo">Watch the demo <span class="arr"></span></a><a class="btn btn-ghost" href="contact.html?point=Scheduler" data-go="Request a briefing">Request a briefing</a></div>
+      </div>
+      <div class="ph-media"><div class="handset"><video data-auto muted loop playsinline preload="metadata" poster="assets/media/scheduler/home.jpg" aria-label="Sentorin Scheduler home screen"><source src="assets/media/scheduler/home.mp4" type="video/mp4"></video></div><p class="cap"><span class="rec">Sentorin Scheduler home screen</span></p></div>
+    </div>
   </div>
 </section>
-<section class="band"><div class="wrap">
-  <p class="label">Mission</p>
-  <p class="big">Shift work runs on paper calendars, group texts and a sergeant's memory. <span class="dim">Scheduler puts the whole department's month, the overtime list, the contract rules and the policy manual in one app that works in a basement with no signal.</span></p>
-  <div class="specs"><div><p class="label">Platforms</p><b>3</b><span>iPhone, Android and the web, from one codebase</span></div><div><p class="label">Overtime offer</p><b>15 min</b><span>Each person on the list gets 15 minutes before it moves on</span></div><div><p class="label">Automated tests</p><b>413</b><span>Server, sync engine and real-browser tests</span></div><div><p class="label">Agencies</p><b>Many</b><span>Each agency&#x27;s data walled off by the database itself</span></div></div>
-  <p class="note">Test counts from the current build. Pilots run on synthetic data until security, legal, procurement and hosting reviews are complete.</p>
-</div></section>
-<section id="footage"><div class="wrap">
-  <div class="feat">
-    <div><p class="label">Home</p><h3>Big buttons, in the department's order</h3><p>After sign-in, the screens officers use every shift sit on one page, in the order the department sketched them. Supervisors get their tools underneath; the mailbox holds alerts and messages to one person or a whole squad.</p><ul><li>Calendar, schedule, activity sheet, vehicles, uniform, policy</li><li>Overtime list, training, rotations, leave and payroll for supervisors</li><li>Online and sync status always at the top</li></ul></div>
-    <div class="f-media"><div class="handset"><video data-auto muted loop playsinline preload="none" poster="assets/media/scheduler/home.jpg" aria-label="Scheduler home screen"><source src="assets/media/scheduler/home.mp4" type="video/mp4"></video></div><p class="cap">Signed in as a sergeant · demo data</p></div>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><span class="nm">Sentorin Scheduler</span><a href="#overview">Overview</a><a href="#demo">Demo</a><a href="#roles">Who it's for</a><a href="#capabilities">Capabilities</a><a href="#specs">Specs</a><a href="#faq">FAQ</a><a class="btn btn-sm" href="contact.html?point=Scheduler" data-go="Request a briefing">Request a briefing</a></div></nav>
+
+<section class="band" id="overview">
+  <div class="wrap">
+    <p class="label">Overview</p>
+    <p class="big rv">Shift work runs on paper calendars, group texts and a sergeant's memory. <span class="dim">Scheduler puts the whole department's month, the overtime list, the contract rules and the policy manual in one app that still works in a basement with no signal.</span></p>
+    <div class="stats rv"><div><p class="label">Platforms</p><b>3</b><span>iPhone, Android and the web, from one codebase</span></div><div><p class="label">Overtime offer</p><b>15 min</b><span>Each person on the list gets 15 minutes before it moves on</span></div><div><p class="label">Automated tests</p><b>413</b><span>Server, sync engine and real-browser tests</span></div><div><p class="label">Agencies</p><b>Walled off</b><span>Each agency&#x27;s records separated by the database itself</span></div></div>
+    <p class="note">Test count from the current build. Pilots run on synthetic data until security, legal, procurement and hosting reviews are complete.</p>
   </div>
-  <div class="feat">
-    <div><p class="label">Calendar</p><h3>The whole month at a glance</h3><p>Everyone's shifts for the month, colour-coded by shift. Tap a day to see who is on days, nights, school and dispatch; a supervisor changes a shift from the same screen.</p><ul><li>Filter by squad or just your own shifts</li><li>Shows when you work, marked on each day</li><li>Times shown in the agency's time zone</li></ul></div>
-    <div class="f-media"><div class="handset"><video data-auto muted loop playsinline preload="none" poster="assets/media/scheduler/calendar.jpg" aria-label="Scheduler calendar"><source src="assets/media/scheduler/calendar.mp4" type="video/mp4"></video></div><p class="cap">December, demo department</p></div>
+</section>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <div class="sec-head rv"><div><p class="label">Demo</p><h2>See it work</h2></div><p class="lead">Recorded in the app on a demo department. Pick a step, or let it play through.</p></div>
+    <div class="player is-phone">
+      <div class="p-tabs"><div class="p-tab" data-src="assets/media/scheduler/home.mp4" data-poster="assets/media/scheduler/home.jpg" data-label="Home" data-sub="Signed in as a sergeant"><button type="button" class="t" aria-expanded="false"><small>1 / 5</small>Home</button><div class="d"><div><p>The screens officers use every shift sit on one page, in the order the department sketched them. Supervisors get their tools underneath.</p><ul><li>Calendar, schedule, activity sheet, vehicles, uniform, policy</li><li>Overtime list, training, rotations, leave, payroll</li><li>Online and sync status always at the top</li></ul></div></div></div><div class="p-tab" data-src="assets/media/scheduler/calendar.mp4" data-poster="assets/media/scheduler/calendar.jpg" data-label="Calendar" data-sub="December, demo department"><button type="button" class="t" aria-expanded="false"><small>2 / 5</small>Calendar</button><div class="d"><div><p>Everyone's shifts for the month, colour-coded by shift. Tap a day to see who is on days, nights, school and dispatch.</p><ul><li>Filter by squad or just your own shifts</li><li>Your working days marked</li><li>Supervisors change shifts from here</li></ul></div></div></div><div class="p-tab" data-src="assets/media/scheduler/overtime.mp4" data-poster="assets/media/scheduler/overtime.jpg" data-label="Overtime" data-sub="Supervisor view"><button type="button" class="t" aria-expanded="false"><small>3 / 5</small>Overtime</button><div class="d"><div><p>An open shift goes down the overtime list one person at a time, 15 minutes each. Nothing is assigned until a supervisor approves.</p><ul><li>One list by rank, then seniority</li><li>People inside their rest hours are skipped</li><li>Minimum staffing for every line</li></ul></div></div></div><div class="p-tab" data-src="assets/media/scheduler/offline.mp4" data-poster="assets/media/scheduler/offline.jpg" data-label="Offline" data-sub="Network switched off"><button type="button" class="t" aria-expanded="false"><small>4 / 5</small>Offline</button><div class="d"><div><p>An officer asks for two vacation days with the phone offline. The contract rule is checked on the spot, and the request goes to the sergeant when the phone reconnects.</p><ul><li>Rules such as “3 off per squad; the 3rd uses a personal day”</li><li>Changes wait safely on the phone</li><li>One tap to sync when the network is back</li></ul></div></div></div><div class="p-tab" data-src="assets/media/scheduler/policy.mp4" data-poster="assets/media/scheduler/policy.jpg" data-label="Policy" data-sub="Demo documents"><button type="button" class="t" aria-expanded="false"><small>5 / 5</small>Policy</button><div class="d"><div><p>The department's documents are kept on every phone, so they open with no signal. Search looks inside documents as well as titles.</p><ul><li>Posted by an administrator or sergeant, many files at once</li><li>Documents can require acknowledgement</li><li>Never stored in the source code</li></ul></div></div></div></div>
+      <div class="p-media"><div class="handset"><video data-auto muted loop playsinline preload="none" poster="assets/media/scheduler/home.jpg" aria-label="Home"><source src="assets/media/scheduler/home.mp4" type="video/mp4"></video></div><p class="cap"><span class="rec">Home</span></p></div>
+    </div>
   </div>
-  <div class="feat">
-    <div><p class="label">Overtime</p><h3>Overtime that runs itself</h3><p>An open shift goes down the overtime list one person at a time, 15 minutes each. Nothing is assigned until a supervisor approves, and minimum staffing for every line is set in place.</p><ul><li>One list by rank, then seniority, in the agency's rank order</li><li>People inside their rest hours are skipped</li><li>Optional automatic canvassing, with alerts by push, text or email</li></ul></div>
-    <div class="f-media"><div class="handset"><video data-auto muted loop playsinline preload="none" poster="assets/media/scheduler/overtime.jpg" aria-label="Scheduler overtime list"><source src="assets/media/scheduler/overtime.mp4" type="video/mp4"></video></div><p class="cap">Supervisor view</p></div>
+</section>
+
+<section class="band" id="roles">
+  <div class="wrap">
+    <div class="sec-head rv"><div><p class="label">Who it's for</p><h2>Built for every rank</h2></div><p class="lead">The same app, with the tools each person needs.</p></div>
+    <div class="roles3"><div class="role brk rv"><p class="label">Officers</p><h3>Your shifts, your way</h3><p>See your schedule, request time off, trade shifts and read policies, even with no signal.</p></div><div class="role brk rv"><p class="label">Sergeants and supervisors</p><h3>Run the shift</h3><p>Fill open shifts from the overtime list, approve swaps and time off, handle sick calls and give tasks.</p></div><div class="role brk rv"><p class="label">Command and admin</p><h3>See the whole department</h3><p>Minimum staffing, rotations, contract rules, payroll hours, training and policy acknowledgements in one place.</p></div></div>
   </div>
-  <div class="feat">
-    <div><p class="label">Offline</p><h3>No signal, no problem</h3><p>Here an officer asks for two vacation days with the phone offline. The contract rule is checked on the spot, the request is saved on the device, and it goes to the sergeant as soon as the phone reconnects.</p><ul><li>Contract rules such as “3 off per squad; the 3rd uses a personal day”</li><li>Changes wait safely on the phone</li><li>One tap to sync when the network is back</li></ul></div>
-    <div class="f-media"><div class="handset"><video data-auto muted loop playsinline preload="none" poster="assets/media/scheduler/offline.jpg" aria-label="Requesting time off offline"><source src="assets/media/scheduler/offline.mp4" type="video/mp4"></video></div><p class="cap">Recorded with the network switched off</p></div>
+</section>
+
+<section class="band" id="capabilities">
+  <div class="wrap">
+    <div class="sec-head rv"><div><p class="label">Capabilities</p><h2>Everything a shift needs</h2></div><p class="lead">Built from a department's own requests and field feedback from officers and sergeants.</p></div>
+    <div class="caps rv"><div><h3>Rotations</h3><p>Build a repeating schedule from ready-made patterns.</p></div><div><h3>Leave and comp time</h3><p>Balances, holidays and contract limits on time off.</p></div><div><h3>Trades and swaps</h3><p>Officers trade shifts across squads; sergeants approve.</p></div><div><h3>Activity sheet</h3><p>Start-of-shift checklist, tasks from the sergeant and the daily activity report.</p></div><div><h3>Vehicles and equipment</h3><p>Inspections, radios and body cameras signed out and in, or issued to one person.</p></div><div><h3>Uniform</h3><p>Inspection due dates and requests, with who is not done yet.</p></div><div><h3>Training planner</h3><p>Suggests who should go to which class at the least overtime.</p></div><div><h3>Fatigue alerts</h3><p>Warns before someone works too long; minimum staffing per line.</p></div><div><h3>Alerts</h3><p>Push, text and email, each switched off until the department sets it up.</p></div></div>
   </div>
-  <div class="feat">
-    <div><p class="label">Policy & procedure</p><h3>The manual, in every pocket</h3><p>The department's documents are kept on each phone, so they open with no signal. Search looks inside documents as well as titles, and a document can require acknowledgement.</p><ul><li>Posted by an administrator or sergeant, many files at once</li><li>Who has and has not acknowledged, at a glance</li><li>Policies are never stored in the source code</li></ul></div>
-    <div class="f-media"><div class="handset"><video data-auto muted loop playsinline preload="none" poster="assets/media/scheduler/policy.jpg" aria-label="Searching policies"><source src="assets/media/scheduler/policy.mp4" type="video/mp4"></video></div><p class="cap">Demo documents</p></div>
+</section>
+
+<section class="band" id="specs">
+  <div class="wrap spec-wrap">
+    <div class="rv"><p class="label">Specs</p><h2>The details</h2></div>
+    <div class="rv"><table class="spec-t"><tr><th>Platforms</th><td>iPhone, Android and any modern browser</td></tr><tr><th>Offline</th><td>Schedule, policies and changes kept on the device; sync on reconnect</td></tr><tr><th>Notifications</th><td>Push, text message and email, off until configured</td></tr><tr><th>Data</th><td>PostgreSQL with row-level security on every agency table</td></tr><tr><th>Customization</th><td>Agency name, forms, rank titles and order, contract rules, policies</td></tr><tr><th>Connects to</th><td>Receives approved Detail plans as staffing requests</td></tr><tr><th>Status</th><td>Version 0.6; pilot on synthetic data</td></tr></table></div>
   </div>
-</div></section>
-<section class="band"><div class="wrap">
-  <div class="sec-head"><div><p class="label">Capabilities</p><h2>Everything a shift needs</h2></div><p class="lead">Built from a department's own requests and field feedback from officers and sergeants.</p></div>
-  <div class="caps"><div><h3>Rotations</h3><p>Build a repeating schedule from ready-made patterns.</p></div><div><h3>Leave and comp time</h3><p>Balances, holidays and contract limits on time off.</p></div><div><h3>Trades and swaps</h3><p>Officers trade shifts across squads; sergeants approve.</p></div><div><h3>Activity sheet</h3><p>Start-of-shift checklist, tasks from the sergeant and the daily activity report.</p></div><div><h3>Vehicles and equipment</h3><p>Inspections, radios and body cameras signed out and in, or issued to one person.</p></div><div><h3>Uniform</h3><p>Inspection due dates and requests, with who is not done yet.</p></div><div><h3>Training planner</h3><p>Suggests who should go to which class at the least overtime.</p></div><div><h3>Fatigue alerts</h3><p>Warns before someone works too long; minimum staffing per line.</p></div><div><h3>Your agency's forms</h3><p>Agency name, forms and rank titles set per department.</p></div></div>
-</div></section>
-<section class="band"><div class="wrap">
-  <div class="sec-head"><div><p class="label">Connected</p><h2>Fed by Detail</h2></div><p class="lead">When a commander approves a Detail plan, it arrives as a staffing request with one slot per officer, ready to go down the overtime list.</p></div>
-  <div class="links"><a class="brk" href="detail.html" data-go="Sentorin Detail"><span class="label">Point 2 · Next</span><strong>Sentorin Detail</strong></a><a class="brk" href="ink.html" data-go="Sentorin Ink"><span class="label">Point 4 · Field gear</span><strong>Sentorin Ink</strong></a></div>
-</div></section>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rv"><p class="label">FAQ</p><h2>Questions about Scheduler</h2></div>
+    <div class="faq rv"><details><summary>Does it really work without a signal?</summary><div class="ans"><p>Yes. The schedule and the policy manual are kept on each phone, and changes made offline wait on the device until it reconnects. Adding Scheduler to the home screen keeps its offline data safe.</p></div></details><details><summary>Can it follow our contract?</summary><div class="ans"><p>Yes. Rules such as “3 off at most in a squad; the 3rd uses a personal day”, rest hours, and the overtime order by rank and seniority are set by the agency and checked as requests are made.</p></div></details><details><summary>Which phones does it run on?</summary><div class="ans"><p>iPhone and Android, plus any modern browser on a desktop or laptop.</p></div></details><details><summary>Can officers trade shifts?</summary><div class="ans"><p>Yes. Officers can trade across squads, and a supervisor approves the trade.</p></div></details></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="label">Connected</p>
+    <p class="big rv" style="margin-bottom:48px">Fed by Detail. <span class="dim">When a commander approves a Detail plan, it arrives as a staffing request with one slot per officer, ready to go down the overtime list.</span></p>
+    <div class="next"><a class="brk" href="detail.html" data-go="Sentorin Detail"><span><span class="label">Point 2 · Next</span><strong>Sentorin Detail</strong></span><span class="arr" aria-hidden="true"></span></a><a class="brk" href="ink.html" data-go="Sentorin Ink"><span><span class="label">Point 4 · Field gear</span><strong>Sentorin Ink</strong></span><span class="arr" aria-hidden="true"></span></a></div>
+  </div>
+</section>
+
+<section class="cta-band grid-bg">
+  <div class="wrap rv">
+    <p class="label">Request a briefing</p>
+    <h2>Run your next month in Scheduler</h2>
+    <p class="lead">See it with your rotations, contract rules and overtime list.</p>
+    <div class="actions"><a class="btn" href="contact.html?point=Scheduler" data-go="Request a briefing">Request a briefing <span class="arr"></span></a><a class="btn btn-ghost" href="index.html#p-scheduler" data-go="Sentorin">All four points</a></div>
+  </div>
+</section>
 </main>
-<footer class="foot"><div class="wrap foot-in">
-  <div><a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
-    <small>Software and field hardware for police agencies. Demonstrations on this site use synthetic data.<br>© <span data-year>2026</span> Sentorin</small></div>
-  <div><p class="label">Points</p><ul><li><a href="scheduler.html" data-go="Sentorin Scheduler">Scheduler</a></li><li><a href="detail.html" data-go="Sentorin Detail">Detail</a></li><li><a href="security.html" data-go="Sentorin Security">Security</a></li><li><a href="ink.html" data-go="Sentorin Ink">Ink</a></li></ul></div>
-  <div><p class="label">Contact</p><ul><li><a href="index.html#briefing" data-go="Briefing">Request a briefing</a></li><li><a href="index.html" data-go="Sentorin">All points</a></li></ul></div>
-</div></footer>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+        <p>Software and field hardware for police agencies: scheduling, event staffing, security and the gear officers carry.</p>
+        <a class="btn btn-sm" href="contact.html" data-go="Request a briefing">Request a briefing</a>
+      </div>
+      <div><p class="label">Products</p><ul><li><a href="scheduler.html" data-go="Sentorin Scheduler">Scheduler</a></li><li><a href="detail.html" data-go="Sentorin Detail">Detail</a></li><li><a href="security.html" data-go="Sentorin Security">Security</a></li><li><a href="ink.html" data-go="Sentorin Ink">Ink</a></li></ul></div>
+      <div><p class="label">Company</p><ul><li><a href="about.html" data-go="About Sentorin">About</a></li><li><a href="index.html#how" data-go="How it works">How it works</a></li><li><a href="index.html#faq" data-go="FAQ">FAQ</a></li><li><a href="contact.html" data-go="Request a briefing">Contact</a></li></ul></div>
+      <div><p class="label">Status</p><ul><li><a href="about.html#status" data-go="About Sentorin">Where each point stands</a></li><li><a href="index.html#finder" data-go="Find your point">Find your point</a></li></ul></div>
+    </div>
+    <div class="foot-bot"><span>© <span data-year>2026</span> Sentorin</span><span>Demonstrations on this site use synthetic data.</span><span><span class="live"></span><span data-zulu>--:--:--Z</span></span></div>
+  </div>
+</footer>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/core.js"></script>
 </body>

@@ -1,0 +1,48 @@
+<main id="main">
+<section class="page-hero grid-bg" style="padding-bottom:clamp(40px,5vw,72px)">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h1>Request a briefing</h1>
+    <p class="lead">Tell us about your department and which points matter to you. A briefing walks through each one with your shifts, events and machines in mind.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:clamp(40px,5vw,72px)">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="label">What happens next</p>
+      <ol class="steps3">
+        <li><b>1</b><div><h3>We reply to set a time</h3><p>Usually a short call or video meeting, at a time that works around shifts.</p></div></li>
+        <li><b>2</b><div><h3>Briefing</h3><p>We show the points you picked, using examples close to your department.</p></div></li>
+        <li><b>3</b><div><h3>Pilot on demo data</h3><p>If it fits, we set Sentorin up for your agency and your people try it on synthetic data.</p></div></li>
+      </ol>
+      <div hidden style="margin-top:36px"><p class="label">Email</p><p><a class="textlink" data-contact-email href="#"></a></p></div>
+      <div hidden style="margin-top:18px"><p class="label">Phone</p><p><a class="textlink" data-contact-phone href="#"></a></p></div>
+    </div>
+
+    <form class="form brk" id="brief-form" novalidate>
+      <div class="field full"><label for="f-agency">Agency *</label><input id="f-agency" name="agency" autocomplete="organization" data-req><p class="err">Enter your agency's name.</p></div>
+      <div class="field"><label for="f-name">Name and rank</label><input id="f-name" name="name" autocomplete="name"></div>
+      <div class="field"><label for="f-role">Your role</label>
+        <select id="f-role" name="role"><option value="">Choose one</option><option>Chief or command staff</option><option>Sergeant or supervisor</option><option>Patrol officer</option><option>Scheduling or admin</option><option>IT or records</option><option>EMS or first responder</option><option>Other</option></select></div>
+      <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" data-req><p class="err">Enter an email we can reply to.</p></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="f-size">Sworn officers</label>
+        <select id="f-size" name="size"><option value="">Choose one</option><option>Under 25</option><option>25 to 100</option><option>100 to 500</option><option>Over 500</option></select></div>
+      <div class="field"><label for="f-when">Timeline</label>
+        <select id="f-when" name="when"><option value="">Choose one</option><option>Exploring</option><option>This quarter</option><option>This year</option><option>A specific event is coming up</option></select></div>
+      <fieldset class="full"><legend>Points of interest</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="points" value="Scheduler"> Scheduler</label>
+          <label><input type="checkbox" name="points" value="Detail"> Detail</label>
+          <label><input type="checkbox" name="points" value="Security"> Security</label>
+          <label><input type="checkbox" name="points" value="Ink"> Ink</label>
+        </div>
+      </fieldset>
+      <div class="field full"><label for="f-msg">Anything we should know</label><textarea id="f-msg" name="msg" placeholder="Current scheduling system, upcoming events, number of workstations"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Request briefing <span class="arr"></span></button></div>
+      <div class="form-out" id="brief-out" role="status"><p></p><pre></pre><button type="button" class="btn btn-ghost btn-sm" id="brief-copy">Copy request</button></div>
+    </form>
+  </div>
+</section>
+</main>
