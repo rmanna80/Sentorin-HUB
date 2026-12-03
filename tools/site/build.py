@@ -7,6 +7,7 @@ Shared parts (head, header, menus, footer) live here once. Page bodies:
   - Scheduler, Detail, Security: products.py (edit the text there)
 Output goes to the repository root (index.html, scheduler.html, ...). Edit the sources, not the output.
 """
+import hashlib
 import json
 import os
 from html import escape as E
@@ -49,6 +50,13 @@ SYMBOLS = """<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 </svg>"""
 
 
+def v(path):
+    """Asset URL with a content hash, so a browser that cached an older copy fetches the new one
+    as soon as the page changes (GitHub Pages lets browsers cache files for 10 minutes)."""
+    with open(os.path.join(ROOT, path), "rb") as f:
+        return path + "?v=" + hashlib.sha1(f.read()).hexdigest()[:8]
+
+
 def head(p):
     url = SITE_URL + ("" if p["file"] == "index.html" else p["file"])
     robots = '<meta name="robots" content="noindex">\n' if p.get("noindex") else ""
@@ -83,7 +91,7 @@ def head(p):
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/sentorin.css">
+<link rel="stylesheet" href="{v("assets/css/sentorin.css")}">
 {ld}</head>
 """
 
@@ -137,7 +145,7 @@ def header(active):
 
 def footer(scripts):
     prods = "".join(f'<li><a href="{k}.html" data-go="Sentorin {n}">{n}</a></li>' for k, n, _ in NAV_PRODUCTS)
-    js = "".join(f'\n<script src="assets/js/{s}"></script>' for s in scripts)
+    js = "".join(f'\n<script src="{v("assets/js/" + s)}"></script>' for s in scripts)
     return f"""<footer class="foot">
   <div class="wrap">
     <div class="foot-top">
@@ -153,9 +161,9 @@ def footer(scripts):
     <div class="foot-bot"><span>© <span data-year>2026</span> Sentorin</span><span>Demonstrations on this site use synthetic data.</span><span><span class="live"></span><span data-zulu>--:--:--Z</span></span></div>
   </div>
 </footer>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/vendor/lenis.min.js"></script>
-<script src="assets/js/core.js"></script>{js}
+<script src="{v("assets/js/config.js")}"></script>
+<script src="{v("assets/js/vendor/lenis.min.js")}"></script>
+<script src="{v("assets/js/core.js")}"></script>{js}
 </body>
 </html>
 """
