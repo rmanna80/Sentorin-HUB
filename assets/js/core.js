@@ -19,6 +19,21 @@
     else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
   };
   window.SCROLL_LOCK = (on) => { if (lenis) on ? lenis.stop() : lenis.start(); };
+  // Arriving at page.html#section: the Gear scenes and the home trident make the page taller as they
+  // set up, which pushes the section away from where the browser first scrolled. Land on it again
+  // once the page has its real height, unless the visitor has already started scrolling.
+  let userMoved = false;
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach((t) => window.addEventListener(t, () => { userMoved = true; }, { passive: true, once: true }));
+  window.SETTLE_HASH = () => {
+    if (userMoved || !location.hash) return;
+    let el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    if (!el) return;
+    const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - anchorOffset());
+    if (Math.abs(window.scrollY - y) < 2) return;
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+  };
+  window.addEventListener("load", () => { window.SETTLE_HASH(); setTimeout(window.SETTLE_HASH, 400); });
   if (lenis) {
     document.addEventListener("click", (e) => {
       const a = e.target.closest('a[href*="#"]');

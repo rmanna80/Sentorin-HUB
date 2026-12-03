@@ -292,7 +292,7 @@
   let queued = false;
   function frame() { queued = false; scenes.forEach((s) => s.update()); }
   function request() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
-  function relayout() { scenes.forEach((s) => s.measure()); request(); }
+  function relayout() { scenes.forEach((s) => s.measure()); request(); if (window.SETTLE_HASH) window.SETTLE_HASH(); }
   window.addEventListener("scroll", request, { passive: true });
   let rt = null;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(relayout, 120); });

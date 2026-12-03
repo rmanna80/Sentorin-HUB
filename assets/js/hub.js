@@ -176,6 +176,7 @@
       if (chaps[0]) chaps[0].style.marginTop = "";
       spacer = 0;
     } else d = tAt(window.scrollY);
+    if (window.SETTLE_HASH) window.SETTLE_HASH();
     request();
   }
   window.addEventListener("scroll", request, { passive: true });
