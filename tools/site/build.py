@@ -17,7 +17,7 @@ from products import PRODUCTS, chapters, render_product
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PARTS = os.path.join(os.path.dirname(__file__), "partials")
-SITE_URL = "https://rmanna80.github.io/Sentorin-HUB/"  # change when a custom domain is set up
+SITE_URL = "https://sentorin.com/"  # custom domain (GitHub Pages; was https://rmanna80.github.io/Sentorin-HUB/)
 
 NAV_PRODUCTS = [
     ("scheduler", "Scheduler", "Schedules, overtime and leave. Works with no signal."),
@@ -53,6 +53,9 @@ def head(p):
     url = SITE_URL + ("" if p["file"] == "index.html" else p["file"])
     robots = '<meta name="robots" content="noindex">\n' if p.get("noindex") else ""
     canon = "" if p.get("noindex") else f'<link rel="canonical" href="{url}">\n'
+    # GitHub Pages serves 404.html for any missing path, even deep ones like /a/b; on a root domain,
+    # resolve its relative links from the site root so it keeps its styles there
+    base = '<base href="/">\n' if p["file"] == "404.html" and SITE_URL.count("/") == 3 else ""
     ld = ""
     if p.get("home"):
         ld = '<script type="application/ld+json">' + json.dumps({
@@ -63,7 +66,7 @@ def head(p):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{base}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(p["title"])}</title>
 <meta name="description" content="{E(p["desc"])}">
 {robots}{canon}<meta property="og:type" content="website">
