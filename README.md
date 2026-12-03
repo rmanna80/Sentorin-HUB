@@ -8,7 +8,7 @@ each point is one product an agency can buy.
 | 1 | `scheduler.html` | **Sentorin Scheduler**: schedules, overtime, leave, offline first | [Muster](https://github.com/rmanna80/Muster) |
 | 2 | `detail.html` | **Sentorin Detail**: event staffing planner | [Sentorin-4U](https://github.com/rmanna80/Sentorin-4U) |
 | 3 | `security.html` | **Sentorin Security**: local-first security checks and detection | [Sentinel](https://github.com/rmanna80/Sentinel) |
-| 4 | `ink.html` | **Sentorin Ink**: the pen and the emergency bracelet | [Sentorin](https://github.com/rmanna80/Sentorin) |
+| 4 | `gear.html` | **Sentorin Gear**: Sentorin Ink (the pen) and Sentorin Breakline (the bracelet) | [Sentorin](https://github.com/rmanna80/Sentorin) |
 
 Other pages: `index.html` (home), `about.html` (principles and where each point stands),
 `contact.html` (briefing request), `404.html`.
@@ -22,9 +22,10 @@ Other pages: `index.html` (home), `about.html` (principles and where each point 
 - **Product pages:** full-screen opening with the app's footage, a sticky section bar,
   overview with key figures, a tabbed demo player (each tab plays a real recording; the next one
   plays when it ends), who it's for, capabilities, specs, FAQ and next steps.
-- **Ink:** the pen teardown pinned at the top while the story scrolls (part chips jump to each
-  part, Outside/Cutaway switch, "Work the bolt"), tap and find demos, the bracelet sequence,
-  three access levels, specs and FAQ.
+- **Gear:** two pinned scenes. Sentorin Ink, the pen, comes apart as you scroll with each part's
+  description beside it (Outside/Cutaway switch, "Work the bolt"); then tap and find demos.
+  Sentorin Breakline, the bracelet: window breaker, strike, NFC capsule and the three access
+  levels. Specs and FAQ. (`ink.html` forwards to `gear.html`.)
 - **Everywhere:** Products menu, full-screen phone menu, pause and enlarge buttons on every
   video, back-to-top, blackout page transition, reduced-motion support, skip link, share image
   (`assets/img/og.png`), icons, `site.webmanifest`, `sitemap.xml`, `robots.txt`.
@@ -41,7 +42,7 @@ same on every page. Edit the sources, then rebuild:
 python tools/site/build.py
 ```
 
-- Home, Ink, About, Contact, 404: `tools/site/partials/*.html` (plain HTML)
+- Home, Gear, About, Contact, 404: `tools/site/partials/*.html` (plain HTML)
 - Scheduler, Detail, Security: `tools/site/products.py` (text for each section)
 - Header, menus, footer, page titles and share tags: `tools/site/build.py`
 - Styles: `assets/css/sentorin.css`; behaviour: `assets/js/*.js`
@@ -62,8 +63,8 @@ Pages address; change it when you move to your own domain and rebuild.
 - **Scheduler, Detail, Security:** recorded from the real apps with Playwright on synthetic
   demo data (`assets/media/scheduler|detail|security`). `tools/record/README.md` explains how
   to record them again when an app changes.
-- **Ink:** the pen film (`assets/media/sentorin-pen.mp4`); the teardown and bracelet are SVG
-  driven by scroll in `assets/js/ink.js`.
+- **Gear:** the pen film (`assets/media/sentorin-pen.mp4`); the pen teardown and the Breakline
+  bracelet are SVG scenes driven by scroll in `assets/js/gear.js`.
 
 ## Run it locally
 

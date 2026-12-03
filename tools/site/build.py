@@ -3,7 +3,7 @@
     python tools/site/build.py
 
 Shared parts (head, header, menus, footer) live here once. Page bodies:
-  - Home, Ink, About, Contact, 404: tools/site/partials/*.html (edit the HTML directly)
+  - Home, Gear, About, Contact, 404: tools/site/partials/*.html (edit the HTML directly)
   - Scheduler, Detail, Security: products.py (edit the text there)
 Output goes to the repository root (index.html, scheduler.html, ...). Edit the sources, not the output.
 """
@@ -24,7 +24,7 @@ NAV_PRODUCTS = [
     ("scheduler", "Scheduler", "Schedules, overtime and leave. Works with no signal."),
     ("detail", "Detail", "Event staffing, with a reason for every post."),
     ("security", "Security", "Checks and detection for your own machines."),
-    ("ink", "Ink", "The pen and the emergency bracelet."),
+    ("gear", "Gear", "The Ink pen and the Breakline bracelet."),
 ]
 
 PAGES = [
@@ -34,13 +34,13 @@ PAGES = [
     dict(file="scheduler.html", product="scheduler"),
     dict(file="detail.html", product="detail"),
     dict(file="security.html", product="security"),
-    dict(file="ink.html", body="ink.html", title="Sentorin Ink · The pen and the emergency bracelet",
-         desc="Sentorin Ink: a pen with a Bluetooth locator, NFC business card and cuff key, and an officer bracelet with a glass breaker and three levels of emergency access.",
-         scripts=["ink.js"], active="ink", attrs=" data-progress"),
+    dict(file="gear.html", body="gear.html", title="Sentorin Gear · The Ink pen and the Breakline bracelet",
+         desc="Sentorin Gear: Sentorin Ink, a pen with a Bluetooth locator, NFC business card and cuff key, and Sentorin Breakline, a cord bracelet with a window breaker and three levels of emergency access.",
+         scripts=["gear.js"], active="gear", attrs=" data-progress"),
     dict(file="about.html", body="about.html", title="About Sentorin",
          desc="Sentorin builds police operations software and field hardware with the departments that use it.", active="about"),
     dict(file="contact.html", body="contact.html", title="Request a briefing · Sentorin",
-         desc="Request a Sentorin briefing for your department: Scheduler, Detail, Security and Ink.", active="contact"),
+         desc="Request a Sentorin briefing for your department: Scheduler, Detail, Security and Gear.", active="contact"),
     dict(file="404.html", body="404.html", title="Page not found · Sentorin", desc="This page isn't on the trident.", noindex=True),
 ]
 
@@ -186,6 +186,13 @@ def build():
                    for p in PAGES if not p.get("noindex"))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    # the old Ink address forwards to the Gear page (keeps #pen and #bracelet links working)
+    with open(os.path.join(ROOT, "ink.html"), "w", encoding="utf-8") as f:
+        f.write('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Sentorin Gear</title>'
+                '<meta name="robots" content="noindex"><link rel="canonical" href="' + SITE_URL + 'gear.html">'
+                '<meta http-equiv="refresh" content="0; url=gear.html">'
+                '<script>location.replace("gear.html" + location.hash)</script></head>'
+                '<body style="background:#000;color:#ccc;font-family:sans-serif"><p><a href="gear.html" style="color:#fff">Sentorin Gear</a></p></body></html>\n')
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
     print("wrote sitemap.xml, robots.txt")

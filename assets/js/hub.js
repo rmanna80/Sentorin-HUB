@@ -5,7 +5,7 @@
     { id: "scheduler", x: 136, outer: true, href: "scheduler.html", name: "Scheduler", line: "Schedules, overtime and leave. Works offline." },
     { id: "detail", x: 310, outer: false, href: "detail.html", name: "Detail", line: "Event staffing, with a reason for every post." },
     { id: "security", x: 490, outer: false, href: "security.html", name: "Security", line: "Checks and detection for your own machines." },
-    { id: "ink", x: 664, outer: true, href: "ink.html", name: "Ink", line: "The pen and the emergency bracelet." },
+    { id: "gear", x: 664, outer: true, href: "gear.html", name: "Gear", line: "The Ink pen and the Breakline bracelet." },
   ];
 
   const tip = (x, b) =>
@@ -189,10 +189,10 @@
   const ROLES = [
     { label: "Chief or command staff", picks: [["detail", "A headcount you can defend, line by line, before every event."], ["scheduler", "Coverage, overtime and minimum staffing for the whole department at a glance."], ["security", "Know the department's own machines are checked and watched."]] },
     { label: "Sergeant or supervisor", picks: [["scheduler", "Fill open shifts from the overtime list, approve swaps, time off and sick calls."], ["detail", "Plan the detail for the next parade or festival on a map, with posts and times."]] },
-    { label: "Patrol officer", picks: [["scheduler", "Your shifts, trades and time off on your phone, even with no signal."], ["ink", "A pen you can't lose, a cuff key on you, and a bracelet that speaks for you."]] },
+    { label: "Patrol officer", picks: [["scheduler", "Your shifts, trades and time off on your phone, even with no signal."], ["gear", "Sentorin Ink, a pen you can't lose with a cuff key built in, and Sentorin Breakline, a bracelet that speaks for you."]] },
     { label: "Scheduling or admin", picks: [["scheduler", "Rotations, contract rules, leave balances and payroll hours in one place."], ["detail", "Approved event plans arrive as open shifts with report and release times."]] },
     { label: "IT or records", picks: [["security", "Read-only checks, detections and plain-language fix steps for every machine."], ["scheduler", "Each agency's records walled off by the database itself."]] },
-    { label: "EMS or first responder", picks: [["ink", "Tap an officer's bracelet with any NFC phone. Verified responders see the full emergency profile, and every view is logged."]] },
+    { label: "EMS or first responder", picks: [["gear", "Tap an officer's Breakline bracelet with any NFC phone. Verified responders see the full emergency profile, and every view is logged."]] },
   ];
   const rolesEl = document.getElementById("roles"), picksEl = document.getElementById("picks");
   if (rolesEl && picksEl) {

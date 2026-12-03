@@ -101,6 +101,7 @@ strong{color:var(--ink);font-weight:600}
 .arr{display:inline-block;width:16px;height:1.5px;background:currentColor;position:relative;flex:none}
 .arr::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+@media(max-width:600px){.actions .btn{white-space:normal;line-height:1.25;padding-block:12px}}
 .textlink{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:700 14px/1 var(--f-head);font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
 .textlink .arr{transition:transform .2s}
 .textlink:hover .arr{transform:translateX(4px)}
@@ -448,6 +449,15 @@ strong{color:var(--ink);font-weight:600}
 .ink-hero h1{font-size:clamp(52px,9.4vw,160px);line-height:.92}
 .ink-hero h1 .mark{display:block;font-size:.34em;color:var(--steel)}
 .ink-hero .lead{margin-top:24px}
+.gear-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;max-width:760px}
+.gear-pick a{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;border:1px solid var(--line2);background:rgba(0,0,0,.6);color:var(--text);text-decoration:none;transition:border-color .2s,background .2s}
+.gear-pick a::after{content:"→";position:absolute;right:18px;top:18px;color:var(--steel);transition:transform .2s,color .2s}
+.gear-pick a:hover{border-color:var(--ink);background:rgba(0,0,0,.8)}
+.gear-pick a:hover::after{transform:translateX(4px);color:var(--ink)}
+.gear-pick .label{margin:0}
+.gear-pick b{font:700 clamp(19px,1.7vw,24px)/1.1 var(--f-head);font-stretch:125%;text-transform:uppercase;color:var(--ink);letter-spacing:.02em}
+.gear-pick span:last-child{font-size:15.5px;line-height:1.45}
+@media(max-width:700px){.gear-pick{grid-template-columns:1fr}}
 @media(max-width:860px){.ink-hero{display:block}.ink-hero video{position:relative;width:100%;height:auto;max-height:50svh;margin-top:var(--hdr)}.ink-hero .wrap{padding-top:0}}
 /* ===== Ink: pinned scenes. The drawing stays put while you scroll; each step's description sits
    right beside the part it describes, joined to it by a leader line. ===== */

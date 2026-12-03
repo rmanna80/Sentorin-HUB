@@ -1,24 +1,31 @@
 <main id="main">
 <section class="ink-hero">
-  <video data-auto muted loop playsinline preload="auto" poster="assets/media/sentorin-pen-poster.jpg" aria-label="The Sentorin pen turning"><source src="assets/media/sentorin-pen.mp4" type="video/mp4"></video>
+  <video data-auto muted loop playsinline preload="auto" poster="assets/media/sentorin-pen-poster.jpg" aria-label="The Sentorin Ink pen turning"><source src="assets/media/sentorin-pen.mp4" type="video/mp4"></video>
   <div class="wrap">
-    <p class="label">Point 4 of 4 · Field hardware</p>
-    <h1><span class="mark">Sentorin</span>Ink</h1>
-    <p class="lead">The pen and the bracelet. One finds itself and hands over your card with a tap. The other breaks a car window and carries the officer's emergency profile for the medic who needs it.</p>
+    <p class="label">Point 4 of 4 · Pen + bracelet</p>
+    <h1><span class="mark">Sentorin</span>Gear</h1>
+    <p class="lead">Two things an officer carries on every shift: a pen and a bracelet.</p>
+    <div class="gear-pick">
+      <a href="#pen"><span class="label">The pen</span><b>Sentorin Ink</b><span>Finds itself, hands over your business card with a tap, and has a cuff key built in.</span></a>
+      <a href="#bracelet"><span class="label">The bracelet</span><b>Sentorin Breakline</b><span>Breaks a car window, and gives a verified medic the officer's emergency information.</span></a>
+    </div>
     <ul class="chips" style="margin-top:24px"><li class="chip red">Hardware rev 0.3 · prototype</li><li class="chip">Bluetooth LE</li><li class="chip">NFC</li><li class="chip">iPhone + Android app</li></ul>
-    <div class="actions"><a class="btn" href="#pen">Take the pen apart <span class="arr"></span></a><a class="btn btn-ghost" href="#bracelet">The bracelet</a></div>
   </div>
 </section>
-<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><span class="nm">Sentorin Ink</span><a href="#pen">The pen</a><a href="#in-use">In use</a><a href="#bracelet">The bracelet</a><a href="#access">Access levels</a><a href="#specs">Specs</a><a href="#faq">FAQ</a><a class="btn btn-sm" href="contact.html?point=Ink" data-go="Request a briefing">Request a briefing</a></div></nav>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><span class="nm">Sentorin Gear</span><a href="#pen">Ink · the pen</a><a href="#in-use">In use</a><a href="#bracelet">Breakline · the bracelet</a><a href="#access">Access levels</a><a href="#specs">Specs</a><a href="#faq">FAQ</a><a class="btn btn-sm" href="contact.html?point=Gear" data-go="Request a briefing">Request a briefing</a></div></nav>
 
 
 <!-- ================= PEN ================= -->
 <section class="scene-band" id="pen">
+  <div class="wrap scene-head">
+    <div class="sec-head"><div><p class="label">Sentorin Ink · The pen</p><h2>Finds itself. Hands over your card.</h2></div>
+      <p class="lead">A pen with a Bluetooth locator, an NFC business card and a cuff key built in. Scroll to take it apart.</p></div>
+  </div>
   <div class="scene" id="penScene">
     <div class="scene-pin">
       <div class="wrap scene-in">
         <div class="scene-hud">
-          <span><span class="live"></span>Pen · <b class="sc-name">Assembled</b></span>
+          <span><span class="live"></span>Ink · <b class="sc-name">Assembled</b></span>
           <span class="sc-hint">Scroll to take it apart</span>
           <span class="toggle" role="group" aria-label="View">
             <button type="button" id="viewOut" aria-pressed="true">Outside</button>
@@ -27,7 +34,7 @@
         </div>
         <div class="scene-fig">
           <svg id="penSvg" class="fig-svg pen-svg" viewBox="0 0 1320 420" role="img" aria-labelledby="penT">
-            <title id="penT">Side view of the Sentorin pen. Scroll to take it apart into its cuff key, NFC chip, Bluetooth board, ink cartridge and body.</title>
+            <title id="penT">Side view of the Sentorin Ink pen. Scroll to take it apart into its cuff key, NFC chip, Bluetooth board, ink cartridge and body.</title>
             <defs>
               <linearGradient id="gun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f43"/><stop offset=".16" stop-color="#858d92"/><stop offset=".3" stop-color="#2b2f32"/><stop offset=".62" stop-color="#0f1112"/><stop offset=".86" stop-color="#24282b"/><stop offset="1" stop-color="#121416"/></linearGradient>
               <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262c30"/><stop offset=".2" stop-color="#55606a"/><stop offset=".36" stop-color="#1b2024"/><stop offset=".8" stop-color="#0b0d0f"/><stop offset="1" stop-color="#1b1f22"/></linearGradient>
@@ -121,7 +128,7 @@
           </svg>
           <svg class="sc-lead" aria-hidden="true"><path/><circle r="4"/></svg>
           <div class="sc-cards" aria-live="polite">
-            <article class="sc-card" data-name="Assembled" data-short="Pen" data-e="0" data-f="-1" data-len="0.7"><p class="label">The pen</p><h3>It looks like a pen</h3><p>A blacked-out metal barrel, a bolt-action knock and a flat clip. It writes like any good pen. Scroll, and it comes apart into the five parts that make it a Sentorin.</p><button class="btn btn-ghost btn-sm" type="button" id="boltBtn">Work the bolt</button></article>
+            <article class="sc-card" data-name="Assembled" data-short="Pen" data-e="0" data-f="-1" data-len="0.7"><p class="label">Sentorin Ink</p><h3>It looks like a pen</h3><p>A blacked-out metal barrel, a bolt-action knock and a flat clip. It writes like any good pen. Scroll, and it comes apart into the five parts that make it Sentorin Ink.</p><button class="btn btn-ghost btn-sm" type="button" id="boltBtn">Work the bolt</button></article>
             <article class="sc-card" data-name="Coming apart" data-short="Apart" data-e="in" data-f="-1" data-len="1.1" data-jump="0.98"><p class="label">Take it apart</p><h3>Five parts, one pen</h3><p>The cuff key, the NFC chip in the cap, the Bluetooth board and its cells, the ink cartridge, and the body that holds them.</p></article>
             <article class="sc-card" data-name="Cuff key" data-short="Cuff key" data-e="1" data-f="0" data-len="0.8"><p class="label">Part 1 of 5</p><h3>Cuff key</h3><p>A handcuff key forms the end of the bolt. It rides in your pocket every shift, so it is there when the one on your belt is not.</p><dl class="sc-spec"><div><dt>Where</dt><dd>End of the bolt</dd></div><div><dt>Carried</dt><dd>On the pocket clip</dd></div></dl></article>
             <article class="sc-card" data-name="NFC chip" data-short="NFC" data-e="1" data-f="1" data-fx="nfc" data-len="0.8"><p class="label">Part 2 of 5</p><h3>NFC business card</h3><p>A passive NFC tag sealed in the plastic cap. Tap the pen to any phone and your business card opens with a Save contact button. No app, no battery.</p><dl class="sc-spec"><div><dt>Tag</dt><dd>NTAG213, passive</dd></div><div><dt>Where</dt><dd>Plastic end cap</dd></div><div><dt>Reads on</dt><dd>Any NFC phone</dd></div></dl></article>
@@ -139,7 +146,7 @@
 
 <section class="band" id="in-use">
   <div class="wrap">
-    <div class="sec-head"><div><p class="label">In use</p><h2>Two jobs, no charging cable</h2></div>
+    <div class="sec-head"><div><p class="label">Sentorin Ink · In use</p><h2>Two jobs, no charging cable</h2></div>
       <p class="lead">The card works on any phone with no app. The locator works through the Sentorin app on iPhone and Android.</p></div>
     <div class="duo-demo">
       <div class="dd brk" id="tapDemo">
@@ -149,7 +156,7 @@
           <div class="pv idle">Hold a phone near the pen's cap.</div>
           <div class="pv card"><div class="bcard"><div class="nm">Alex Rivera</div><div class="tt">Sergeant · Patrol Division<br>Riverton Police Department</div>
             <div class="row"><span>Mobile</span><span>555-0142</span></div><div class="row"><span>Email</span><span>arivera@riverton.example</span></div><div class="row"><span>Badge</span><span>0427</span></div>
-            <div class="save">Save contact</div></div><div class="from">Shared from a Sentorin pen · sample card</div></div>
+            <div class="save">Save contact</div></div><div class="from">Shared from a Sentorin Ink pen · sample card</div></div>
           <div class="waves"><i></i><i></i><i></i></div></div></div>
       </div>
       <div class="dd brk find" id="findDemo">
@@ -172,20 +179,20 @@
 <!-- ================= BRACELET ================= -->
 <section class="scene-band" id="bracelet">
   <div class="wrap scene-head">
-    <div class="sec-head"><div><p class="label">The bracelet</p><h2>Breaks glass. Carries the facts.</h2></div>
+    <div class="sec-head"><div><p class="label">Sentorin Breakline · The bracelet</p><h2>Breaks glass. Carries the facts.</h2></div>
       <p class="lead">An elastic cord with a window-breaker bead and a sealed NFC capsule. The bead breaks a car's side window; the capsule gives responders the officer's emergency information at three levels of access.</p></div>
   </div>
   <div class="scene" id="brScene">
     <div class="scene-pin">
       <div class="wrap scene-in">
         <div class="scene-hud">
-          <span><span class="live"></span>Bracelet · <b class="sc-name">On the wrist</b></span>
+          <span><span class="live"></span>Breakline · <b class="sc-name">On the wrist</b></span>
           <span class="sc-hint">Scroll to see it work</span>
           <span></span>
         </div>
         <div class="scene-fig">
           <svg id="brSvg" class="fig-svg br-svg" viewBox="0 0 1000 560" role="img" aria-labelledby="brT">
-            <title id="brT">The Sentorin bracelet: a black elastic cord with sliding knots, a knurled window-breaker bead and a sealed NFC capsule.</title>
+            <title id="brT">The Sentorin Breakline bracelet: a black elastic cord with sliding knots, a knurled window-breaker bead and a sealed NFC capsule.</title>
             <defs>
               <linearGradient id="beadG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d4347"/><stop offset=".35" stop-color="#8d959a"/><stop offset=".6" stop-color="#5a6166"/><stop offset="1" stop-color="#2a2e31"/></linearGradient>
               <linearGradient id="tubeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f43"/><stop offset=".3" stop-color="#16191b"/><stop offset=".75" stop-color="#0b0c0d"/><stop offset="1" stop-color="#24282b"/></linearGradient>
@@ -211,7 +218,7 @@
           </div></div></div>
           <svg class="sc-lead" aria-hidden="true"><path/><circle r="4"/></svg>
           <div class="sc-cards" aria-live="polite">
-            <article class="sc-card" data-name="On the wrist" data-short="Bracelet" data-b="top" data-len="0.8"><p class="label">The bracelet</p><h3>A cord you wear every shift</h3><p>A black elastic cord with two sliding knots, so it fits any wrist and stays put. Two things ride on it: a window breaker and a sealed NFC capsule.</p></article>
+            <article class="sc-card" data-name="On the wrist" data-short="Bracelet" data-b="top" data-len="0.8"><p class="label">Sentorin Breakline</p><h3>A cord you wear every shift</h3><p>A black elastic cord with two sliding knots, so it fits any wrist and stays put. Two things ride on it: a window breaker and a sealed NFC capsule.</p></article>
             <article class="sc-card" data-name="Window breaker" data-short="Breaker" data-b="breaker" data-len="0.8"><p class="label">Part 1 of 2</p><h3>Window breaker</h3><p>A knurled bead with a hardened tip. The knurling keeps a grip when hands are wet or gloved, and it is on the wrist whenever the officer is.</p><dl class="sc-spec"><div><dt>Breaks</dt><dd>Car side windows</dd></div><div><dt>Carried</dt><dd>On the wrist</dd></div></dl></article>
             <article class="sc-card" data-name="Strike" data-short="Strike" data-b="strike" data-len="1" data-jump="0.95"><p class="label">Use it</p><h3>Strike near a corner</h3><p>Hit a side window near a corner with the bead. The hardened tip puts the whole blow on one small point, so tempered glass shatters. For a trapped officer, or a rescuer getting someone out.</p><p class="note">Side windows only: windshields are laminated and will not shatter.</p></article>
             <article class="sc-card" data-name="NFC capsule" data-short="NFC" data-b="nfc" data-len="0.8"><p class="label">Part 2 of 2</p><h3>NFC capsule</h3><p>Where other cord bracelets carry a handcuff key, this one carries a sealed capsule with a passive NFC chip. Nothing to charge: the phone that reads it powers it.</p><dl class="sc-spec"><div><dt>Chip</dt><dd>Passive NFC</dd></div><div><dt>Battery</dt><dd>None</dd></div><div><dt>Reads on</dt><dd>Any NFC phone</dd></div></dl></article>
@@ -228,7 +235,7 @@
 
 <section class="band" id="access">
   <div class="wrap">
-    <div class="sec-head"><div><p class="label">Three levels of access</p><h2>The right facts for the right person</h2></div>
+    <div class="sec-head"><div><p class="label">Sentorin Breakline · Three levels of access</p><h2>The right facts for the right person</h2></div>
       <p class="lead">The officer decides what goes at each level in the Sentorin app. Sample details below are invented.</p></div>
     <div class="levels">
       <div class="level brk"><p class="label">Level 1 · Anyone</p><h3>Engraved</h3><p>On the NFC capsule. Readable with no phone, no signal and no battery.</p><div class="ex"><b>A. RIVERA</b><br>BLOOD O NEG<br>ALLERGY PCN<br>ICE 555 0142</div></div>
@@ -236,9 +243,9 @@
       <div class="level brk"><p class="label">Level 3 · Verified responder</p><h3>Full emergency profile</h3><p>Email, password and an authenticator code first. Every view is logged and visible to the officer.</p><div class="ex">Blood type, allergies, medications, conditions, emergency contacts<br><b>View logged · Medic 12</b></div></div>
     </div>
     <div class="apptabs">
-      <div><p class="label">App</p><h3>My devices</h3><p>Add a pen or bracelet with the code from the box. Find the pen, edit the business card, set the emergency profile and what each level shows.</p></div>
-      <div><p class="label">App</p><h3>Received</h3><p>Cards received from Sentorin pens, kept on the phone. No account needed.</p></div>
-      <div><p class="label">App</p><h3>Responder</h3><p>Tap a bracelet or enter its ID to open the emergency profile after sign-in and an authenticator code.</p></div>
+      <div><p class="label">App</p><h3>My devices</h3><p>Add an Ink pen or a Breakline bracelet with the code from the box. Find the pen, edit the business card, set the emergency profile and what each level shows.</p></div>
+      <div><p class="label">App</p><h3>Received</h3><p>Cards received from Sentorin Ink pens, kept on the phone. No account needed.</p></div>
+      <div><p class="label">App</p><h3>Responder</h3><p>Tap a Breakline bracelet or enter its ID to open the emergency profile after sign-in and an authenticator code.</p></div>
       <div><p class="label">App</p><h3>Settings</h3><p>Light or dark appearance, and the account. iPhone and Android.</p></div>
     </div>
   </div>
@@ -249,13 +256,13 @@
     <div><p class="label">Specs</p><h2>The details</h2><p class="note">Prototype hardware. Figures come from the current design files and will change before release.</p></div>
     <div>
       <table class="spec-t">
-        <tr><th>Status</th><td>Pen board revision 0.3, not yet released for manufacture; bracelet in design</td></tr>
-        <tr><th>Pen · locator</th><td>Fanstel BC832 Bluetooth LE module (Nordic nRF52832), signal every 2 seconds</td></tr>
-        <tr><th>Pen · card</th><td>Passive NTAG213 NFC tag in the plastic end cap; opens on any NFC phone</td></tr>
-        <tr><th>Pen · power</th><td>Two SR626SW coin cells; signals five times less often when the battery runs low</td></tr>
-        <tr><th>Pen · body</th><td>Black metal barrel, 9.5 mm bore, bolt-action knock, flat clip, cuff key at the end of the bolt</td></tr>
-        <tr><th>Bracelet</th><td>Black elastic cord with two sliding knots; knurled window-breaker bead with a hardened tip; sealed NFC capsule, engraved</td></tr>
-        <tr><th>Access</th><td>Level 1 engraved on the capsule · Level 2 public fields by NFC tap · Level 3 verified responders with an authenticator code; every view logged</td></tr>
+        <tr><th>Status</th><td>Ink: board revision 0.3, not yet released for manufacture · Breakline: in design</td></tr>
+        <tr><th>Ink · locator</th><td>Fanstel BC832 Bluetooth LE module (Nordic nRF52832), signal every 2 seconds</td></tr>
+        <tr><th>Ink · card</th><td>Passive NTAG213 NFC tag in the plastic end cap; opens on any NFC phone</td></tr>
+        <tr><th>Ink · power</th><td>Two SR626SW coin cells; signals five times less often when the battery runs low</td></tr>
+        <tr><th>Ink · body</th><td>Black metal barrel, 9.5 mm bore, bolt-action knock, flat clip, cuff key at the end of the bolt</td></tr>
+        <tr><th>Breakline</th><td>Black elastic cord with two sliding knots; knurled window-breaker bead with a hardened tip; sealed NFC capsule, engraved</td></tr>
+        <tr><th>Breakline · access</th><td>Level 1 engraved on the capsule · Level 2 public fields by NFC tap · Level 3 verified responders with an authenticator code; every view logged</td></tr>
         <tr><th>App</th><td>iPhone and Android: devices, received cards, responder access, light or dark appearance</td></tr>
       </table>
     </div>
@@ -264,7 +271,7 @@
 
 <section class="band" id="faq">
   <div class="wrap faq-grid">
-    <div><p class="label">FAQ</p><h2>Questions about Ink</h2></div>
+    <div><p class="label">FAQ</p><h2>Questions about Gear</h2></div>
     <div class="faq">
       <details><summary>Does the person I hand my card to need the app?</summary><div class="ans"><p>No. Any phone with NFC opens the card in the browser, with a Save contact button. People who do have the app keep every card they receive.</p></div></details>
       <details><summary>How does the pen get found?</summary><div class="ans"><p>The pen sends a short Bluetooth signal every 2 seconds. The Sentorin app shows how close it is and when it was last seen, and you can mark it lost. It is not part of Apple Find My or Google's Find Hub.</p></div></details>
@@ -282,9 +289,9 @@
 <section class="cta-band grid-bg">
   <div class="wrap">
     <p class="label">Pilot units</p>
-    <h2>Put Ink in your officers' pockets</h2>
-    <p class="lead">Tell us about your department and we'll talk through pilot pens and bracelets.</p>
-    <div class="actions"><a class="btn" href="contact.html?point=Ink" data-go="Request a briefing">Request a briefing <span class="arr"></span></a></div>
+    <h2>Put Sentorin Gear on your officers</h2>
+    <p class="lead">Tell us about your department and we'll talk through pilot Ink pens and Breakline bracelets.</p>
+    <div class="actions"><a class="btn" href="contact.html?point=Gear" data-go="Request a briefing">Request a briefing <span class="arr"></span></a></div>
   </div>
 </section>
 </main>
