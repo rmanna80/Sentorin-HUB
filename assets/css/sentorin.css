@@ -429,6 +429,7 @@ strong{color:var(--ink);font-weight:600}
 .checks label:has(input:checked){border-color:var(--ink);color:var(--ink)}
 .form-out{grid-column:1/-1;display:none;border:1px solid var(--line2);padding:18px;background:#000}
 .form-out.show{display:block}
+.form-out [hidden]{display:none}
 .form-out pre{white-space:pre-wrap;font:13px/1.5 var(--f-mono);color:var(--steel);margin:10px 0}
 @media(max-width:560px){.form{grid-template-columns:minmax(0,1fr);padding:20px}}
 .nf{min-height:100svh;display:flex;align-items:center;padding-top:var(--hdr)}

@@ -312,15 +312,48 @@
         "Points of interest: " + (pts.length ? pts.join(", ") : "Not sure yet") + "\n" +
         "Timeline: " + (f.get("when") || "") + "\n\n" + (f.get("msg") || "");
       const subject = "Sentorin briefing request: " + f.get("agency");
-      out.querySelector("pre").textContent = "Subject: " + subject + "\n\n" + body;
-      if (cfg.contactEmail) {
-        out.querySelector("p").textContent = "Your email app should open with the request filled in. If it doesn't, copy the request below and send it to " + cfg.contactEmail + ".";
-        location.href = "mailto:" + cfg.contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      } else {
-        out.querySelector("p").textContent = "Your request is ready. Copy it and send it to the Sentorin team.";
-      }
-      out.classList.add("show");
-      out.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      const pre = out.querySelector("pre"), note = out.querySelector("p"), copyBtn = $("#brief-copy");
+      const submitBtn = form.querySelector("button[type=submit]");
+      pre.textContent = "Subject: " + subject + "\n\n" + body;
+      const show = (msg, withCopy) => {
+        note.textContent = msg;
+        pre.hidden = !withCopy;
+        if (copyBtn) copyBtn.hidden = !withCopy;
+        out.classList.add("show");
+        out.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      };
+      const fallback = (lead) => {
+        if (cfg.contactEmail) {
+          show(lead + "Your email app should open with the request filled in. If it doesn't, copy the request below and send it to " + cfg.contactEmail + ".", true);
+          location.href = "mailto:" + cfg.contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        } else {
+          show(lead + "Copy your request below and send it to the Sentorin team.", true);
+        }
+      };
+      if (!cfg.formKey) { fallback(""); return; }
+      // send it straight to the Sentorin inbox (Web3Forms)
+      const label = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      const payload = {
+        access_key: cfg.formKey, subject, from_name: "Sentorin website",
+        agency: f.get("agency"), name: f.get("name") || "", role: f.get("role") || "", sworn_officers: f.get("size") || "",
+        email: f.get("email"), phone: f.get("phone") || "", points_of_interest: pts.length ? pts.join(", ") : "Not sure yet",
+        timeline: f.get("when") || "", message: f.get("msg") || "", page: location.href, botcheck: f.get("botcheck") ? true : "",
+      };
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      })
+        .then((r) => r.json().then((j) => ({ ok: r.ok && j.success !== false, j })))
+        .then(({ ok, j }) => {
+          if (!ok) throw new Error(j && j.message);
+          form.reset();
+          show("Request sent. Thank you. We'll reply to " + payload.email + ".", false);
+        })
+        .catch(() => fallback("We couldn't send that just now. "))
+        .finally(() => { submitBtn.disabled = false; submitBtn.innerHTML = label; });
     });
     const copy = $("#brief-copy");
     copy && copy.addEventListener("click", async () => {
