@@ -178,7 +178,7 @@ strong{color:var(--ink);font-weight:600}
 .scroll-cue i{display:block;width:1px;height:34px;background:linear-gradient(var(--red),transparent);animation:drop 1.8s ease infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .chap{min-height:100svh;display:flex;align-items:center;justify-content:flex-end;padding-block:calc(var(--hdr) + 32px) 64px}
-.chap-card{width:min(760px,calc(50vw - var(--gut)));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;align-items:center}
+.chap-card{width:min(760px,calc(50vw - var(--gut)));display:grid;grid-template-columns:minmax(0,1fr) min(250px,18vw);gap:28px 40px;align-items:center}
 .chap-card.wide{grid-template-columns:minmax(0,1fr)}
 .chap-card h2{font-size:clamp(36px,4.4vw,72px);margin-bottom:20px}
 .chap-card h2 .mark{display:block;font-size:.46em;color:var(--steel);margin-bottom:.12em}
@@ -189,8 +189,10 @@ strong{color:var(--ink);font-weight:600}
 .chap-card .handset{width:min(250px,18vw)}
 .chap-card .span{grid-column:1/-1}
 .chap-card .span h2{margin-bottom:0}
+@media(max-width:1400px) and (min-width:1251px){.chap-card{column-gap:28px}}
 @media(max-width:1250px) and (min-width:1001px){.chap-card{grid-template-columns:minmax(0,1fr)}.chap-card .handset{width:240px;margin:0}.chap-card .handset+.cap{margin-left:0;justify-content:flex-start}}
 .chap-card .actions{margin-top:26px}
+.chap-card .actions .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.2;padding-block:8px}
 .chap-tag{display:none}
 .tr-inline{display:none}
 .tr-metal{fill:#08090a;stroke:#a9afb3;stroke-width:1.6;stroke-linejoin:round}
