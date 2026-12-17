@@ -7,7 +7,7 @@ point is one part of a police agency's work. Each point opens into the products 
 |---|---|---|---|---|
 | 1 **Operations** | Running the day | Scheduler, Detail | `scheduler.html`, `detail.html` | [Muster](https://github.com/rmanna80/Muster), [Sentorin-4U](https://github.com/rmanna80/Sentorin-4U) |
 | 2 **Intelligence** | Working the case | NEXUS | `nexus.html` | [SENTORIN-NEXUS](https://github.com/rmanna80/SENTORIN-NEXUS) |
-| 3 **Security** | Protecting the department | Security, Guard | `security.html`, `guard.html` | [Sentinel](https://github.com/rmanna80/Sentinel), Sentorin-Guard |
+| 3 **Security** | Protecting the department | Perimeter, Guard | `perimeter.html`, `guard.html` | [Sentinel](https://github.com/rmanna80/Sentinel), Sentorin-Guard |
 | 4 **Gear** | What officers carry | Ink, Breakline | `gear.html` | [Sentorin](https://github.com/rmanna80/Sentorin) |
 
 ### Adding a product
@@ -50,7 +50,7 @@ python tools/site/build.py
 ```
 
 - Home, Gear, About, Contact, 404: `tools/site/partials/*.html` (plain HTML)
-- Scheduler, Detail, NEXUS, Security, Guard: `tools/site/products.py` (text for each section)
+- Scheduler, Detail, NEXUS, Perimeter, Guard: `tools/site/products.py` (text for each section)
 - The four points and the products under each: `FAMILIES` in `tools/site/build.py`
 - Header, menus, footer, page titles and share tags: `tools/site/build.py`
 - Styles: `assets/css/sentorin.css`; behaviour: `assets/js/*.js`
@@ -68,7 +68,7 @@ Pages address; change it when you move to your own domain and rebuild.
 
 ## Footage
 
-- **Scheduler, Detail, NEXUS, Security, Guard:** recorded from the real apps with Playwright on synthetic
+- **Scheduler, Detail, NEXUS, Perimeter, Guard:** recorded from the real apps with Playwright on synthetic
   demo data (`assets/media/scheduler|detail|nexus|security|guard`). `tools/record/README.md` explains how
   to record them again when an app changes.
 - **Gear:** the pen film (`assets/media/sentorin-pen.mp4`); the pen teardown and the Breakline

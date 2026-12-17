@@ -4,12 +4,12 @@
   const POINTS = [
     { id: "operations", x: 136, outer: true, name: "Operations", line: "Scheduler and Detail." },
     { id: "intelligence", x: 310, tx: 296, outer: false, name: "Intelligence", line: "NEXUS." },
-    { id: "security", x: 490, tx: 508, outer: false, name: "Security", line: "Security and Guard." },
+    { id: "security", x: 490, tx: 508, outer: false, name: "Security", line: "Perimeter and Guard." },
     { id: "gear", x: 664, outer: true, name: "Gear", line: "Ink and Breakline." },
   ];
   const PRODUCTS = {
     scheduler: ["Scheduler", "scheduler.html"], detail: ["Detail", "detail.html"], nexus: ["NEXUS", "nexus.html"],
-    security: ["Security", "security.html"], guard: ["Guard", "guard.html"], gear: ["Gear", "gear.html"],
+    perimeter: ["Perimeter", "perimeter.html"], guard: ["Guard", "guard.html"], gear: ["Gear", "gear.html"],
   };
 
   const tip = (x, b) =>
@@ -198,12 +198,12 @@
 
   /* ---------- Find your point ---------- */
   const ROLES = [
-    { label: "Chief or command staff", picks: [["detail", "A headcount you can defend, line by line, before every event."], ["scheduler", "Coverage, overtime and minimum staffing for the whole department at a glance."], ["guard", "Decide what officers can't put into ChatGPT, and see how AI is being used."], ["security", "Know the department's own machines are checked and watched."]] },
+    { label: "Chief or command staff", picks: [["detail", "A headcount you can defend, line by line, before every event."], ["scheduler", "Coverage, overtime and minimum staffing for the whole department at a glance."], ["guard", "Decide what officers can't put into ChatGPT, and see how AI is being used."], ["perimeter", "Know the department's own machines are checked and watched."]] },
     { label: "Sergeant or supervisor", picks: [["scheduler", "Fill open shifts from the overtime list, approve swaps, time off and sick calls."], ["detail", "Plan the detail for the next parade or festival on a map, with posts and times."], ["guard", "A short list of who sent past a warning, so a quiet word can do the rest."]] },
     { label: "Detective or crime analyst", picks: [["nexus", "Every photo, statement, recording and spreadsheet in the case, cross-checked, with the source for each finding."], ["guard", "Use AI for the writing without case details going with it."]] },
     { label: "Patrol officer", picks: [["scheduler", "Your shifts, trades and time off on your phone, even with no signal."], ["gear", "Sentorin Ink, a pen you can't lose with a cuff key built in, and Sentorin Breakline, a bracelet that speaks for you."]] },
     { label: "Scheduling or admin", picks: [["scheduler", "Rotations, contract rules, leave balances and payroll hours in one place."], ["detail", "Approved event plans arrive as open shifts with report and release times."]] },
-    { label: "IT or records", picks: [["security", "Read-only checks, detections and plain-language fix steps for every machine."], ["guard", "An add-on for Chrome and Edge, with one office computer keeping the log."]] },
+    { label: "IT or records", picks: [["perimeter", "Read-only checks, detections and plain-language fix steps for every machine."], ["guard", "An add-on for Chrome and Edge, with one office computer keeping the log."]] },
     { label: "EMS or first responder", picks: [["gear", "Tap an officer's Breakline bracelet with any NFC phone. Verified responders see the full emergency profile, and every view is logged."]] },
   ];
   const rolesEl = document.getElementById("roles"), picksEl = document.getElementById("picks");

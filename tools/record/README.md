@@ -1,6 +1,6 @@
 # Re-recording the app footage
 
-Every video on the Scheduler, Detail and Security pages, and on the home page, was recorded from the real
+Every video on the Scheduler, Detail, NEXUS, Perimeter and Guard pages, and on the home page, was recorded from the real
 app with these scripts. When an app changes, run the matching script again, rebuild the tours, rebuild
 the site and commit the new files in `assets/media/`.
 
@@ -18,7 +18,7 @@ All data shown is synthetic. Never record against a server holding real people o
 | --- | --- |
 | `rec_muster.py` | 15 Scheduler clips, 780 × 1688 (a 390 × 844 phone at 2×) |
 | `rec_detail.py` | 12 Detail clips, 1920 × 1200 (1440 × 900 at 2×, scaled) |
-| `rec_sentinel.py` | 15 Security clips, 1920 × 1200 |
+| `rec_sentinel.py` | 15 Perimeter clips (in `assets/media/security`), 1920 × 1200 |
 | `rec_guard.py` | 7 Guard clips, 1920 × 1200 |
 | `rec_nexus.py` | 9 NEXUS clips, 1920 × 1200, on its fictional "Lantern Quay" case |
 | `make_tours.py` | The six-chapter tour of each product, with `tour.json` chapter times |
@@ -70,7 +70,7 @@ calculation and its reasons, keeping a post, saving, approving and the departmen
 It saves a plan and two department places. Before recording again, cancel and delete that plan and delete
 the two places (Plans → Delete; the places' Edit → Delete), or start from a fresh database.
 
-## Security (Sentinel)
+## Perimeter (Sentinel)
 
 Uses Sentinel's demo mode, which replays a hand-written Windows 11 workstation. For the website the fixture
 copy was renamed from the developer's machine to `RECORDS-01` / `jdoe`. Start from an empty demo data folder,

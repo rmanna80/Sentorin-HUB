@@ -1,4 +1,4 @@
-"""Content for the Scheduler, Detail, Security and Guard pages, and the template they share.
+"""Content for the Scheduler, Detail, NEXUS, Perimeter and Guard pages, and the template they share.
 Edit the text here, then run build.py."""
 import json
 import os
@@ -391,21 +391,21 @@ PRODUCTS["nexus"] = dict(
     cta="See NEXUS work a case", cta_lead="We'll walk through a fictional case from the first upload to the report.",
 )
 
-PRODUCTS["security"] = dict(
-    name="Security", kind="screen",
-    title="Sentorin Security · Local-first security for agency machines",
-    desc="Sentorin Security: local-first security checks, log detection and vulnerability matching for an agency's own Windows and Linux machines.",
+PRODUCTS["perimeter"] = dict(
+    name="Perimeter", kind="screen",
+    title="Sentorin Perimeter · Local-first security for agency machines",
+    desc="Sentorin Perimeter: local-first security checks, log detection and vulnerability matching for an agency's own Windows and Linux machines.",
     family=("security", "Security"), point="Cybersecurity",
     tagline="Read-only checks, detection and plain-language fixes for the agency's own machines.",
     lead="A local-first security assistant. Every finding keeps its evidence, and the dashboard never leaves the building.",
     chips=["Windows + Linux", "Read-only", "Local first", "Evidence kept"],
-    hero=("security/tour.mp4", "Sentorin Security tour, recorded in the app", "Demo mode"),
-    mission="Small agencies rarely have a security team, but their records systems are still targets. <span class=\"dim\">Security checks each machine, scores it from a documented formula, watches the logs for attacks, and tells you in plain language what to fix first and how.</span>",
+    hero=("security/tour.mp4", "Sentorin Perimeter tour, recorded in the app", "Demo mode"),
+    mission="Small agencies rarely have a security team, but their records systems are still targets. <span class=\"dim\">Perimeter checks each machine, scores it from a documented formula, watches the logs for attacks, and tells you in plain language what to fix first and how.</span>",
     stats=[("Demo workstation", "93", "Security score out of 100, shown with its check coverage"),
            ("Detection rules", "12", "From brute force to log clearing and protection turned off"),
            ("Integrations on", "None", "Every outside service starts off; each request is listed"),
            ("Reports", "3", "PDF, CSV and JSON with evidence and limitations")],
-    stats_note="Demo figures come from Sentorin Security's demo mode, which replays a hand-written Windows 11 workstation and badges it as demo data on every screen.",
+    stats_note="Demo figures come from Sentorin Perimeter's demo mode, which replays a hand-written Windows 11 workstation and badges it as demo data on every screen.",
     demo_lead="Fifteen clips recorded in the app's demo mode, from the first scan to the audit log. Pick one, or let them play through.",
     demo=[
         dict(group="Posture", title="Sign in", src="security/signin.mp4", sub="Local account",
@@ -451,7 +451,7 @@ PRODUCTS["security"] = dict(
              text="Every action is logged with a hash of the entry before it. Verifying recomputes the whole chain, so an edited or deleted entry shows up as a break.",
              points=["Who did what, and when", "Details for each entry", "Notifications and data retention settings"]),
         dict(group="Operations", title="Integrations", src="security/integrations.mp4", sub="All off by default",
-             text="Every outside service Security could contact, what it is used for and exactly what would leave the computer. Each is off until you switch it on.",
+             text="Every outside service Perimeter could contact, what it is used for and exactly what would leave the computer. Each is off until you switch it on.",
              points=["OSV, NVD, CISA KEV, EPSS, Microsoft, HIBP", "API keys stored on the server", "Outbound data log of every request"]),
     ],
     roles_title="Security without a security team", roles_lead="Clear enough for a small department, deep enough for IT.",
@@ -480,7 +480,7 @@ PRODUCTS["security"] = dict(
          ("Does any of our data leave?", "Only if you switch an integration on. Every integration starts off, and every outside request is listed on the Outbound data page."),
          ("Do we need AI to use it?", "No. Explanations and scan summaries are built by fixed rules. A local AI assistant is optional and runs on your own machine."),
          ("What does it run on?", "The server and agents run on Windows and Linux machines you control.")],
-    conn_label="Connected", conn_text="Guards the rest. <span class=\"dim\">Scheduler and Detail run on agency servers and workstations. Security watches those machines, so the systems that schedule and staff the department stay patched and watched.</span>",
+    conn_label="Connected", conn_text="Guards the rest. <span class=\"dim\">Scheduler and Detail run on agency servers and workstations. Perimeter watches those machines, so the systems that schedule and staff the department stay patched and watched.</span>",
     next=[("Also in Security", "Guard", "guard.html"), ("What officers carry", "Gear", "gear.html")],
     cta="Scan your first workstation", cta_lead="See the score, the findings and the fixes for a machine like yours.",
 )
@@ -546,8 +546,8 @@ PRODUCTS["guard"] = dict(
          ("Can the supervisor read the message?", "No. The message never leaves the officer's computer. The supervisor sees who, when, which website and what kind of detail was found."),
          ("Will it catch everything?", "No. It looks for patterns and names, so a description like \"the mayor's son\" gets through. It lowers the risk; it doesn't replace a policy."),
          ("Is it ready for real case information?", "Not yet. It's a prototype tested on made-up data. Security, legal and CJIS reviews come before real use.")],
-    conn_label="Connected", conn_text="Part of Security. <span class=\"dim\">Security watches the agency's machines. Guard watches one door on them: what gets typed into an AI website.</span>",
-    next=[("Also in Security", "Security", "security.html"), ("What officers carry", "Gear", "gear.html")],
+    conn_label="Connected", conn_text="Part of Security. <span class=\"dim\">Perimeter watches the agency's machines. Guard watches one door on them: what gets typed into an AI website.</span>",
+    next=[("Also in Security", "Perimeter", "perimeter.html"), ("What officers carry", "Gear", "gear.html")],
     cta="Try to get a case number past it", cta_lead="Bring your case number format. We'll set the rule together and you can try to beat it.",
 )
 

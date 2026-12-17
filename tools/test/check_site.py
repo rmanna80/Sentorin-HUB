@@ -34,7 +34,7 @@ async def main():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{srv.server_port}/"
-    pages = sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "*.html")) if not p.endswith("ink.html"))
+    pages = sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "*.html")) if os.path.basename(p) not in ("ink.html", "security.html"))
     ids = {p: set(re.findall(r'\bid="([^"]+)"', open(os.path.join(ROOT, p), encoding="utf-8").read())) for p in pages + ["ink.html"]}
     for p in pages:      # every link and file the pages point at
         html = open(os.path.join(ROOT, p), encoding="utf-8").read()
@@ -100,7 +100,7 @@ async def main():
                         await pg.wait_for_timeout(1700)
                         top = await pg.evaluate(f"document.getElementById('p-{fam}').getBoundingClientRect().top")
                         check(f"{tag}: {fam} on the trident goes to its products", -h * .4 < top < h * .5, top)
-                    for page in ("scheduler.html", "detail.html", "nexus.html", "security.html", "guard.html", "gear.html#pen", "gear.html#bracelet"):
+                    for page in ("scheduler.html", "detail.html", "nexus.html", "perimeter.html", "guard.html", "gear.html#pen", "gear.html#bracelet"):
                         check(f"{tag}: a tile opens {page}", await pg.locator(f'.tile a[href="{page}"]').count() == 1)
                     r = pg.locator("#roles button", has_text="Detective"); await r.scroll_into_view_if_needed(); await r.click(); await pg.wait_for_timeout(200)
                     check(f"{tag}: picking a job changes the list", await pg.locator('#picks a[href="nexus.html"]').count() == 1)

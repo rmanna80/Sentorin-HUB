@@ -4,7 +4,7 @@
 
 Shared parts (head, header, menus, footer) live here once. Page bodies:
   - Home, Gear, About, Contact, 404: tools/site/partials/*.html (edit the HTML directly)
-  - Scheduler, Detail, NEXUS, Security, Guard: products.py (edit the text there)
+  - Scheduler, Detail, NEXUS, Perimeter, Guard: products.py (edit the text there)
 The four points and the products under each: FAMILIES, below.
 Output goes to the repository root (index.html, scheduler.html, ...). Edit the sources, not the output.
 """
@@ -30,7 +30,7 @@ FAMILIES = [
     ("intelligence", "Intelligence", "Working the case", [
         ("nexus", "NEXUS", "nexus.html", "A case's evidence in one place, cross-checked and cited.")]),
     ("security", "Security", "Protecting the department", [
-        ("security", "Security", "security.html", "Checks and detection for your own machines."),
+        ("perimeter", "Perimeter", "perimeter.html", "Checks and detection for your own machines."),
         ("guard", "Guard", "guard.html", "Keeps case details out of AI websites.")]),
     ("gear", "Gear", "What officers carry", [
         ("ink", "Ink", "gear.html#pen", "A pen that finds itself and hands over your card."),
@@ -44,7 +44,7 @@ PAGES = [
     dict(file="scheduler.html", product="scheduler"),
     dict(file="detail.html", product="detail"),
     dict(file="nexus.html", product="nexus"),
-    dict(file="security.html", product="security"),
+    dict(file="perimeter.html", product="perimeter"),
     dict(file="guard.html", product="guard"),
     dict(file="gear.html", body="gear.html", title="Sentorin Gear · The Ink pen and the Breakline bracelet",
          desc="Sentorin Gear: Sentorin Ink, a pen with a Bluetooth locator, NFC business card and cuff key, and Sentorin Breakline, a cord bracelet with a window breaker and three levels of emergency access.",
@@ -211,13 +211,12 @@ def build():
                    for p in PAGES if not p.get("noindex"))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
-    # the old Ink address forwards to the Gear page (keeps #pen and #bracelet links working)
-    with open(os.path.join(ROOT, "ink.html"), "w", encoding="utf-8") as f:
-        f.write('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Sentorin Gear</title>'
-                '<meta name="robots" content="noindex"><link rel="canonical" href="' + SITE_URL + 'gear.html">'
-                '<meta http-equiv="refresh" content="0; url=gear.html">'
-                '<script>location.replace("gear.html" + location.hash)</script></head>'
-                '<body style="background:#000;color:#ccc;font-family:sans-serif"><p><a href="gear.html" style="color:#fff">Sentorin Gear</a></p></body></html>\n')
+    # old addresses forward to the new page (and keep any #section)
+    for old, new, title in (("ink.html", "gear.html", "Sentorin Gear"), ("security.html", "perimeter.html", "Sentorin Perimeter")):
+        with open(os.path.join(ROOT, old), "w", encoding="utf-8") as f:
+            f.write(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE_URL}{new}"><meta http-equiv="refresh" content="0; url={new}"><script>location.replace("{new}" + location.search + location.hash)</script></head><body style="background:#000;color:#ccc;font-family:sans-serif"><p><a href="{new}" style="color:#fff">{title}</a></p></body></html>
+''')
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
     print("wrote sitemap.xml, robots.txt")
