@@ -19,6 +19,7 @@ All data shown is synthetic. Never record against a server holding real people o
 | `rec_muster.py` | 15 Scheduler clips, 780 × 1688 (a 390 × 844 phone at 2×) |
 | `rec_detail.py` | 12 Detail clips, 1920 × 1200 (1440 × 900 at 2×, scaled) |
 | `rec_sentinel.py` | 15 Security clips, 1920 × 1200 |
+| `rec_guard.py` | 7 Guard clips, 1920 × 1200 |
 | `make_tours.py` | The six-chapter tour of each product, with `tour.json` chapter times |
 | `contact_sheet.py` | A grid of frames from chosen clips, for checking a recording |
 

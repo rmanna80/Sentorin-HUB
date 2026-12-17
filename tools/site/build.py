@@ -4,7 +4,7 @@
 
 Shared parts (head, header, menus, footer) live here once. Page bodies:
   - Home, Gear, About, Contact, 404: tools/site/partials/*.html (edit the HTML directly)
-  - Scheduler, Detail, Security: products.py (edit the text there)
+  - Scheduler, Detail, Security, Guard: products.py (edit the text there)
 Output goes to the repository root (index.html, scheduler.html, ...). Edit the sources, not the output.
 """
 import hashlib
@@ -26,6 +26,8 @@ NAV_PRODUCTS = [
     ("security", "Security", "Checks and detection for your own machines."),
     ("gear", "Gear", "The Ink pen and the Breakline bracelet."),
 ]
+# Parts of a point that have their own page (Guard belongs to Security)
+NAV_PARTS = [("guard", "Guard", "Part of Security. Keeps case details out of AI websites.")]
 
 PAGES = [
     dict(file="index.html", body="home.html", title="Sentorin · Police operations software and field hardware",
@@ -34,6 +36,7 @@ PAGES = [
     dict(file="scheduler.html", product="scheduler"),
     dict(file="detail.html", product="detail"),
     dict(file="security.html", product="security"),
+    dict(file="guard.html", product="guard"),
     dict(file="gear.html", body="gear.html", title="Sentorin Gear · The Ink pen and the Breakline bracelet",
          desc="Sentorin Gear: Sentorin Ink, a pen with a Bluetooth locator, NFC business card and cuff key, and Sentorin Breakline, a cord bracelet with a window breaker and three levels of emergency access.",
          scripts=["gear.js"], active="gear", attrs=" data-progress"),
@@ -104,7 +107,8 @@ def mega_item(key, name, line, active):
 
 def header(active):
     items = "".join(mega_item(k, n, l, active) for k, n, l in NAV_PRODUCTS)
-    prod_cur = ' class="cur"' if active in {k for k, _, _ in NAV_PRODUCTS} else ""
+    parts = "".join(mega_item(k, n, l, active) for k, n, l in NAV_PARTS)
+    prod_cur = ' class="cur"' if active in {k for k, _, _ in NAV_PRODUCTS + NAV_PARTS} else ""
     def cur(key):
         return ' aria-current="page"' if key == active else ""
     return f"""<body{{attrs}}>
@@ -125,13 +129,13 @@ def header(active):
   <div class="mega" id="mega">
     <div class="wrap">
       <div class="mega-grid">{items}</div>
-      <div class="mega-foot"><a href="index.html#p-scheduler" data-go="Sentorin">See all four points</a><a href="index.html#finder" data-go="Find your point">Find your point</a><a href="about.html#status" data-go="About Sentorin">Where each point stands</a></div>
+      <div class="mega-foot"><a href="guard.html" data-go="Sentorin Guard">New in Security: Guard</a><a href="index.html#p-scheduler" data-go="Sentorin">See all four points</a><a href="index.html#finder" data-go="Find your point">Find your point</a><a href="about.html#status" data-go="About Sentorin">Where each point stands</a></div>
     </div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true" data-lenis-prevent>
   <p class="label">Products</p>
-  {items}
+  {items}{parts}
   <p class="label">Sentorin</p>
   <a class="big-link" href="index.html" data-go="Sentorin">Home</a>
   <a class="big-link" href="index.html#finder" data-go="Find your point">Find your point</a>
@@ -144,7 +148,7 @@ def header(active):
 
 
 def footer(scripts):
-    prods = "".join(f'<li><a href="{k}.html" data-go="Sentorin {n}">{n}</a></li>' for k, n, _ in NAV_PRODUCTS)
+    prods = "".join(f'<li><a href="{k}.html" data-go="Sentorin {n}">{n}</a></li>' for k, n, _ in NAV_PRODUCTS[:3] + NAV_PARTS + NAV_PRODUCTS[3:])
     js = "".join(f'\n<script src="{v("assets/js/" + s)}"></script>' for s in scripts)
     return f"""<footer class="foot">
   <div class="wrap">

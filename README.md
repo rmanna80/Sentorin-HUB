@@ -8,6 +8,7 @@ each point is one product an agency can buy.
 | 1 | `scheduler.html` | **Sentorin Scheduler**: schedules, overtime, leave, offline first | [Muster](https://github.com/rmanna80/Muster) |
 | 2 | `detail.html` | **Sentorin Detail**: event staffing planner | [Sentorin-4U](https://github.com/rmanna80/Sentorin-4U) |
 | 3 | `security.html` | **Sentorin Security**: local-first security checks and detection | [Sentinel](https://github.com/rmanna80/Sentinel) |
+| 3 | `guard.html` | **Sentorin Guard**, part of Security: keeps case details out of AI websites | Sentorin-Guard |
 | 4 | `gear.html` | **Sentorin Gear**: Sentorin Ink (the pen) and Sentorin Breakline (the bracelet) | [Sentorin](https://github.com/rmanna80/Sentorin) |
 
 Other pages: `index.html` (home), `about.html` (principles and where each point stands),
@@ -43,7 +44,7 @@ python tools/site/build.py
 ```
 
 - Home, Gear, About, Contact, 404: `tools/site/partials/*.html` (plain HTML)
-- Scheduler, Detail, Security: `tools/site/products.py` (text for each section)
+- Scheduler, Detail, Security, Guard: `tools/site/products.py` (text for each section)
 - Header, menus, footer, page titles and share tags: `tools/site/build.py`
 - Styles: `assets/css/sentorin.css`; behaviour: `assets/js/*.js`
 
@@ -61,7 +62,7 @@ Pages address; change it when you move to your own domain and rebuild.
 ## Footage
 
 - **Scheduler, Detail, Security:** recorded from the real apps with Playwright on synthetic
-  demo data (`assets/media/scheduler|detail|security`). `tools/record/README.md` explains how
+  demo data (`assets/media/scheduler|detail|security|guard`). `tools/record/README.md` explains how
   to record them again when an app changes.
 - **Gear:** the pen film (`assets/media/sentorin-pen.mp4`); the pen teardown and the Breakline
   bracelet are SVG scenes driven by scroll in `assets/js/gear.js`.
