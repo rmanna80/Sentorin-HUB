@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentorin Guard · Keeps case details out of AI websites</title>
+<meta name="description" content="Sentorin Guard checks what officers type into ChatGPT and other AI websites, and stops case numbers, dates of birth and other confidential details before they&#x27;re sent.">
+<link rel="canonical" href="https://sentorin.com/guard.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sentorin">
+<meta property="og:title" content="Sentorin Guard · Keeps case details out of AI websites">
+<meta property="og:description" content="Sentorin Guard checks what officers type into ChatGPT and other AI websites, and stops case numbers, dates of birth and other confidential details before they&#x27;re sent.">
+<meta property="og:url" content="https://sentorin.com/guard.html">
+<meta property="og:image" content="https://sentorin.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/sentorin.css?v=128e7687">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph" viewBox="0 0 24 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 1v17"/><path d="M3 31V23q0-5 5-5h8q5 0 5 5v8"/><path d="M9.5 18v14M14.5 18v14"/></g><g fill="currentColor"><path d="M3 30l-2.4 0 2.4 6 2.4-6zM9.5 31l-2.4 0 2.4 7 2.4-7zM14.5 31l-2.4 0 2.4 7 2.4-7zM21 30l-2.4 0 2.4 6 2.4-6z"/></g></symbol>
+  <symbol id="tine" viewBox="0 0 12 34"><path d="M6 0v21" stroke="currentColor" stroke-width="2"/><path d="M6 33L.5 18.5 3.5 20 6 21.5 8.5 20 11.5 18.5Z" fill="currentColor"/></symbol>
+</svg>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+    <nav class="mainnav" aria-label="Main">
+      <button type="button" id="prodBtn" aria-expanded="false" aria-controls="mega" class="cur">Products</button>
+      <a href="index.html#how" data-go="How it works">How it works</a>
+      <a href="about.html" data-go="About Sentorin">About</a>
+      <a href="index.html#faq" data-go="FAQ">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="contact.html" data-go="Request a briefing">Request a briefing</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
+  <div class="mega" id="mega">
+    <div class="wrap">
+      <div class="mega-grid"><a class="mega-item" href="scheduler.html" data-go="Sentorin Scheduler"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Scheduler</b><span>Schedules, overtime and leave. Works with no signal.</span></a><a class="mega-item" href="detail.html" data-go="Sentorin Detail"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Detail</b><span>Event staffing, with a reason for every post.</span></a><a class="mega-item" href="security.html" data-go="Sentorin Security"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Security</b><span>Checks and detection for your own machines.</span></a><a class="mega-item" href="gear.html" data-go="Sentorin Gear"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Gear</b><span>The Ink pen and the Breakline bracelet.</span></a></div>
+      <div class="mega-foot"><a href="guard.html" data-go="Sentorin Guard">New in Security: Guard</a><a href="index.html#p-scheduler" data-go="Sentorin">See all four points</a><a href="index.html#finder" data-go="Find your point">Find your point</a><a href="about.html#status" data-go="About Sentorin">Where each point stands</a></div>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true" data-lenis-prevent>
+  <p class="label">Products</p>
+  <a class="mega-item" href="scheduler.html" data-go="Sentorin Scheduler"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Scheduler</b><span>Schedules, overtime and leave. Works with no signal.</span></a><a class="mega-item" href="detail.html" data-go="Sentorin Detail"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Detail</b><span>Event staffing, with a reason for every post.</span></a><a class="mega-item" href="security.html" data-go="Sentorin Security"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Security</b><span>Checks and detection for your own machines.</span></a><a class="mega-item" href="gear.html" data-go="Sentorin Gear"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Gear</b><span>The Ink pen and the Breakline bracelet.</span></a><a class="mega-item" href="guard.html" data-go="Sentorin Guard" aria-current="page"><svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Guard</b><span>Part of Security. Keeps case details out of AI websites.</span></a>
+  <p class="label">Sentorin</p>
+  <a class="big-link" href="index.html" data-go="Sentorin">Home</a>
+  <a class="big-link" href="index.html#finder" data-go="Find your point">Find your point</a>
+  <a class="big-link" href="index.html#how" data-go="How it works">How it works</a>
+  <a class="big-link" href="about.html" data-go="About Sentorin">About</a>
+  <a class="big-link" href="index.html#faq" data-go="FAQ">FAQ</a>
+  <a class="btn" href="contact.html" data-go="Request a briefing">Request a briefing</a>
+</div>
+<main id="main">
+<section class="p-hero grid-bg">
+  <div class="wrap">
+    <div class="ph-grid">
+      <div class="ph-copy">
+        <p class="label">Point 3 of 4 · Part of Sentorin Security</p>
+        <h1><span class="mark">Sentorin</span>Guard</h1>
+        <p class="tagline">Stops case details before they reach an AI website.</p>
+        <p class="lead">Officers already use AI to clean up reports and write emails. Guard reads the message on the officer's own computer, and steps in before case details are sent.</p>
+        <ul class="chips"><li class="chip red">Chrome + Edge</li><li class="chip">Chief sets the rules</li><li class="chip">Supervisor log</li><li class="chip">Words never stored</li></ul>
+        <div class="actions"><a class="btn" href="#demo">See every feature <span class="arr"></span></a><a class="btn btn-ghost" href="contact.html?point=Guard" data-go="Request a briefing">Request a briefing</a></div>
+      </div>
+      <div class="ph-media"><div class="screen"><video data-auto muted loop playsinline preload="metadata" poster="assets/media/guard/tour.jpg" aria-label="Sentorin Guard tour, recorded in the app" data-chapters="[{&quot;t&quot;:0.0,&quot;label&quot;:&quot;Stopped before it sends&quot;},{&quot;t&quot;:7.87,&quot;label&quot;:&quot;Details taken out in one click&quot;},{&quot;t&quot;:14.03,&quot;label&quot;:&quot;A warning the officer can pass&quot;},{&quot;t&quot;:26.5,&quot;label&quot;:&quot;What the supervisor sees&quot;},{&quot;t&quot;:31.57,&quot;label&quot;:&quot;The chief sets the rules&quot;},{&quot;t&quot;:47.2,&quot;label&quot;:&quot;The monthly summary&quot;}]"><source src="assets/media/guard/tour.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Sentorin Guard tour, recorded in the app</span><span class="sub">Demo data</span></div></div></div>
+    </div>
+  </div>
+</section>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><span class="nm">Sentorin Guard</span><a href="#overview">Overview</a><a href="#demo">Demo</a><a href="#roles">Who it's for</a><a href="#capabilities">Capabilities</a><a href="#specs">Specs</a><a href="#faq">FAQ</a><a class="btn btn-sm" href="contact.html?point=Guard" data-go="Request a briefing">Request a briefing</a></div></nav>
+
+<section class="band" id="overview">
+  <div class="wrap">
+    <p class="label">Overview</p>
+    <p class="big rv">One pasted report can put a victim's name and date of birth on someone else's servers. <span class="dim">Guard catches it first. The chief decides what's blocked and what's only a warning, officers get one plain sentence and two buttons, and supervisors see what was sent past a warning.</span></p>
+    <div class="stats rv"><div><p class="label">Kinds of detail</p><b>13</b><span>From case numbers to files and screenshots</span></div><div><p class="label">Settings for each</p><b>3</b><span>Off, warn or block</span></div><div><p class="label">AI websites</p><b>13</b><span>Including ChatGPT, Copilot, Gemini and Claude</span></div><div><p class="label">Words stored</p><b>None</b><span>The log holds the kind of detail, never the message</span></div></div>
+    <p class="note">Guard is a working prototype. Everything shown here was recorded with made-up people and messages.</p>
+  </div>
+</section>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <div class="sec-head rv"><div><p class="label">Demo</p><h2>See it work</h2></div><p class="lead">Seven clips recorded in the real add-on and station. Pick one, or let them play through.</p></div>
+    <div class="player">
+      <div class="p-tabs"><p class="p-group">Officer</p><div class="p-tab" data-src="assets/media/guard/block.mp4" data-poster="assets/media/guard/block.jpg" data-label="Blocked before it sends" data-sub="Case number and date of birth"><button type="button" class="t" aria-expanded="false"><small>1 / 7</small>Blocked before it sends</button><div class="d"><div><p>The officer presses Send and nothing leaves. A box says what was found and what to do about it. For anything the chief has blocked, there's no Send anyway button.</p><ul><li>Works with Enter and with the Send button</li><li>A second check on what the website itself tries to send</li><li>Nothing leaks while the message is being typed</li></ul></div></div></div><div class="p-tab" data-src="assets/media/guard/takeout.mp4" data-poster="assets/media/guard/takeout.jpg" data-label="Taken out in one click" data-sub="Names become [PERSON 1]"><button type="button" class="t" aria-expanded="false"><small>2 / 7</small>Taken out in one click</button><div class="d"><div><p>Guard swaps each detail for a plain stand-in, so the AI can still help with the writing. The officer reads it over and sends it.</p><ul><li>The same person gets the same stand-in every time</li><li>The rest of the message stays as typed</li><li>Or edit it by hand</li></ul></div></div></div><div class="p-tab" data-src="assets/media/guard/warn.mp4" data-poster="assets/media/guard/warn.jpg" data-label="A warning" data-sub="Send anyway, on the record"><button type="button" class="t" aria-expanded="false"><small>3 / 7</small>A warning</button><div class="d"><div><p>Some things are only worth a second look, like a name in a thank you letter. The officer can send it, and the box says up front that a supervisor will see that they did.</p><ul><li>One sentence and two buttons</li><li>No training needed</li><li>A practice page to try it safely</li></ul></div></div></div><p class="p-group">Supervisor</p><div class="p-tab" data-src="assets/media/guard/look.mp4" data-poster="assets/media/guard/look.jpg" data-label="To look at" data-sub="Who, when and what kind"><button type="button" class="t" aria-expanded="false"><small>4 / 7</small>To look at</button><div class="d"><div><p>Each line is an officer who sent past a warning. The supervisor sees who, when, which website and what kind of detail it was. They don't see the words, so they ask, then mark it as handled.</p><ul><li>A short list, not a wall of alerts</li><li>Records who handled it and when</li><li>Each person has their own sign-in</li></ul></div></div></div><div class="p-tab" data-src="assets/media/guard/log.mp4" data-poster="assets/media/guard/log.jpg" data-label="Log and tamper check" data-sub="Every entry chained"><button type="button" class="t" aria-expanded="false"><small>5 / 7</small>Log and tamper check</button><div class="d"><div><p>Every block, warning and rule change is written down with a fingerprint of the entry before it. One button checks the whole log, so an edited or deleted entry shows up.</p><ul><li>Filter by officer</li><li>Download as a spreadsheet</li><li>Rule changes show who made them</li></ul></div></div></div><p class="p-group">Chief</p><div class="p-tab" data-src="assets/media/guard/rules.mp4" data-poster="assets/media/guard/rules.jpg" data-label="Set the rules" data-sub="Off, warn or block"><button type="button" class="t" aria-expanded="false"><small>6 / 7</small>Set the rules</button><div class="d"><div><p>Each kind of detail has three settings. Add the department's own rules by typing one example, like an informant number, and Guard catches every number with the same shape.</p><ul><li>Your own case number format</li><li>Certain words, like an operation name</li><li>Every computer gets changes within a minute</li></ul></div></div></div><div class="p-tab" data-src="assets/media/guard/month.mp4" data-poster="assets/media/guard/month.jpg" data-label="The month on one page" data-sub="How much, and how often"><button type="button" class="t" aria-expanded="false"><small>7 / 7</small>The month on one page</button><div class="d"><div><p>How much AI the department used, on which websites, what Guard found, and how often a warning was passed. It prints.</p><ul><li>By kind of detail</li><li>By website and by officer</li><li>Any of the last twelve months</li></ul></div></div></div></div>
+      <div class="p-media"><div class="screen"><video data-auto muted loop playsinline preload="none" poster="assets/media/guard/block.jpg" aria-label="Blocked before it sends"><source src="assets/media/guard/block.mp4" type="video/mp4"></video><div class="cap"><span class="rec">Blocked before it sends</span><span class="sub">Case number and date of birth</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roles">
+  <div class="wrap">
+    <div class="sec-head rv"><div><p class="label">Who it's for</p><h2>Built for departments with no IT team</h2></div><p class="lead">If someone can send an email, they can use this.</p></div>
+    <div class="roles3"><div class="role brk rv"><p class="label">Officers</p><h3>Nothing to learn</h3><p>It stays out of the way until something is found, then says so in one plain sentence.</p></div><div class="role brk rv"><p class="label">Sergeants</p><h3>Know who to talk to</h3><p>A short list of who sent past a warning, so a quiet word can do the rest.</p></div><div class="role brk rv"><p class="label">Chief or sheriff</p><h3>Your rules, not ours</h3><p>You decide what's blocked, what's a warning and what your department's own rules are.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="capabilities">
+  <div class="wrap">
+    <div class="sec-head rv"><div><p class="label">Capabilities</p><h2>Checked on the computer, not in the cloud</h2></div><p class="lead">Fixed rules do the checking. No AI reads the message, and no message leaves the computer to be checked.</p></div>
+    <div class="caps rv"><div><h3>Case details</h3><p>Case, warrant and court file numbers, dates of birth, Social Security and driver's license numbers, state and FBI numbers.</p></div><div><h3>People and places</h3><p>Names, street addresses, phone numbers, email addresses, plates and VINs.</p></div><div><h3>Files and screenshots</h3><p>They can't be read, so the chief decides whether to block them or warn.</p></div><div><h3>Your own rules</h3><p>Number formats and words that only your department would know.</p></div><div><h3>Works alone</h3><p>Keeps checking when the station is off, and sends its notes when it's back.</p></div><div><h3>Missing computers</h3><p>Shows any connected computer that hasn't checked in for a day.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="specs">
+  <div class="wrap spec-wrap">
+    <div class="rv"><p class="label">Specs</p><h2>The details</h2></div>
+    <div class="rv"><table class="spec-t"><tr><th>Runs in</th><td>Chrome and Edge on a computer</td></tr><tr><th>Station</th><td>One office computer with Python; its pages open only on that computer</td></tr><tr><th>Covers</th><td>ChatGPT, Microsoft Copilot, Gemini, Claude, Perplexity, Grok, Meta AI, DeepSeek, Poe, Mistral, NotebookLM and Google AI Studio</td></tr><tr><th>Doesn&#x27;t cover</th><td>Phones, desktop AI apps, live voice chats with AI, and browsers without the add-on</td></tr><tr><th>Log</th><td>Officer, time, website, kind of detail and what happened; never the message</td></tr><tr><th>Status</th><td>Prototype; synthetic data</td></tr></table></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq-grid">
+    <div class="rv"><p class="label">FAQ</p><h2>Questions about Guard</h2></div>
+    <div class="faq rv"><details><summary>Can an officer get around it?</summary><div class="ans"><p>Not by pressing Send again. But someone determined could reword the message, or use a phone or a browser without Guard. A department also needs a written rule, and should lock the add-on onto its computers.</p></div></details><details><summary>Can the supervisor read the message?</summary><div class="ans"><p>No. The message never leaves the officer's computer. The supervisor sees who, when, which website and what kind of detail was found.</p></div></details><details><summary>Will it catch everything?</summary><div class="ans"><p>No. It looks for patterns and names, so a description like "the mayor's son" gets through. It lowers the risk; it doesn't replace a policy.</p></div></details><details><summary>Is it ready for real case information?</summary><div class="ans"><p>Not yet. It's a prototype tested on made-up data. Security, legal and CJIS reviews come before real use.</p></div></details></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="label">Connected</p>
+    <p class="big rv" style="margin-bottom:48px">Part of Security. <span class="dim">Security watches the agency's machines. Guard watches one door on them: what gets typed into an AI website.</span></p>
+    <div class="next"><a class="brk" href="security.html" data-go="Sentorin Security"><span><span class="label">Point 3 · The rest of it</span><strong>Sentorin Security</strong></span><span class="arr" aria-hidden="true"></span></a><a class="brk" href="gear.html" data-go="Sentorin Gear"><span><span class="label">Point 4 · Next</span><strong>Sentorin Gear</strong></span><span class="arr" aria-hidden="true"></span></a></div>
+  </div>
+</section>
+
+<section class="cta-band grid-bg">
+  <div class="wrap rv">
+    <p class="label">Request a briefing</p>
+    <h2>Try to get a case number past it</h2>
+    <p class="lead">Bring your case number format. We'll set the rule together and you can try to beat it.</p>
+    <div class="actions"><a class="btn" href="contact.html?point=Guard" data-go="Request a briefing">Request a briefing <span class="arr"></span></a><a class="btn btn-ghost" href="index.html#p-scheduler" data-go="Sentorin">All four points</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
+        <p>Software and field hardware for police agencies: scheduling, event staffing, security and the gear officers carry.</p>
+        <a class="btn btn-sm" href="contact.html" data-go="Request a briefing">Request a briefing</a>
+      </div>
+      <div><p class="label">Products</p><ul><li><a href="scheduler.html" data-go="Sentorin Scheduler">Scheduler</a></li><li><a href="detail.html" data-go="Sentorin Detail">Detail</a></li><li><a href="security.html" data-go="Sentorin Security">Security</a></li><li><a href="guard.html" data-go="Sentorin Guard">Guard</a></li><li><a href="gear.html" data-go="Sentorin Gear">Gear</a></li></ul></div>
+      <div><p class="label">Company</p><ul><li><a href="about.html" data-go="About Sentorin">About</a></li><li><a href="index.html#how" data-go="How it works">How it works</a></li><li><a href="index.html#faq" data-go="FAQ">FAQ</a></li><li><a href="contact.html" data-go="Request a briefing">Contact</a></li></ul></div>
+      <div><p class="label">Status</p><ul><li><a href="about.html#status" data-go="About Sentorin">Where each point stands</a></li><li><a href="index.html#finder" data-go="Find your point">Find your point</a></li></ul></div>
+    </div>
+    <div class="foot-bot"><span>© <span data-year>2026</span> Sentorin</span><span>Demonstrations on this site use synthetic data.</span><span><span class="live"></span><span data-zulu>--:--:--Z</span></span></div>
+  </div>
+</footer>
+<script src="assets/js/config.js?v=235297a8"></script>
+<script src="assets/js/vendor/lenis.min.js?v=c630d305"></script>
+<script src="assets/js/core.js?v=1a0e0deb"></script>
+</body>
+</html>
