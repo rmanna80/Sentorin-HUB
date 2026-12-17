@@ -85,7 +85,7 @@ async def main():
                 check(f"{tag}: no errors", not errs, errs); check(f"{tag}: nothing missing", not miss, miss)
                 if await pg.locator("#menuBtn").is_visible():
                     await pg.evaluate("window.scrollTo({top:0,behavior:'instant'})"); await pg.click("#menuBtn"); await pg.wait_for_timeout(300)
-                    check(f"{tag}: phone menu opens", await pg.locator("#drawer .mega-item, #drawer .m-prod").first.is_visible()); await pg.click("#menuBtn"); await pg.wait_for_timeout(300)
+                    check(f"{tag}: phone menu opens", await pg.locator("#drawer .m-prod").first.is_visible()); await pg.click("#menuBtn"); await pg.wait_for_timeout(300)
                     check(f"{tag}: phone menu closes", not await pg.locator("#drawer").is_visible())
                 elif await pg.locator("#prodBtn").count():
                     await pg.evaluate("window.scrollTo({top:0,behavior:'instant'})"); await pg.click("#prodBtn"); await pg.wait_for_timeout(350)
@@ -93,6 +93,17 @@ async def main():
                 if await pg.locator(".p-tab").count() > 1:
                     t = pg.locator(".p-tab .t").nth(1); await t.scroll_into_view_if_needed(); await t.click(); await pg.wait_for_timeout(400)
                     check(f"{tag}: demo tab switches the clip", await pg.evaluate("document.querySelector('.p-media video').src.includes(document.querySelectorAll('.p-tab')[1].dataset.src.replace('.mp4',''))"))
+                if p == "index.html":      # the trident opens each family, and every product can be reached from here
+                    for fam in ("operations", "intelligence", "security", "gear"):
+                        await pg.evaluate("window.scrollTo({top:0,behavior:'instant'})"); await pg.wait_for_timeout(350)
+                        a = pg.locator(("#trInline" if w <= 1000 else "#trStage") + f' a[href="#p-{fam}"] .hit'); await a.scroll_into_view_if_needed(); await (a.tap() if touch else a.click())
+                        await pg.wait_for_timeout(1700)
+                        top = await pg.evaluate(f"document.getElementById('p-{fam}').getBoundingClientRect().top")
+                        check(f"{tag}: {fam} on the trident goes to its products", -h * .4 < top < h * .5, top)
+                    for page in ("scheduler.html", "detail.html", "nexus.html", "security.html", "guard.html", "gear.html#pen", "gear.html#bracelet"):
+                        check(f"{tag}: a tile opens {page}", await pg.locator(f'.tile a[href="{page}"]').count() == 1)
+                    r = pg.locator("#roles button", has_text="Detective"); await r.scroll_into_view_if_needed(); await r.click(); await pg.wait_for_timeout(200)
+                    check(f"{tag}: picking a job changes the list", await pg.locator('#picks a[href="nexus.html"]').count() == 1)
                 await pg.close()
             await c.close(); print(f"{name} {w}x{h}: {len(pages)} pages", flush=True)
         await b.close()

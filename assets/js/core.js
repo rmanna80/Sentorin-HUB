@@ -46,7 +46,7 @@
     document.addEventListener("click", (e) => {
       const a = e.target.closest('a[href*="#"]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      const url = new URL(a.href, location.href);
+      const url = new URL(a.getAttribute("href"), location.href);
       if (url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
       const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if (!el) return;
@@ -185,7 +185,7 @@
   const vids = $$("video[data-auto]");
   function syncBtn(v) { const b = v._pp; if (!b) return; const on = !v.paused; b.innerHTML = on ? ICON_PAUSE : ICON_PLAY; b.setAttribute("aria-label", on ? "Pause video" : "Play video"); }
   vids.forEach((v) => {
-    const frame = v.closest(".screen, .handset");
+    const frame = v.closest(".screen, .handset, .shot");
     if (frame && !frame.querySelector(".vctl")) {
       const c = document.createElement("div");
       c.className = "vctl";
@@ -343,7 +343,7 @@
         "Sworn officers: " + (f.get("size") || "") + "\n" +
         "Email: " + f.get("email") + "\n" +
         "Phone: " + (f.get("phone") || "") + "\n" +
-        "Points of interest: " + (pts.length ? pts.join(", ") : "Not sure yet") + "\n" +
+        "Interested in: " + (pts.length ? pts.join(", ") : "Not sure yet") + "\n" +
         "Timeline: " + (f.get("when") || "") + "\n\n" + (f.get("msg") || "");
       const subject = "Sentorin briefing request: " + f.get("agency");
       const pre = out.querySelector("pre"), note = out.querySelector("p"), copyBtn = $("#brief-copy");

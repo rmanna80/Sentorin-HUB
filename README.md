@@ -1,24 +1,30 @@
 # Sentorin Hub
 
-The website for Sentorin. The idea is an upside-down trident: **Sentorin** is the handle, and
-each point is one product an agency can buy.
+The website for Sentorin. The idea is an upside-down trident: **Sentorin** is the handle, and each
+point is one part of a police agency's work. Each point opens into the products that do it.
 
-| Point | Page | Product | Source |
-|---|---|---|---|
-| 1 | `scheduler.html` | **Sentorin Scheduler**: schedules, overtime, leave, offline first | [Muster](https://github.com/rmanna80/Muster) |
-| 2 | `detail.html` | **Sentorin Detail**: event staffing planner | [Sentorin-4U](https://github.com/rmanna80/Sentorin-4U) |
-| 3 | `security.html` | **Sentorin Security**: local-first security checks and detection | [Sentinel](https://github.com/rmanna80/Sentinel) |
-| 3 | `guard.html` | **Sentorin Guard**, part of Security: keeps case details out of AI websites | Sentorin-Guard |
-| 4 | `gear.html` | **Sentorin Gear**: Sentorin Ink (the pen) and Sentorin Breakline (the bracelet) | [Sentorin](https://github.com/rmanna80/Sentorin) |
+| Point | What it covers | Products | Pages | Source |
+|---|---|---|---|---|
+| 1 **Operations** | Running the day | Scheduler, Detail | `scheduler.html`, `detail.html` | [Muster](https://github.com/rmanna80/Muster), [Sentorin-4U](https://github.com/rmanna80/Sentorin-4U) |
+| 2 **Intelligence** | Working the case | NEXUS | `nexus.html` | [SENTORIN-NEXUS](https://github.com/rmanna80/SENTORIN-NEXUS) |
+| 3 **Security** | Protecting the department | Security, Guard | `security.html`, `guard.html` | [Sentinel](https://github.com/rmanna80/Sentinel), Sentorin-Guard |
+| 4 **Gear** | What officers carry | Ink, Breakline | `gear.html` | [Sentorin](https://github.com/rmanna80/Sentorin) |
 
-Other pages: `index.html` (home), `about.html` (principles and where each point stands),
+### Adding a product
+
+1. Add a line to its point in `FAMILIES` in `tools/site/build.py`. The menus and footer follow.
+2. Add its text to `tools/site/products.py` and its page to `PAGES` in `build.py`.
+3. Add a tile to its point in `tools/site/partials/home.html`, a card in `about.html` and a checkbox in `contact.html`.
+4. Rebuild, then run `python tools/test/check_site.py`.
+
+Other pages: `index.html` (home), `about.html` (principles and where each product stands),
 `contact.html` (briefing request), `404.html`.
 
 ## What's on it
 
 - **Home:** the trident starts beside the headline, then slides left and stays on screen while
-  the four products scroll past; the point you're reading lights up. Then *Find your point*
-  (pick a role, see which points matter), *How it works* (briefing to go-live), how the points
+  the four points scroll past with their products; the point you're reading lights up. Then
+  *Start with your job* (pick a role, see which products matter), *How it works* (briefing to go-live), how the points
   connect, principles, FAQ and a call to action.
 - **Product pages:** full-screen opening with the app's footage, a sticky section bar,
   overview with key figures, a tabbed demo player (each tab plays a real recording; the next one
@@ -44,7 +50,8 @@ python tools/site/build.py
 ```
 
 - Home, Gear, About, Contact, 404: `tools/site/partials/*.html` (plain HTML)
-- Scheduler, Detail, Security, Guard: `tools/site/products.py` (text for each section)
+- Scheduler, Detail, NEXUS, Security, Guard: `tools/site/products.py` (text for each section)
+- The four points and the products under each: `FAMILIES` in `tools/site/build.py`
 - Header, menus, footer, page titles and share tags: `tools/site/build.py`
 - Styles: `assets/css/sentorin.css`; behaviour: `assets/js/*.js`
 
@@ -61,8 +68,8 @@ Pages address; change it when you move to your own domain and rebuild.
 
 ## Footage
 
-- **Scheduler, Detail, Security:** recorded from the real apps with Playwright on synthetic
-  demo data (`assets/media/scheduler|detail|security|guard`). `tools/record/README.md` explains how
+- **Scheduler, Detail, NEXUS, Security, Guard:** recorded from the real apps with Playwright on synthetic
+  demo data (`assets/media/scheduler|detail|nexus|security|guard`). `tools/record/README.md` explains how
   to record them again when an app changes.
 - **Gear:** the pen film (`assets/media/sentorin-pen.mp4`); the pen teardown and the Breakline
   bracelet are SVG scenes driven by scroll in `assets/js/gear.js`.

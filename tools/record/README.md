@@ -20,7 +20,10 @@ All data shown is synthetic. Never record against a server holding real people o
 | `rec_detail.py` | 12 Detail clips, 1920 × 1200 (1440 × 900 at 2×, scaled) |
 | `rec_sentinel.py` | 15 Security clips, 1920 × 1200 |
 | `rec_guard.py` | 7 Guard clips, 1920 × 1200 |
+| `rec_nexus.py` | 9 NEXUS clips, 1920 × 1200, on its fictional "Lantern Quay" case |
 | `make_tours.py` | The six-chapter tour of each product, with `tour.json` chapter times |
+| `make_small.py` | The phone-size copy of every clip (`name-sm.mp4`). Run it after any recording |
+| `make_stills.py` | The Ink and Breakline pictures on the home page, and the share image |
 | `contact_sheet.py` | A grid of frames from chosen clips, for checking a recording |
 
 Frames and check screenshots go to `tools/record/raw/` (not committed). `raw/frames/<session>/meta.json`

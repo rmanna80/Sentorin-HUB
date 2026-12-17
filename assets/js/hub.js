@@ -1,12 +1,16 @@
-/* Home: draws the inverted trident, slides it aside as the four points scroll past,
-   lights the point you're reading, and runs "Find your point". */
+/* Home: draws the inverted trident, slides it aside as the four points (families of products) scroll past,
+   lights the point you're reading, and runs "Start with your job". */
 {
   const POINTS = [
-    { id: "scheduler", x: 136, outer: true, href: "scheduler.html", name: "Scheduler", line: "Schedules, overtime and leave. Works offline." },
-    { id: "detail", x: 310, outer: false, href: "detail.html", name: "Detail", line: "Event staffing, with a reason for every post." },
-    { id: "security", x: 490, outer: false, href: "security.html", name: "Security", line: "Checks and detection for your own machines." },
-    { id: "gear", x: 664, outer: true, href: "gear.html", name: "Gear", line: "The Ink pen and the Breakline bracelet." },
+    { id: "operations", x: 136, outer: true, name: "Operations", line: "Scheduler and Detail." },
+    { id: "intelligence", x: 310, tx: 296, outer: false, name: "Intelligence", line: "NEXUS." },
+    { id: "security", x: 490, tx: 508, outer: false, name: "Security", line: "Security and Guard." },
+    { id: "gear", x: 664, outer: true, name: "Gear", line: "Ink and Breakline." },
   ];
+  const PRODUCTS = {
+    scheduler: ["Scheduler", "scheduler.html"], detail: ["Detail", "detail.html"], nexus: ["NEXUS", "nexus.html"],
+    security: ["Security", "security.html"], guard: ["Guard", "guard.html"], gear: ["Gear", "gear.html"],
+  };
 
   const tip = (x, b) =>
     `M${x - 6} ${b - 34}V${b - 8}L${x - 26} ${b - 30}L${x - 21} ${b + 6}L${x} ${b + 78}L${x + 21} ${b + 6}L${x + 26} ${b - 30}L${x + 6} ${b - 8}V${b - 34}Z`;
@@ -39,12 +43,12 @@
     if (!svg) return [];
     svg.innerHTML = BODY + POINTS.map((p, i) => {
       const b = p.outer ? 864 : 894, ny = p.outer ? 994 : 1034;
-      return `<a class="tine-a" href="${p.href}" data-go="Sentorin ${p.name}" data-i="${i}" aria-label="Sentorin ${p.name}: ${p.line}">
+      return `<a class="tine-a" href="#p-${p.id}" data-i="${i}" aria-label="${p.name}: ${p.line}">
         <rect class="hit" x="${p.x - 82}" y="600" width="164" height="450"/>
         <path class="tr-rail" pathLength="1" d="${rail(p)}"/>
         <path class="tr-halo" d="${tip(p.x, b)}"/>
         <path class="tr-tip draw d4" pathLength="1" d="${tip(p.x, b)}"/>
-        <text class="tr-name fade f3" x="${p.x}" y="${ny}" text-anchor="middle">${p.name.toUpperCase()}</text>
+        <text class="tr-name fade f3" x="${p.tx || p.x}" y="${ny}" text-anchor="middle">${p.name.toUpperCase()}</text>
       </a>`;
     }).join("");
     return [...svg.querySelectorAll(".tine-a")];
@@ -62,7 +66,7 @@
     if (!hud) return;
     if (i < 0) { hud.innerHTML = hudDefault; return; }
     const p = POINTS[i];
-    hud.innerHTML = `Point ${i + 1} of 4 · <b>${p.name}</b>`;
+    hud.innerHTML = `Point ${i + 1} of 4 · <b>${p.name}</b> · ${p.line.replace(".", "")}`;
   }
   [...stageT, ...inlineT].forEach((t) => {
     const i = +t.dataset.i;
@@ -194,23 +198,23 @@
 
   /* ---------- Find your point ---------- */
   const ROLES = [
-    { label: "Chief or command staff", picks: [["detail", "A headcount you can defend, line by line, before every event."], ["scheduler", "Coverage, overtime and minimum staffing for the whole department at a glance."], ["security", "Know the department's own machines are checked and watched."]] },
-    { label: "Sergeant or supervisor", picks: [["scheduler", "Fill open shifts from the overtime list, approve swaps, time off and sick calls."], ["detail", "Plan the detail for the next parade or festival on a map, with posts and times."]] },
+    { label: "Chief or command staff", picks: [["detail", "A headcount you can defend, line by line, before every event."], ["scheduler", "Coverage, overtime and minimum staffing for the whole department at a glance."], ["guard", "Decide what officers can't put into ChatGPT, and see how AI is being used."], ["security", "Know the department's own machines are checked and watched."]] },
+    { label: "Sergeant or supervisor", picks: [["scheduler", "Fill open shifts from the overtime list, approve swaps, time off and sick calls."], ["detail", "Plan the detail for the next parade or festival on a map, with posts and times."], ["guard", "A short list of who sent past a warning, so a quiet word can do the rest."]] },
+    { label: "Detective or crime analyst", picks: [["nexus", "Every photo, statement, recording and spreadsheet in the case, cross-checked, with the source for each finding."], ["guard", "Use AI for the writing without case details going with it."]] },
     { label: "Patrol officer", picks: [["scheduler", "Your shifts, trades and time off on your phone, even with no signal."], ["gear", "Sentorin Ink, a pen you can't lose with a cuff key built in, and Sentorin Breakline, a bracelet that speaks for you."]] },
     { label: "Scheduling or admin", picks: [["scheduler", "Rotations, contract rules, leave balances and payroll hours in one place."], ["detail", "Approved event plans arrive as open shifts with report and release times."]] },
-    { label: "IT or records", picks: [["security", "Read-only checks, detections and plain-language fix steps for every machine."], ["scheduler", "Each agency's records walled off by the database itself."]] },
+    { label: "IT or records", picks: [["security", "Read-only checks, detections and plain-language fix steps for every machine."], ["guard", "An add-on for Chrome and Edge, with one office computer keeping the log."]] },
     { label: "EMS or first responder", picks: [["gear", "Tap an officer's Breakline bracelet with any NFC phone. Verified responders see the full emergency profile, and every view is logged."]] },
   ];
   const rolesEl = document.getElementById("roles"), picksEl = document.getElementById("picks");
   if (rolesEl && picksEl) {
     rolesEl.innerHTML = ROLES.map((r, i) => `<button type="button" aria-pressed="${i === 0}" data-r="${i}">${r.label}</button>`).join("");
-    const byId = Object.fromEntries(POINTS.map((p) => [p.id, p]));
     const render = (i) => {
       [...rolesEl.children].forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
       picksEl.innerHTML = ROLES[i].picks.map(([id, why], k) => {
-        const p = byId[id];
-        return `<a class="pick brk" href="${p.href}" data-go="Sentorin ${p.name}" style="animation-delay:${k * 70}ms">
-          <svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Sentorin ${p.name}</b><span>${why}</span><span class="arr" aria-hidden="true"></span></a>`;
+        const [name, href] = PRODUCTS[id];
+        return `<a class="pick brk" href="${href}" data-go="Sentorin ${name}" style="animation-delay:${k * 70}ms">
+          <svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>Sentorin ${name}</b><span>${why}</span><span class="arr" aria-hidden="true"></span></a>`;
       }).join("");
     };
     rolesEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) render(+b.dataset.r); });

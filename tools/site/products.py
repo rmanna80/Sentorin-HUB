@@ -57,7 +57,7 @@ def render_product(d):
   <div class="wrap">
     <div class="ph-grid{" is-phone" if phone else ""}">
       <div class="ph-copy">
-        <p class="label">{d["point"]}</p>
+        <p class="label"><a class="crumb" href="index.html#p-{d["family"][0]}" data-go="Sentorin {d["family"][1]}">{d["family"][1]}</a> · {d["point"]}</p>
         <h1><span class="mark">Sentorin</span>{d["name"]}</h1>
         <p class="tagline">{d["tagline"]}</p>
         <p class="lead">{d["lead"]}</p>
@@ -130,7 +130,7 @@ def render_product(d):
     <p class="label">Request a briefing</p>
     <h2>{d["cta"]}</h2>
     <p class="lead">{d["cta_lead"]}</p>
-    <div class="actions"><a class="btn" href="{brief}" data-go="Request a briefing">Request a briefing <span class="arr"></span></a><a class="btn btn-ghost" href="index.html#p-scheduler" data-go="Sentorin">All four points</a></div>
+    <div class="actions"><a class="btn" href="{brief}" data-go="Request a briefing">Request a briefing <span class="arr"></span></a><a class="btn btn-ghost" href="index.html#p-operations" data-go="Sentorin">All four points</a></div>
   </div>
 </section>
 </main>"""
@@ -142,7 +142,7 @@ PRODUCTS["scheduler"] = dict(
     name="Scheduler", kind="phone",
     title="Sentorin Scheduler · Police scheduling that works offline",
     desc="Sentorin Scheduler: schedules, overtime, leave and notices for police departments on iPhone, Android and the web, built to keep working with no signal.",
-    point="Point 1 of 4 · Scheduling",
+    family=("operations", "Operations"), point="Scheduling",
     tagline="The department's schedule, overtime list and policy manual, in every officer's pocket.",
     lead="Schedules, overtime, leave and notices for a police department, built to keep working when the network does not.",
     chips=["Version 0.6 · pilot", "iPhone", "Android", "Web"],
@@ -227,7 +227,7 @@ PRODUCTS["scheduler"] = dict(
          ("Which phones does it run on?", "iPhone and Android, plus any modern browser on a desktop or laptop."),
          ("Can officers trade shifts?", "Yes. Officers can trade across squads, and a supervisor approves the trade.")],
     conn_label="Connected", conn_text="Fed by Detail. <span class=\"dim\">When a commander approves a Detail plan, it arrives as a staffing request with one slot per officer, ready to go down the overtime list.</span>",
-    next=[("Point 2 · Next", "Detail", "detail.html"), ("Point 4 · Pen + bracelet", "Gear", "gear.html")],
+    next=[("Also in Operations", "Detail", "detail.html"), ("Intelligence", "NEXUS", "nexus.html")],
     cta="Run your next month in Scheduler", cta_lead="See it with your rotations, contract rules and overtime list.",
 )
 
@@ -235,7 +235,7 @@ PRODUCTS["detail"] = dict(
     name="Detail", kind="screen",
     title="Sentorin Detail · Event staffing for police departments",
     desc="Sentorin Detail: event staffing planner for police departments. Draw the route, get the fewest officers, and a reason for every post.",
-    point="Point 2 of 4 · Event staffing",
+    family=("operations", "Operations"), point="Event staffing",
     tagline="Draw the route. Get the fewest officers, each placed where they watch the most.",
     lead="Event staffing for parades, festivals and holiday crowds, with officers on standby at the station as backup.",
     chips=["Working build", "Web", "Map-based", "Commander approval"],
@@ -311,15 +311,91 @@ PRODUCTS["detail"] = dict(
          ("What if the map service is down?", "Map data for a plan is cached, and the department's own places are saved locally, so plans keep working."),
          ("Can we use our own numbers?", "Yes. Foot-post reach, closure staffing, supervisor ratio, rank titles and department dates are all in Settings.")],
     conn_label="Connected", conn_text="Hands off to Scheduler. <span class=\"dim\">Detail and Scheduler stay separate apps with separate databases. Approved plans go out; fills and overtime hours come back.</span>",
-    next=[("Point 1 · Fills the shifts", "Scheduler", "scheduler.html"), ("Point 3 · Next", "Security", "security.html")],
+    next=[("Also in Operations · Fills the shifts", "Scheduler", "scheduler.html"), ("Intelligence", "NEXUS", "nexus.html")],
     cta="Plan your next event in Detail", cta_lead="Bring a route and we'll staff it together in the briefing.",
+)
+
+PRODUCTS["nexus"] = dict(
+    name="NEXUS", kind="screen",
+    title="Sentorin NEXUS · Case evidence, cross-checked and cited",
+    desc="Sentorin NEXUS puts a case's photos, documents, recordings and records in one place, points out conflicts and gaps, and shows the source for every finding. It runs on your own machines.",
+    family=("intelligence", "Intelligence"), point="Case evidence",
+    tagline="Everything in the case, in one place, with the source for every finding.",
+    lead="NEXUS reads a case's photos, documents, recordings and spreadsheets on your own computer. It points a detective at what conflicts, what's missing and what connects.",
+    chips=["Runs on your machines", "Every finding cited", "People decide", "Prototype"],
+    hero=("nexus/tour.mp4", "Sentorin NEXUS tour, recorded in the app", "Fictional case"),
+    mission="The detail that matters is often on page forty, or in the background of a photo. <span class=\"dim\">NEXUS goes through all of it the same way every time, and puts what it finds in front of a person, with the exact source beside it. It doesn't decide what happened, and it never scores or ranks people.</span>",
+    stats=[("Files in the demo case", "90", "Photos, documents, records, audio and video, all fictional"),
+           ("Report types", "12", "As PDF, Word, CSV or JSON, marked draft until approved"),
+           ("Outside services", "None", "Once installed, it needs no internet"),
+           ("Sources shown", "Every", "The page, photo area, video frame or moment in a recording")],
+    stats_note="NEXUS is a prototype. Everything shown here is a fictional case. It hasn't had an independent security review, and it makes no compliance claim.",
+    demo_lead="Nine clips recorded in the real app on a fictional warehouse break-in. Pick one, or let them play through.",
+    demo=[
+        dict(group="The case", title="Where the case stands", src="nexus/overview.mp4", sub="What's done, what's next",
+             text="The front page of a case: how much has been read, what needs a person's attention, and the next step. One button goes through everything again when evidence is added.",
+             points=["Four stages, from adding evidence to the report", "Says what couldn't be read, not only what could", "Every file keeps its fingerprint and custody record"]),
+        dict(group="What NEXUS finds", title="Statements that disagree", src="nexus/conflicts.mp4", sub="Both passages, side by side",
+             text="The alarm log says the rear door opened at 21:12. A neighbor says 21:55. NEXUS puts both sentences next to each other and leaves the question to the detective.",
+             points=["Times, dates, amounts, colors and counts", "The original wording, not a summary", "A conflict isn't treated as a lie"]),
+        dict(group="What NEXUS finds", title="Straight to the source", src="nexus/findings.mp4", sub="One click to the exact sentence",
+             text="Open a finding and it shows the evidence, other explanations that fit, and how to check it. Click the source, and the document opens with the sentence highlighted.",
+             points=["Unverified until a person reviews it", "Other explanations listed every time", "The reviewer's notes stay with the decision"]),
+        dict(group="What NEXUS finds", title="The timeline", src="nexus/timeline.mp4", sub="Every time in the evidence",
+             text="Reported events, camera times and file dates in one list, with the original wording kept. Times that can't both be right, and stretches with nothing recorded, are called out.",
+             points=["Camera clocks aren't taken as fact", "Gaps shown, never filled in", "Choose which kinds of times to show"]),
+        dict(group="What NEXUS finds", title="What connects", src="nexus/graph.mp4", sub="Documents, places, numbers",
+             text="A map of how documents, photos, places and reference numbers relate. Solid lines are in the evidence. Dashed lines are only possible.",
+             points=["Pick two items to find the path between them", "Open the source behind any line", "Being well connected proves nothing, and it says so"]),
+        dict(group="Testing ideas", title="Two theories, same evidence", src="nexus/theory.mp4", sub="Supports, contradicts, not addressed",
+             text="Write down what might have happened, then write another version. NEXUS checks each claim against the same evidence and shows which items actually tell the two apart.",
+             points=["No score, and no winner", "Lists claims that nothing supports", "Catches a theory that only fits half the evidence"]),
+        dict(group="Testing ideas", title="Ask the case", src="nexus/ask.mp4", sub="Quotes, or it says it doesn't know",
+             text="Ask in plain words and the answer comes back as quotes from the evidence, with the source for each. If nothing in the case covers the question, it says so.",
+             points=["Uses this case only", "Shows both sides when statements disagree", "Won't guess"]),
+        dict(group="Handing it on", title="Case briefing", src="nexus/briefing.mp4", sub="For someone joining the case",
+             text="What to read first and why, which conflicts nobody has settled, and what's mentioned but missing. Useful for a handover, or for a supervisor catching up.",
+             points=["Built from what's recorded in the case", "Missing attachments listed by name", "What's decided, and what's still to do"]),
+        dict(group="Handing it on", title="Reports and disclosure", src="nexus/report.mp4", sub="Draft until approved",
+             text="Twelve kinds of report, each marked as a draft until someone with approval rights signs off. A disclosure package puts every original and every finding in one file.",
+             points=["PDF, Word, CSV or JSON", "Every export is logged", "Rejected findings are included too"]),
+    ],
+    roles_title="Built for the people working the case", roles_lead="Every screen says what it's for and what it can't tell you.",
+    roles=[("Detectives", "Find what doesn't line up", "Conflicting statements, gaps in the timeline and missing attachments, each with the place to go and check."),
+           ("Crime analysts", "Read the records", "Payments, calls and messages read as tables, and one index of every phone number, account and name in the case."),
+           ("Supervisors", "Take over a case", "A briefing on what to read first, what's unresolved and what's still to do, and a record of who reviewed what.")],
+    caps_title="From evidence to report", caps_lead="Fixed rules and small models that run on your own computer do the reading. People do the deciding.",
+    caps=[("Evidence vault", "Originals are stored once and never changed, each with a fingerprint and a chain of custody."),
+          ("Reads the files", "Text in photos and scans, documents by page, speech in recordings, and key frames in video."),
+          ("Conflicts and gaps", "Statements that disagree, times that can't both be right, and stretches with nothing recorded."),
+          ("Repeats aren't proof", "Documents that copy each other are grouped, so repetition doesn't look like agreement."),
+          ("Test a theory", "Write what you think happened and see what supports it, what conflicts, and what nothing covers."),
+          ("Ask the case", "Answers are quoted from the evidence. If the evidence doesn't cover it, NEXUS says so."),
+          ("Leads and tasks", "Work people have decided on, with an owner, a due date and a written outcome."),
+          ("Disclosure package", "Every original, a list of fingerprints, the custody log and every finding in one file."),
+          ("Nothing erased", "Corrections are added beside the original. Replaced findings are marked, not deleted.")],
+    specs=[("Runs on", "Your own Linux server or workstation; opens in Chrome on a desktop"),
+           ("Reads", "Photos, PDFs and documents, spreadsheets, audio and video"),
+           ("Network", "No internet needed once installed; no outside services"),
+           ("Storage", "Originals never altered; encryption on disk is available"),
+           ("Findings", "Unverified until a person reviews them"),
+           ("Won't do", "Decide guilt, score or rank people, recommend arrests, or identify anyone by face or voice"),
+           ("Known limits", "English only; no handwriting; machine transcripts need checking by a person"),
+           ("Status", "Prototype; fictional data only")],
+    faq=[("Does it tell us who did it?", "No. It shows what's in the evidence, where things conflict and what's missing. It doesn't determine guilt, score people or recommend an arrest."),
+         ("Can it make mistakes?", "Yes. Text read from photos and machine transcripts contain errors, and it misses conflicts worded very differently. That's why every finding shows its source and stays unverified until a person checks it."),
+         ("Does the evidence leave our building?", "No. The reading and the analysis run on your own machines, and NEXUS contacts no outside service."),
+         ("Can we use it on a real case?", "Not yet. It's a prototype and hasn't had an independent security review. Pilots use fictional data until your own reviews are done.")],
+    conn_label="In the family", conn_text="Intelligence is for working the case. <span class=\"dim\">NEXUS is the first product in it. It keeps its own data and runs on its own, apart from scheduling and security.</span>",
+    next=[("Safer AI use", "Guard", "guard.html"), ("Running the day", "Detail", "detail.html")],
+    cta="See NEXUS work a case", cta_lead="We'll walk through a fictional case from the first upload to the report.",
 )
 
 PRODUCTS["security"] = dict(
     name="Security", kind="screen",
     title="Sentorin Security · Local-first security for agency machines",
     desc="Sentorin Security: local-first security checks, log detection and vulnerability matching for an agency's own Windows and Linux machines.",
-    point="Point 3 of 4 · Cybersecurity",
+    family=("security", "Security"), point="Cybersecurity",
     tagline="Read-only checks, detection and plain-language fixes for the agency's own machines.",
     lead="A local-first security assistant. Every finding keeps its evidence, and the dashboard never leaves the building.",
     chips=["Windows + Linux", "Read-only", "Local first", "Evidence kept"],
@@ -405,7 +481,7 @@ PRODUCTS["security"] = dict(
          ("Do we need AI to use it?", "No. Explanations and scan summaries are built by fixed rules. A local AI assistant is optional and runs on your own machine."),
          ("What does it run on?", "The server and agents run on Windows and Linux machines you control.")],
     conn_label="Connected", conn_text="Guards the rest. <span class=\"dim\">Scheduler and Detail run on agency servers and workstations. Security watches those machines, so the systems that schedule and staff the department stay patched and watched.</span>",
-    next=[("Also in Security · Prototype", "Guard", "guard.html"), ("Point 4 · Next", "Gear", "gear.html")],
+    next=[("Also in Security", "Guard", "guard.html"), ("What officers carry", "Gear", "gear.html")],
     cta="Scan your first workstation", cta_lead="See the score, the findings and the fixes for a machine like yours.",
 )
 
@@ -413,7 +489,7 @@ PRODUCTS["guard"] = dict(
     name="Guard", kind="screen",
     title="Sentorin Guard · Keeps case details out of AI websites",
     desc="Sentorin Guard checks what officers type into ChatGPT and other AI websites, and stops case numbers, dates of birth and other confidential details before they're sent.",
-    point="Point 3 of 4 · Part of Sentorin Security",
+    family=("security", "Security"), point="Safer AI use",
     tagline="Stops case details before they reach an AI website.",
     lead="Officers already use AI to clean up reports and write emails. Guard reads the message on the officer's own computer, and steps in before case details are sent.",
     chips=["Chrome + Edge", "Chief sets the rules", "Supervisor log", "Words never stored"],
@@ -471,7 +547,7 @@ PRODUCTS["guard"] = dict(
          ("Will it catch everything?", "No. It looks for patterns and names, so a description like \"the mayor's son\" gets through. It lowers the risk; it doesn't replace a policy."),
          ("Is it ready for real case information?", "Not yet. It's a prototype tested on made-up data. Security, legal and CJIS reviews come before real use.")],
     conn_label="Connected", conn_text="Part of Security. <span class=\"dim\">Security watches the agency's machines. Guard watches one door on them: what gets typed into an AI website.</span>",
-    next=[("Point 3 · The rest of it", "Security", "security.html"), ("Point 4 · Next", "Gear", "gear.html")],
+    next=[("Also in Security", "Security", "security.html"), ("What officers carry", "Gear", "gear.html")],
     cta="Try to get a case number past it", cta_lead="Bring your case number format. We'll set the rule together and you can try to beat it.",
 )
 

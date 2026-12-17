@@ -4,7 +4,8 @@
 
 Shared parts (head, header, menus, footer) live here once. Page bodies:
   - Home, Gear, About, Contact, 404: tools/site/partials/*.html (edit the HTML directly)
-  - Scheduler, Detail, Security, Guard: products.py (edit the text there)
+  - Scheduler, Detail, NEXUS, Security, Guard: products.py (edit the text there)
+The four points and the products under each: FAMILIES, below.
 Output goes to the repository root (index.html, scheduler.html, ...). Edit the sources, not the output.
 """
 import hashlib
@@ -20,21 +21,29 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PARTS = os.path.join(os.path.dirname(__file__), "partials")
 SITE_URL = "https://sentorin.com/"  # custom domain (GitHub Pages; was https://rmanna80.github.io/Sentorin-HUB/)
 
-NAV_PRODUCTS = [
-    ("scheduler", "Scheduler", "Schedules, overtime and leave. Works with no signal."),
-    ("detail", "Detail", "Event staffing, with a reason for every post."),
-    ("security", "Security", "Checks and detection for your own machines."),
-    ("gear", "Gear", "The Ink pen and the Breakline bracelet."),
+# The four points of the trident. Each one is a family; its products sit underneath.
+# To add a product, add a line here (key, name, page, one line) and a tile in partials/home.html.
+FAMILIES = [
+    ("operations", "Operations", "Running the day", [
+        ("scheduler", "Scheduler", "scheduler.html", "Schedules, overtime and leave. Works with no signal."),
+        ("detail", "Detail", "detail.html", "Event staffing, with a reason for every post.")]),
+    ("intelligence", "Intelligence", "Working the case", [
+        ("nexus", "NEXUS", "nexus.html", "A case's evidence in one place, cross-checked and cited.")]),
+    ("security", "Security", "Protecting the department", [
+        ("security", "Security", "security.html", "Checks and detection for your own machines."),
+        ("guard", "Guard", "guard.html", "Keeps case details out of AI websites.")]),
+    ("gear", "Gear", "What officers carry", [
+        ("ink", "Ink", "gear.html#pen", "A pen that finds itself and hands over your card."),
+        ("breakline", "Breakline", "gear.html#bracelet", "A bracelet with a window breaker and emergency profile.")]),
 ]
-# Parts of a point that have their own page (Guard belongs to Security)
-NAV_PARTS = [("guard", "Guard", "Part of Security. Keeps case details out of AI websites.")]
 
 PAGES = [
     dict(file="index.html", body="home.html", title="Sentorin · Police operations software and field hardware",
-         desc="Sentorin is the software and field hardware a police agency runs on: scheduling, event staffing, security for the agency's own machines, and the gear officers carry.",
+         desc="Sentorin is the software and field hardware a police agency runs on: operations, case intelligence, security and the gear officers carry.",
          scripts=["hub.js"], home=True),
     dict(file="scheduler.html", product="scheduler"),
     dict(file="detail.html", product="detail"),
+    dict(file="nexus.html", product="nexus"),
     dict(file="security.html", product="security"),
     dict(file="guard.html", product="guard"),
     dict(file="gear.html", body="gear.html", title="Sentorin Gear · The Ink pen and the Breakline bracelet",
@@ -43,7 +52,7 @@ PAGES = [
     dict(file="about.html", body="about.html", title="About Sentorin",
          desc="Sentorin builds police operations software and field hardware with the departments that use it.", active="about"),
     dict(file="contact.html", body="contact.html", title="Request a briefing · Sentorin",
-         desc="Request a Sentorin briefing for your department: Scheduler, Detail, Security and Gear.", active="contact"),
+         desc="Request a Sentorin briefing for your department: operations, intelligence, security and gear.", active="contact"),
     dict(file="404.html", body="404.html", title="Page not found · Sentorin", desc="This page isn't on the trident.", noindex=True),
 ]
 
@@ -99,16 +108,22 @@ def head(p):
 """
 
 
-def mega_item(key, name, line, active):
-    cur = ' aria-current="page"' if key == active else ""
-    return (f'<a class="mega-item" href="{key}.html" data-go="Sentorin {name}"{cur}>'
-            f'<svg class="tg" aria-hidden="true"><use href="#tine"/></svg><b>{name}</b><span>{line}</span></a>')
+def family(fam, active):
+    """One point of the trident in the menus: the family, then its products."""
+    key, name, line, products = fam
+    items = ""
+    for k, n, href, text in products:
+        here = k == active or (active == "gear" and href.startswith("gear.html"))
+        cur = ' aria-current="page"' if here and "#" not in href else ""
+        items += (f'<a class="m-prod{" here" if here else ""}" href="{href}" data-go="Sentorin {n}"{cur}>'
+                  f'<b><span class="mark">Sentorin</span> {n}</b><span>{text}</span></a>')
+    return (f'<div class="m-fam"><a class="m-head" href="index.html#p-{key}" data-go="Sentorin {name}">'
+            f'<svg class="tg" aria-hidden="true"><use href="#tine"/></svg><span><b>{name}</b><small>{line}</small></span></a>{items}</div>')
 
 
 def header(active):
-    items = "".join(mega_item(k, n, l, active) for k, n, l in NAV_PRODUCTS)
-    parts = "".join(mega_item(k, n, l, active) for k, n, l in NAV_PARTS)
-    prod_cur = ' class="cur"' if active in {k for k, _, _ in NAV_PRODUCTS + NAV_PARTS} else ""
+    items = "".join(family(f, active) for f in FAMILIES)
+    prod_cur = ' class="cur"' if active == "gear" or active in {p[0] for f in FAMILIES for p in f[3]} else ""
     def cur(key):
         return ' aria-current="page"' if key == active else ""
     return f"""<body{{attrs}}>
@@ -129,16 +144,15 @@ def header(active):
   <div class="mega" id="mega">
     <div class="wrap">
       <div class="mega-grid">{items}</div>
-      <div class="mega-foot"><a href="guard.html" data-go="Sentorin Guard">New in Security: Guard</a><a href="index.html#p-scheduler" data-go="Sentorin">See all four points</a><a href="index.html#finder" data-go="Find your point">Find your point</a><a href="about.html#status" data-go="About Sentorin">Where each point stands</a></div>
+      <div class="mega-foot"><a href="index.html#p-operations" data-go="Sentorin">See all four points</a><a href="index.html#finder" data-go="Start with your job">Start with your job</a><a href="about.html#status" data-go="About Sentorin">Where each product stands</a></div>
     </div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true" data-lenis-prevent>
-  <p class="label">Products</p>
-  {items}{parts}
+  {items}
   <p class="label">Sentorin</p>
   <a class="big-link" href="index.html" data-go="Sentorin">Home</a>
-  <a class="big-link" href="index.html#finder" data-go="Find your point">Find your point</a>
+  <a class="big-link" href="index.html#finder" data-go="Start with your job">Start with your job</a>
   <a class="big-link" href="index.html#how" data-go="How it works">How it works</a>
   <a class="big-link" href="about.html" data-go="About Sentorin">About</a>
   <a class="big-link" href="index.html#faq" data-go="FAQ">FAQ</a>
@@ -148,19 +162,24 @@ def header(active):
 
 
 def footer(scripts):
-    prods = "".join(f'<li><a href="{k}.html" data-go="Sentorin {n}">{n}</a></li>' for k, n, _ in NAV_PRODUCTS[:3] + NAV_PARTS + NAV_PRODUCTS[3:])
+    def col(*fams):
+        out = ""
+        for key, name, _, products in (f for f in FAMILIES if f[0] in fams):
+            links = "".join(f'<li><a href="{h}" data-go="Sentorin {n}">{n}</a></li>' for _, n, h, _ in products)
+            out += f'<div class="f-fam"><p class="label">{name}</p><ul>{links}</ul></div>'
+        return out
     js = "".join(f'\n<script src="{v("assets/js/" + s)}"></script>' for s in scripts)
     return f"""<footer class="foot">
   <div class="wrap">
     <div class="foot-top">
       <div>
         <a class="brand" href="index.html" data-go="Sentorin" aria-label="Sentorin home"><svg viewBox="0 0 24 40" aria-hidden="true"><use href="#glyph"/></svg>Sentorin</a>
-        <p>Software and field hardware for police agencies: scheduling, event staffing, security and the gear officers carry.</p>
+        <p>Software and field hardware for police agencies: operations, intelligence, security and the gear officers carry.</p>
         <a class="btn btn-sm" href="contact.html" data-go="Request a briefing">Request a briefing</a>
       </div>
-      <div><p class="label">Products</p><ul>{prods}</ul></div>
-      <div><p class="label">Company</p><ul><li><a href="about.html" data-go="About Sentorin">About</a></li><li><a href="index.html#how" data-go="How it works">How it works</a></li><li><a href="index.html#faq" data-go="FAQ">FAQ</a></li><li><a href="contact.html" data-go="Request a briefing">Contact</a></li></ul></div>
-      <div><p class="label">Status</p><ul><li><a href="about.html#status" data-go="About Sentorin">Where each point stands</a></li><li><a href="index.html#finder" data-go="Find your point">Find your point</a></li></ul></div>
+      <div>{col("operations", "intelligence")}</div>
+      <div>{col("security", "gear")}</div>
+      <div><p class="label">Company</p><ul><li><a href="about.html" data-go="About Sentorin">About</a></li><li><a href="index.html#how" data-go="How it works">How it works</a></li><li><a href="index.html#faq" data-go="FAQ">FAQ</a></li><li><a href="contact.html" data-go="Request a briefing">Contact</a></li><li><a href="about.html#status" data-go="About Sentorin">Where each product stands</a></li><li><a href="index.html#finder" data-go="Start with your job">Start with your job</a></li></ul></div>
     </div>
     <div class="foot-bot"><span>© <span data-year>2026</span> Sentorin</span><span>Demonstrations on this site use synthetic data.</span><span><span class="live"></span><span data-zulu>--:--:--Z</span></span></div>
   </div>
