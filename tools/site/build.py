@@ -182,6 +182,8 @@ def build():
         else:
             body = open(os.path.join(PARTS, p["body"]), encoding="utf-8").read()
             body = re.sub(r"\{\{CH:(\w+)\}\}", lambda m: chapters(m.group(1)), body)  # tour chapter times
+        body = re.sub(r'<source src="([^"]+)\.mp4" type="video/mp4">',   # phones get the small copy (tools/record/make_small.py)
+                      r'<source media="(max-width: 700px)" src="\1-sm.mp4" type="video/mp4"><source src="\1.mp4" type="video/mp4">', body)
         html = head(p) + header(p.get("active")).replace("{attrs}", p.get("attrs", "")) + body + "\n" + footer(p.get("scripts", []))
         with open(os.path.join(ROOT, p["file"]), "w", encoding="utf-8") as f:
             f.write(html)

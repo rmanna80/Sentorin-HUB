@@ -67,6 +67,21 @@ Pages address; change it when you move to your own domain and rebuild.
 - **Gear:** the pen film (`assets/media/sentorin-pen.mp4`); the pen teardown and the Breakline
   bracelet are SVG scenes driven by scroll in `assets/js/gear.js`.
 
+## Phones
+
+Phones load a smaller copy of every clip (`name-sm.mp4`). After recording or changing a clip, run
+`python tools/record/make_small.py`. Anything that moves uses transforms only, and nothing listens
+to touches in a way that makes the page wait for a swipe.
+
+## Check the site
+
+```powershell
+pip install playwright; playwright install chromium
+python tools/test/check_site.py
+```
+
+Opens every page at phone, tablet and computer sizes and checks links, files, menus, scrolling and videos.
+
 ## Run it locally
 
 ```powershell

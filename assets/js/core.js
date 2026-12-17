@@ -8,8 +8,16 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* A phone or tablet. Scrolling there belongs to the browser: no smooth-scroll library (it listens to every
+     touch, which makes the page wait for it), smaller videos, and no work while nothing has changed. */
+  const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  window.STOUCH = touch;
+  const small = window.matchMedia("(max-width: 700px)").matches;
+  const clip = (src) => (small ? src.replace(/(-sm)?\.mp4$/, "-sm.mp4") : src);
+  const full = (src) => src.replace(/-sm\.mp4$/, ".mp4");
+
   /* ---------- smooth scrolling: wheel and trackpad glide (Lenis); touch scrolling stays native ---------- */
-  const lenis = !reduce && window.Lenis ? new window.Lenis({ lerp: 0.085, smoothWheel: true, autoRaf: true }) : null;
+  const lenis = !reduce && !touch && window.Lenis ? new window.Lenis({ lerp: 0.085, smoothWheel: true, autoRaf: true }) : null;
   if (lenis) root.classList.add("lenis-on");
   const anchorOffset = () => (parseFloat(getComputedStyle(root).getPropertyValue("--hdr")) || 72) + 60;
   // scroll to a y position or an element (landing below the header, like the CSS scroll-padding)
@@ -51,9 +59,8 @@
   /* ---------- header: solid once scrolled, Products menu, phone menu ---------- */
   const hdr = $(".hdr");
   const solidAlways = document.body.hasAttribute("data-solid");
-  function headerState() { hdr && hdr.classList.toggle("solid", solidAlways || window.scrollY > 24); }
-  headerState();
-  window.addEventListener("scroll", headerState, { passive: true });
+  const setSolid = (y) => { if (hdr) hdr.classList.toggle("solid", solidAlways || y > 24); };
+  setSolid(window.scrollY);
 
   const pBtn = $("#prodBtn"), mega = $("#mega");
   let megaTimer = null, hoverOpened = 0;
@@ -136,16 +143,28 @@
   top.innerHTML = "<i></i>";
   document.body.appendChild(top);
   top.addEventListener("click", () => window.SCROLL(0));
-  const bar = document.body.hasAttribute("data-progress") ? document.createElement("div") : null;
-  if (bar) { bar.className = "progress"; document.body.appendChild(bar); }
-  function onScroll() {
-    top.classList.toggle("show", window.scrollY > window.innerHeight * 1.2);
-    if (bar) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
-    }
+  // The progress line: the browser can move it by itself where it supports scroll timelines; otherwise we do, but not on phones.
+  const native = window.CSS && CSS.supports("animation-timeline: scroll()") && !reduce;
+  const line = document.body.hasAttribute("data-progress") && (native || !touch) ? document.createElement("div") : null;
+  if (line) { line.className = "progress" + (native ? " native" : ""); document.body.appendChild(line); }
+  const bar = native ? null : line;
+  // one pass per frame, and the page's height is only read again when it could have changed
+  let max = 0, queued = false;
+  const readMax = () => { max = document.documentElement.scrollHeight - window.innerHeight; };
+  function onFrame() {
+    queued = false;
+    const y = window.scrollY;
+    setSolid(y);
+    top.classList.toggle("show", y > window.innerHeight * 1.2);
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`;
   }
-  onScroll();
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(onFrame); } };
+  if (bar) {
+    readMax();
+    if ("ResizeObserver" in window) new ResizeObserver(() => { readMax(); onScroll(); }).observe(document.body);
+    else window.addEventListener("load", readMax);
+  }
+  onFrame();
   window.addEventListener("scroll", onScroll, { passive: true });
 
   /* ---------- reveal on scroll ---------- */
@@ -194,7 +213,7 @@
       const v = en.target;
       if (en.isIntersecting && !userPaused.has(v)) { if (v.preload === "none") v.preload = "auto"; const p = v.play(); p && p.catch(() => {}); }
       else if (!en.isIntersecting) v.pause();
-    }), { threshold: 0.25 });
+    }), { threshold: small ? 0.4 : 0.25 });
     vids.forEach((v) => vio.observe(v));
   }
 
@@ -230,7 +249,7 @@
       btns.forEach((b, i) => {
         const s = ch[i].t, e = i + 1 < ch.length ? ch[i + 1].t : d;
         const p = t >= e ? 100 : t <= s ? 0 : 100 * (t - s) / Math.max(e - s, 0.01);
-        b.firstChild.style.width = p.toFixed(1) + "%";
+        b.firstChild.style.transform = `scaleX(${(p / 100).toFixed(3)})`;   // a transform, so the page is never laid out again for it
         b.classList.toggle("on", i === k);
       });
       if (k !== cur) { cur = k; if (rec) rec.textContent = pad(k + 1) + " / " + pad(ch.length) + " · " + ch[k].label; }
@@ -252,7 +271,7 @@
       lb.addEventListener("close", () => { const lv = lb.querySelector("video"); lv.pause(); lv.removeAttribute("src"); lv.load(); window.SCROLL_LOCK(false); });
     }
     const lv = lb.querySelector("video");
-    const src = v.currentSrc || (v.querySelector("source") || {}).src;
+    const src = full(v.currentSrc || (v.querySelector("source") || {}).src || "");
     lb.classList.toggle("tall", !!v.closest(".handset"));
     lb.querySelector("span").textContent = v.getAttribute("aria-label") || "Recorded in the app";
     lv.src = src; lv.currentTime = 0;
@@ -280,10 +299,10 @@
     let i = 0, auto = true;
     function show(k, play) {
       i = k;
-      tabs.forEach((t, n) => { t.classList.toggle("on", n === k); t.querySelector(".t").setAttribute("aria-expanded", String(n === k)); t.style.setProperty("--p", "0%"); });
+      tabs.forEach((t, n) => { t.classList.toggle("on", n === k); t.querySelector(".t").setAttribute("aria-expanded", String(n === k)); t.style.setProperty("--p", "0"); });
       const t = tabs[k];
       v.poster = t.dataset.poster;
-      v.src = t.dataset.src;
+      v.src = clip(t.dataset.src);
       v.setAttribute("aria-label", t.dataset.label);
       if (cap) cap.textContent = t.dataset.label;
       if (sub) sub.textContent = t.dataset.sub || "";
@@ -291,7 +310,7 @@
     }
     tabs.forEach((t, n) => t.querySelector(".t").addEventListener("click", () => { auto = true; show(n, true); }));
     v.removeAttribute("loop");
-    v.addEventListener("timeupdate", () => { if (v.duration) tabs[i].style.setProperty("--p", (100 * v.currentTime / v.duration).toFixed(1) + "%"); });
+    v.addEventListener("timeupdate", () => { if (v.duration) tabs[i].style.setProperty("--p", (v.currentTime / v.duration).toFixed(3)); });
     v.addEventListener("ended", () => { if (auto) show((i + 1) % tabs.length, true); });
     show(0, false);
   });

@@ -4,6 +4,16 @@
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (p) => (1 - Math.cos(Math.PI * clamp(p))) / 2;
   const NS = "http://www.w3.org/2000/svg";
+  // write to the page only when a value really changed; rewriting the same one still costs a redraw
+  const was = new WeakMap();
+  const put = (el, key, val, write) => {
+    let m = was.get(el);
+    if (!m) was.set(el, (m = {}));
+    if (m[key] !== val) { m[key] = val; write(el, val); }
+  };
+  const attr = (el, name, val) => put(el, name, val, (e, v) => e.setAttribute(name, v));
+  const style = (el, name, val) => put(el, "style." + name, String(val), (e, v) => { e.style[name] = v; });
+  const cls = (el, name, on) => put(el, "class." + name, !!on, (e, v) => e.classList.toggle(name, v));
 
   /* ---------- placing a description card beside a part ---------- */
   const area = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
@@ -56,7 +66,7 @@
     const lens = cards.map((c) => +(c.dataset.len || 0.8));
     rail.innerHTML = cards.map((c, i) => `<button type="button" data-k="${i}" aria-label="${c.dataset.name}"><i></i><span>${c.dataset.short || c.dataset.name}</span></button>`).join("");
     const btns = [...rail.children];
-    let g = null, active = -1;
+    let g = null, active = -1, lastU = null, placedAt = 0, best = null, late = 0;
     function measure() {
       const vh = window.innerHeight;
       root.style.height = "";
@@ -65,8 +75,9 @@
       const total = lens.reduce((a, l) => a + l, 0) * vh;
       root.style.height = pin.offsetHeight + total + "px";
       const stick = parseFloat(getComputedStyle(pin).top) || 0;
-      g = { vh, starts, s0: root.getBoundingClientRect().top + window.scrollY - stick };
+      g = { vh, total, starts, s0: root.getBoundingClientRect().top + window.scrollY - stick };
       if (fit) fit(fig, Math.max(...cards.map((c) => c.offsetHeight)));
+      lastU = null;
     }
     function locate() {
       const u = window.scrollY - g.s0;
@@ -82,23 +93,32 @@
     function update() {
       if (!g) return;
       const { i, p, u } = locate();
+      // nothing to draw when the scene is off screen or hasn't moved
+      if (lastU !== null && (u === lastU || (u < -g.vh && lastU < -g.vh) || (u > g.total + g.vh && lastU > g.total + g.vh))) { lastU = u; return; }
+      lastU = u;
       root.classList.toggle("started", u > g.vh * 0.08);
       const card = cards[i];
       const out = render(card.dataset, p, i);
-      if (i !== active) {
+      const fresh = i !== active;
+      if (fresh) {
         cards.forEach((c, k) => c.classList.toggle("on", k === i));
         if (nameEl) nameEl.textContent = card.dataset.name;
         btns.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-current", k === i ? "step" : "false"); });
         card.classList.add("snap");   // a new card appears where it belongs, without sliding in from the last one
         active = i;
       }
-      btns.forEach((b, k) => { b.firstChild.style.width = (k < i ? 100 : k > i ? 0 : p * 100).toFixed(1) + "%"; });
+      btns.forEach((b, k) => { style(b.firstChild, "transform", `scaleX(${(k < i ? 1 : k > i ? 0 : p).toFixed(2)})`); });
+      // phones: the card sits under the drawing, so a few placements a second are plenty (it glides between them)
+      const now = performance.now();
+      if (window.STOUCH && !fresh && best && now - placedAt < 140) { clearTimeout(late); late = setTimeout(() => { lastU = null; request(); }, 160); return; }
+      placedAt = now;
+      const at = out.where();
       const f = fig.getBoundingClientRect();
-      const anchor = rel(out.anchor, f);
-      const obstacles = out.obstacles.map((o) => ({ r: rel(o.r, f), w: o.w }));
+      const anchor = rel(at.anchor, f);
+      const obstacles = at.obstacles.map((o) => ({ r: rel(o.r, f), w: o.w }));
       const narrow = f.width < 700;
       const cw = card.offsetWidth, ch = card.offsetHeight;
-      const best = place(f.width, f.height, cw, ch, anchor, obstacles, narrow ? 4 : 8);
+      best = place(f.width, f.height, cw, ch, anchor, obstacles, narrow ? 4 : 8);
       card.style.transform = `translate3d(${best.x.toFixed(1)}px,${best.y.toFixed(1)}px,0)`;
       if (card.classList.contains("snap")) requestAnimationFrame(() => card.classList.remove("snap"));
       leader(lead, anchor, best.c, out.lead !== false);
@@ -122,21 +142,24 @@
   let manualCut = null, penStep = -1;
 
   function setExplode(e) {
-    parts.forEach(([el, [dx, dy]]) => el.setAttribute("transform", `translate(${(dx * e).toFixed(1)} ${(dy * e).toFixed(1)})`));
+    parts.forEach(([el, [dx, dy]]) => attr(el, "transform", `translate(${(dx * e).toFixed(1)} ${(dy * e).toFixed(1)})`));
     const sx = Math.max(0.02, e), sy = 0.4 + 0.6 * e;
-    face.setAttribute("transform", `translate(1052 210) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-1052 -210)`);
-    face.style.opacity = clamp(e * 1.6);
-    edge.style.opacity = 1 - e;
-    labels.forEach((l) => (l.style.opacity = clamp((e - 0.6) / 0.4)));
+    attr(face, "transform", `translate(1052 210) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-1052 -210)`);
+    style(face, "opacity", clamp(e * 1.6).toFixed(2));
+    style(edge, "opacity", (1 - e).toFixed(2));
+    labels.forEach((l) => style(l, "opacity", clamp((e - 0.6) / 0.4).toFixed(2)));
   }
   function setFocus(f) {
     parts.forEach(([el]) => {
       const pf = +el.dataset.f;
-      el.classList.toggle("active", f >= 0 && pf === f);
-      el.classList.toggle("dim", f >= 0 && pf !== f);
+      cls(el, "active", f >= 0 && pf === f);
+      cls(el, "dim", f >= 0 && pf !== f);
     });
   }
+  let cutNow = null;
   function setCut(on) {
+    if (on === cutNow) return;
+    cutNow = on;
     pen.classList.toggle("cut", on);
     vOut.setAttribute("aria-pressed", String(!on));
     vCut.setAttribute("aria-pressed", String(on));
@@ -151,8 +174,7 @@
     bleR.classList.toggle("on", ds.fx === "ble");
     nfcR.classList.toggle("on", ds.fx === "nfc");
     const focus = f >= 0 ? parts.filter(([el]) => +el.dataset.f === f).map(([el]) => el) : parts.map(([el]) => el);
-    const obstacles = parts.map(([el]) => ({ r: el.getBoundingClientRect(), w: f < 0 ? 12 : +el.dataset.f === f ? 40 : 3 }));
-    return { anchor: box(focus), obstacles, lead: f >= 0 };
+    return { lead: f >= 0, where: () => ({ anchor: box(focus), obstacles: parts.map(([el]) => ({ r: el.getBoundingClientRect(), w: f < 0 ? 12 : +el.dataset.f === f ? 40 : 3 })) }) };
   }, (fig, cardH) => penFit(fig, cardH));
   vOut.addEventListener("click", () => { manualCut = false; setCut(false); });
   function penFit(fig, cardH) {
@@ -263,10 +285,10 @@
     // the strike: a short jab toward the window, then the cracks run out from the bead
     const hit = strike ? clamp(p / 0.3) : 0;
     const jabX = strike ? (p < 0.3 ? 22 * ease(hit) : 22 * (1 - ease((p - 0.3) / 0.4))) : 0;
-    jab.setAttribute("transform", `translate(${jabX.toFixed(1)} 0)`);
+    attr(jab, "transform", `translate(${jabX.toFixed(1)} 0)`);
     const crack = strike ? clamp((p - 0.25) / 0.6) : 0;
-    glass.setAttribute("opacity", strike ? clamp(p * 4).toFixed(2) : "0");
-    crackEls.forEach((c, i) => c.setAttribute("stroke-dashoffset", (1 - clamp(crack * 1.4 - i * 0.025)).toFixed(3)));
+    attr(glass, "opacity", strike ? clamp(p * 4).toFixed(2) : "0");
+    crackEls.forEach((c, i) => attr(c, "stroke-dashoffset", (1 - clamp(crack * 1.4 - i * 0.025)).toFixed(2)));
     bead.classList.toggle("on", b === "breaker" || strike);
     capsule.classList.toggle("on", b === "nfc" || b === "l1" || b === "l2" || b === "l3");
     brRings.classList.toggle("on", b === "l2" || b === "l3");
@@ -275,6 +297,7 @@
     lv2.classList.toggle("on", b === "l2");
     lv3a.classList.toggle("on", b === "l3" && p < 0.4);
     lv3b.classList.toggle("on", b === "l3" && p >= 0.4);
+    const where = () => {
     const anchorEl = b === "breaker" ? [beadCore] : strike ? [beadCore, glass] : b === "top" ? [cordEl, beadCore, capCore] : [capCore];
     const obstacles = cordBoxes().map((r) => ({ r, w: 6 }));
     [beadCore, capCore].forEach((el) => obstacles.push({ r: el.getBoundingClientRect(), w: 30 }));
@@ -285,7 +308,9 @@
       const c = box([cordEl]), mx = (c.left + c.right) / 2, my = (c.top + c.bottom) / 2;
       anchor = { left: mx - 20, top: my - 20, right: mx + 20, bottom: my + 20 };
     }
-    return { anchor, obstacles, lead: b !== "top" };
+    return { anchor, obstacles };
+    };
+    return { where, lead: b !== "top" };
   });
 
   const scenes = [penScene, brScene];
@@ -295,7 +320,14 @@
   function relayout() { scenes.forEach((s) => s.measure()); request(); if (window.SETTLE_HASH) window.SETTLE_HASH(); }
   window.addEventListener("scroll", request, { passive: true });
   let rt = null;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(relayout, 120); });
+  // On a phone the address bar sliding away counts as a resize. Laying the scenes out again for that made the page jump.
+  let lastW = window.innerWidth, lastH = window.innerHeight;
+  window.addEventListener("resize", () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (window.STOUCH && w === lastW && Math.abs(h - lastH) < 160) return;
+    lastW = w; lastH = h;
+    clearTimeout(rt); rt = setTimeout(relayout, 120);
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   window.addEventListener("load", relayout);
   relayout();

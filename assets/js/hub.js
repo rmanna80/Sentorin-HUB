@@ -166,7 +166,8 @@
     });
     if (r !== reading) { reading = r; light(); }
   }
-  function request() { if (!queued) { queued = true; requestAnimationFrame(apply); } }
+  // phones have no pinned trident, so scrolling has nothing to update there
+  function request() { if (!queued && wide.matches) { queued = true; requestAnimationFrame(apply); } }
   function relayout() {
     measure();
     if (!L) {
@@ -181,7 +182,12 @@
   }
   window.addEventListener("scroll", request, { passive: true });
   let rt = null;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(relayout, 120); });
+  let lastW = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastW && !wide.matches) return;   // a phone's address bar sliding away
+    lastW = window.innerWidth;
+    clearTimeout(rt); rt = setTimeout(relayout, 120);
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   window.addEventListener("load", relayout);
   relayout();
