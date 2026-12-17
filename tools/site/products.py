@@ -463,6 +463,7 @@ PRODUCTS["guard"] = dict(
            ("Station", "One office computer with Python; its pages open only on that computer"),
            ("Covers", "ChatGPT, Microsoft Copilot, Gemini, Claude, Perplexity, Grok, Meta AI, DeepSeek, Poe, Mistral, NotebookLM and Google AI Studio"),
            ("Doesn't cover", "Phones, desktop AI apps, live voice chats with AI, and browsers without the add-on"),
+           ("Link to the station", "Encrypted; only the station can open a note"),
            ("Log", "Officer, time, website, kind of detail and what happened; never the message"),
            ("Status", "Prototype; synthetic data")],
     faq=[("Can an officer get around it?", "Not by pressing Send again. But someone determined could reword the message, or use a phone or a browser without Guard. A department also needs a written rule, and should lock the add-on onto its computers."),
